@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 годом — Личные открытки</title>
+
+    <!-- Шрифты Google Fonts: Playfair Display (заголовки) и Manrope (текст и интерфейс) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stoneBg: '#D6CFC2',
+                        parchment: '#EAE3D6',
+                        sand: '#DFD7C8',
+                        ink: '#18181B',
+                        muted: '#524E47',
+                        borderline: 'rgba(24, 24, 27, 0.22)',
+                        cranberry: '#8B1E24',
+                        cranberryDark: '#70171C',
+                        pine: '#1E3F20',
+                        pineLight: '#2B532D',
+                        warmGold: '#F3C978'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Manrope', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =====================================================================
+           БАЗОВЫЕ СТИЛИ И СПОКОЙНАЯ КРАФТОВО-ЗИМНЯЯ ПАЛИТРА
+           ===================================================================== */
+        html, body {
+            min-height: 100%;
+            background-color: #D6CFC2;
+            /* Едва заметная бумажная зернистость без градиентных засветов */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+            color: #18181B;
+            font-family: 'Manrope', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый canvas для падающего снега */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Canvas поверх открытки для деликатного всплеска золотистых искр */
+        #spark-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* =====================================================================
+           ВЕРХНЯЯ ДЕКОРАТИВНАЯ ГИРЛЯНДА (SVG)
+           ===================================================================== */
+        .garland-wrap {
+            position: relative;
+            width: 100%;
+            z-index: 20;
+            pointer-events: none;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        /* Плавное уютное мерцание тёплых лампочек */
+        @keyframes bulbWarmGlow {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+
+        .bulb-a {
+            animation: bulbWarmGlow 3.2s ease-in-out infinite;
+        }
+
+        .bulb-b {
+            animation: bulbWarmGlow 3.8s ease-in-out 1.1s infinite;
+        }
+
+        .bulb-c {
+            animation: bulbWarmGlow 4.4s ease-in-out 2.2s infinite;
+        }
+
+        /* =====================================================================
+           НИЖНИЕ МНОГОСЛОЙНЫЕ СУГРОБЫ (SVG)
+           ===================================================================== */
+        .snowdrifts-wrap {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            z-index: 5;
+            pointer-events: none;
+            line-height: 0;
+        }
+
+        /* =====================================================================
+           ЭТАПЫ ИНТЕРФЕЙСА И МИКРО-ВЗАИМОДЕЙСТВИЯ
+           ===================================================================== */
+        .stage-panel {
+            transition: opacity 240ms ease, transform 240ms ease;
+        }
+
+        .stage-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .stage-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .arrow-right {
+            display: inline-block;
+            transition: transform 180ms ease;
+        }
+
+        .group:hover .arrow-right {
+            transform: translateX(4px);
+        }
+
+        .arrow-left {
+            display: inline-block;
+            transition: transform 180ms ease;
+        }
+
+        .group:hover .arrow-left {
+            transform: translateX(-4px);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8B1E24;
+        }
+
+        /* =====================================================================
+           ЗАКРЫТАЯ БУМАЖНАЯ ОТКРЫТКА С КЛЮКВЕННОЙ ЛЕНТОЙ (#8B1E24)
+           ===================================================================== */
+        .closed-card {
+            position: relative;
+            background-color: #EAE3D6;
+            border: 1px solid rgba(24, 24, 27, 0.22);
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 200ms ease;
+        }
+
+        .closed-card:hover {
+            border-color: #8B1E24;
+        }
+
+        /* Вертикальная и горизонтальная ленты */
+        .ribbon-v {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 30px;
+            transform: translateX(-50%);
+            background-color: #8B1E24;
+            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+            z-index: 10;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 30px;
+            transform: translateY(-50%);
+            background-color: #8B1E24;
+            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+            z-index: 10;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 30px;
+            transform: translateY(-50%);
+            background-color: #8A2429;
+            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+            z-index: 10;
+        }
+
+        /* Тонкая золотистая строчка по краям ленты */
+        .ribbon-v::before,
+        .ribbon-v::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: rgba(243, 201, 120, 0.45);
+        }
+        .ribbon-v::before { left: 4px; }
+        .ribbon-v::after { right: 4px; }
+
+        .ribbon-h::before,
+        .ribbon-h::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: rgba(243, 201, 120, 0.45);
+        }
+        .ribbon-h::before { top: 4px; }
+        .ribbon-h::after { bottom: 4px; }
+
+        /* Центральная пломба / кнопка развязывания */
+        .ribbon-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            background-color: #EAE3D6;
+            border: 1px solid #8B1E24;
+            color: #8B1E24;
+            padding: 13px 24px;
+            transition: background-color 180ms ease, color 180ms ease, opacity 220ms ease, transform 220ms ease;
+        }
+
+        .closed-card:hover .ribbon-seal {
+            background-color: #8B1E24;
+            color: #EAE3D6;
+        }
+
+        .closed-card:hover .ribbon-seal .arrow-right {
+            transform: translateX(4px);
+        }
+
+        /* Состояние развязывания */
+        .closed-card.is-untying .ribbon-v {
+            transform: translateX(-50%) scaleY(0);
+            opacity: 0;
+        }
+
+        .closed-card.is-untying .ribbon-h {
+            transform: translateY(-50%) scaleX(0);
+            opacity: 0;
+        }
+
+        .closed-card.is-untying .ribbon-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.92);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-cranberry selection:text-parchment">
+
+    <!-- Падающий снег на заднем плане -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Золотистые и снежные искры при раскрытии открытки -->
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+    <!-- =======================================================================
+         ВЕРХНЯЯ ДЕКОРАТИВНАЯ ЕЛОВАЯ ГИРЛЯНДА (SVG)
+         ======================================================================= -->
+    <div class="garland-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 108" preserveAspectRatio="xMidYMin slice" class="w-full h-[66px] sm:h-[84px] md:h-[98px] block">
+            <defs>
+                <!-- Мягкое тёплое сияние для лампочек -->
+                <filter id="warmLight" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="3.2" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- Основной провод мягкими провисами -->
+            <path d="M-10,12 Q180,62 360,18 T720,18 T1080,18 T1450,14"
+                  fill="none" stroke="#243E2C" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Хвойные ветки (#243E2C и #31503B) -->
+            <g stroke="#243E2C" stroke-width="1.8" stroke-linecap="round">
+                <path d="M68,26 L56,36 M68,26 L75,38 M150,42 L139,53 M150,42 L160,54 M242,38 L232,49 M242,38 L253,48 M320,24 L310,35 M320,24 L331,34" />
+                <path d="M430,28 L419,39 M430,28 L440,39 M520,42 L509,53 M520,42 L531,53 M615,38 L605,49 M615,38 L626,48 M690,23 L680,34 M690,23 L701,33" />
+                <path d="M795,28 L784,39 M795,28 L806,39 M890,42 L879,53 M890,42 L901,53 M985,37 L975,48 M985,37 L996,47 M1055,22 L1045,33 M1055,22 L1066,32" />
+                <path d="M1155,28 L1144,39 M1155,28 L1166,39 M1255,41 L1244,52 M1255,41 L1266,52 M1355,34 L1344,45 M1355,34 L1366,44" />
+            </g>
+            <g stroke="#31503B" stroke-width="1.4" stroke-linecap="round">
+                <path d="M112,35 L103,45 M112,35 L122,44 M205,41 L195,51 M205,41 L215,50 M292,28 L283,38 M292,28 L302,37" />
+                <path d="M470,36 L461,46 M470,36 L480,45 M565,41 L556,51 M565,41 L575,50 M655,28 L646,38 M655,28 L665,37" />
+                <path d="M840,36 L831,46 M840,36 L850,45 M935,41 L926,51 M935,41 L945,50 M1020,27 L1011,37 M1020,27 L1030,36" />
+                <path d="M1200,35 L1191,45 M1200,35 L1210,44 M1302,39 L1293,49 M1302,39 L1312,48 M1390,24 L1381,34 M1390,24 L1400,33" />
+            </g>
+
+            <!-- Клюквенные ягодки (#8A2429) вдоль гирлянды -->
+            <g fill="#8A2429">
+                <circle cx="145" cy="40" r="3" />
+                <circle cx="152" cy="44" r="2.6" />
+                <circle cx="322" cy="23" r="3" />
+                <circle cx="518" cy="41" r="3" />
+                <circle cx="525" cy="44" r="2.5" />
+                <circle cx="690" cy="22" r="3" />
+                <circle cx="888" cy="41" r="3" />
+                <circle cx="895" cy="44" r="2.6" />
+                <circle cx="1055" cy="21" r="3" />
+                <circle cx="1252" cy="40" r="3" />
+                <circle cx="1259" cy="43" r="2.5" />
+            </g>
+
+            <!-- Патроны и мягко мерцающие тёплые лампочки (#F3C978) -->
+            <g filter="url(#warmLight)">
+                <rect x="92" y="31" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="95" cy="42" r="5.2" fill="#F3C978" class="bulb-a" />
+
+                <rect x="182" y="42" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="185" cy="53" r="5.2" fill="#F3C978" class="bulb-b" />
+
+                <rect x="278" y="32" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="281" cy="43" r="4.8" fill="#F3C978" class="bulb-c" />
+
+                <rect x="392" y="24" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="395" cy="35" r="5.2" fill="#F3C978" class="bulb-b" />
+
+                <rect x="480" y="39" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="483" cy="50" r="5" fill="#F3C978" class="bulb-a" />
+
+                <rect x="572" y="41" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="575" cy="52" r="5.2" fill="#F3C978" class="bulb-c" />
+
+                <rect x="658" y="29" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="661" cy="40" r="5.2" fill="#F3C978" class="bulb-a" />
+
+                <rect x="756" y="24" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="759" cy="35" r="5.2" fill="#F3C978" class="bulb-b" />
+
+                <rect x="846" y="39" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="849" cy="50" r="5.2" fill="#F3C978" class="bulb-c" />
+
+                <rect x="938" y="41" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="941" cy="52" r="5" fill="#F3C978" class="bulb-a" />
+
+                <rect x="1024" y="28" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="1027" cy="39" r="5.2" fill="#F3C978" class="bulb-b" />
+
+                <rect x="1116" y="23" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="1119" cy="34" r="5.2" fill="#F3C978" class="bulb-c" />
+
+                <rect x="1208" y="38" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="1211" cy="49" r="5" fill="#F3C978" class="bulb-b" />
+
+                <rect x="1306" y="39" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="1309" cy="50" r="5.2" fill="#F3C978" class="bulb-a" />
+
+                <rect x="1392" y="24" width="6" height="5" rx="1" fill="#243E2C" />
+                <circle cx="1395" cy="35" r="5.2" fill="#F3C978" class="bulb-c" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- =======================================================================
+         ВЕРХНИЙ КОЛОНТИТУЛ
+         ======================================================================= -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-2">
+        <div class="flex items-center justify-between gap-4 pb-3 border-b border-borderline text-[11px] sm:text-xs tracking-[0.14em] uppercase text-muted font-medium">
+            <span>НОВОГОДНЯЯ ПОЧТА · 2027</span>
+            <span class="text-pine">ЛИЧНЫЕ ОТКРЫТКИ</span>
+        </div>
+    </header>
+
+    <!-- =======================================================================
+         ОСНОВНАЯ ОБЛАСТЬ (3 ЭТАПА ВЗАИМОДЕЙСТВИЯ)
+         ======================================================================= -->
+    <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-28 sm:pb-36 flex flex-col justify-center">
+
+        <!-- ===================================================================
+             ЭТАП 1: ЭКРАН ВВОДА ИМЕНИ
+             =================================================================== -->
+        <section id="stage-entry" class="stage-panel stage-visible w-full max-w-2xl mx-auto">
+            <div class="bg-parchment border border-borderline rounded-lg p-7 sm:p-11">
+                <p class="text-xs uppercase tracking-[0.16em] text-cranberry font-semibold mb-4">
+                    НОВОГОДНЯЯ ПОЧТА · 2027
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-ink leading-[1.08] mb-5">
+                    Личная открытка к <span class="italic text-cranberry">Новому году</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-muted leading-relaxed mb-8 max-w-lg">
+                    Введи своё имя так, как я тебя обычно называю, — и забери свою открытку.
+                </p>
+
+                <!-- Форма ввода имени -->
+                <form id="name-form" class="flex flex-col sm:flex-row items-stretch gap-3" novalidate>
+                    <input
+                        id="name-input"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Твоё имя..."
+                        aria-label="Введи своё имя"
+                        class="flex-1 bg-parchment border border-borderline rounded-md px-4 py-3.5 text-base text-ink placeholder:text-muted/70 transition-colors duration-200"
+                    />
+
+                    <button
+                        type="submit"
+                        class="group bg-cranberry hover:bg-cranberryDark text-parchment rounded-md px-6 py-3.5 text-sm sm:text-base font-medium tracking-wide transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    >
+                        Найти открытку <span class="arrow-right ml-1">→</span>
+                    </button>
+                </form>
+
+                <!-- Сообщение при пустом поле -->
+                <p id="input-error" class="text-xs text-cranberry mt-2.5 h-4 opacity-0 transition-opacity duration-150">
+                    Напиши имя, чтобы я нашёл твою открытку.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             ЭТАП 2: ЗАКРЫТАЯ БУМАЖНАЯ ОТКРЫТКА С КЛЮКВЕННОЙ ЛЕНТОЙ
+             =================================================================== -->
+        <section id="stage-closed" class="stage-panel stage-hidden w-full max-w-lg mx-auto">
+            <div
+                id="closed-card"
+                class="closed-card rounded-lg w-full aspect-[4/5] sm:aspect-[5/6] p-7 sm:p-10 flex flex-col justify-between"
+                role="button"
+                tabindex="0"
+                aria-label="Развязать ленту и открыть открытку"
+            >
+                <!-- Верхняя строка на обложке с номером открытки -->
+                <div class="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-muted">
+                    <span id="closed-number" class="font-semibold text-ink">№ 01 / 36</span>
+                    <span class="text-pine font-medium">ЛИЧНОЕ ПОЗДРАВЛЕНИЕ</span>
+                </div>
+
+                <!-- Клюквенная лента крест-накрест -->
+                <div class="ribbon-v" aria-hidden="true"></div>
+                <div class="ribbon-h" aria-hidden="true"></div>
+
+                <!-- Центральная пломба / кнопка -->
+                <div class="ribbon-seal rounded-md text-xs sm:text-sm uppercase tracking-[0.14em] font-semibold whitespace-nowrap">
+                    Развязать <span class="arrow-right ml-1">→</span>
+                </div>
+
+                <!-- Именная бирка внизу -->
+                <div class="relative z-10 bg-parchment border border-borderline rounded-md px-5 py-3.5 flex items-baseline justify-between gap-4">
+                    <span class="text-[11px] uppercase tracking-[0.15em] text-muted">КОМУ</span>
+                    <span id="closed-tag" class="font-serif text-2xl sm:text-3xl text-ink truncate">Эльза</span>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-center">
+                <button
+                    id="btn-back-from-closed"
+                    type="button"
+                    class="group text-xs sm:text-sm text-muted hover:text-cranberry transition-colors duration-150 cursor-pointer py-2"
+                >
+                    <span class="arrow-left mr-1">←</span> Ввести другое имя
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             ЭТАП 3: РАСКРЫТАЯ ОТКРЫТКА (РАЗВОРОТ ИЗ 2 КОЛОНОК)
+             =================================================================== -->
+        <section id="stage-open" class="stage-panel stage-hidden w-full">
+            <article class="bg-parchment border border-borderline rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+
+                <!-- ЛЕВАЯ КОЛОНКА: СОВМЕСТНОЕ ФОТО 4:5 В РЕДАКЦИОННОЙ РАМКЕ -->
+                <div class="p-6 sm:p-9 lg:p-11 border-b md:border-b-0 md:border-r border-borderline flex flex-col justify-between bg-parchment">
+                    <div class="w-full aspect-[4/5] border border-borderline rounded-md bg-sand overflow-hidden">
+                        <img
+                            id="open-photo"
+                            src=""
+                            alt="Совместное фото"
+                            class="w-full h-full object-cover block"
+                        />
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-borderline flex items-baseline justify-between gap-4 text-xs text-muted">
+                        <span id="open-photo-caption" class="leading-relaxed">Эльза</span>
+                        <span class="uppercase tracking-[0.12em] text-pine whitespace-nowrap">2026 → 2027</span>
+                    </div>
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: ЛИЧНОЕ ПОЗДРАВЛЕНИЕ -->
+                <div class="p-6 sm:p-9 lg:p-11 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-muted pb-4 border-b border-borderline mb-7">
+                            <span id="open-number" class="font-semibold text-ink">№ 01 / 36</span>
+                            <span class="text-cranberry font-semibold">ЛИЧНО В РУКИ</span>
+                        </div>
+
+                        <h2 id="open-title" class="font-serif text-3xl sm:text-4xl text-ink mb-6 leading-tight">
+                            Эльза, с Новым 2027 годом!
+                        </h2>
+
+                        <div id="open-paragraphs" class="space-y-4 text-sm sm:text-base text-ink/90 leading-[1.75]">
+                        </div>
+                    </div>
+
+                    <!-- Подпись внизу правой страницы -->
+                    <div class="mt-8 pt-5 border-t border-borderline flex items-end justify-between gap-4">
+                        <span class="text-xs uppercase tracking-[0.14em] text-muted shrink-0">Январь 2027</span>
+                        <p id="open-signoff" class="font-serif italic text-lg sm:text-xl text-cranberry text-right leading-snug">
+                            Всегда на связи. С Новым годом!
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Кнопки управления под открыткой -->
+            <div class="mt-7 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <button
+                    id="btn-fold-card"
+                    type="button"
+                    class="border border-borderline bg-sand rounded-md px-5 py-3 text-xs sm:text-sm font-medium text-ink hover:border-pine hover:text-pine transition-colors duration-200 cursor-pointer"
+                >
+                    Сложить обратно
+                </button>
+
+                <button
+                    id="btn-change-name"
+                    type="button"
+                    class="group border border-borderline bg-parchment rounded-md px-5 py-3 text-xs sm:text-sm font-medium text-ink hover:border-cranberry hover:text-cranberry transition-colors duration-200 cursor-pointer"
+                >
+                    <span class="arrow-left mr-1">←</span> Выбрать другое имя
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =======================================================================
+         НИЖНИЕ МНОГОСЛОЙНЫЕ СПОКОЙНЫЕ СНЕЖНЫЕ СУГРОБЫ (SVG)
+         ======================================================================= -->
+    <div class="snowdrifts-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="w-full h-[78px] sm:h-[104px] md:h-[126px] block">
+            <!-- Дальний слой снега (#DFD7C8) -->
+            <path d="M0,84 C240,42 460,104 760,68 C1040,36 1250,88 1440,58 L1440,150 L0,150 Z" fill="#DFD7C8" />
+            <!-- Ближний кремово-снежный сугроб (#E6DFD2) -->
+            <path d="M0,114 C280,78 520,128 840,96 C1120,68 1300,114 1440,94 L1440,150 L0,150 Z" fill="#E6DFD2" />
+        </svg>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. БАЗА ПОЛУЧАТЕЛЕЙ И ПОЗДРАВЛЕНИЙ (ВСЕ 36 ЧЕЛОВЕК)
+           =========================================================================
+           Чтобы заменить фото, загрузи файлы в папку photos/ в своём репозитории
+           с именами из поля photo (например, photos/elza.jpg).
+           Похожие имена строго разделены:
+           - Даник (№ 03), Даниил (№ 12) и Даниил Ж (№ 26)
+           - Ярослав (№ 06) и Ярик (№ 09)
+           - Ванёк (№ 07) и Иван (№ 16)
+           - Андрей (№ 10) и Андрюха (№ 17)
+        */
+        const FRIENDS = [
+            {
+                id: '01',
+                name: 'Эльза',
+                aliases: ['эльза'],
+                photo: 'photos/elza.jpg',
+                title: 'Эльза, с Новым 2027 годом!',
+                paragraphs: [
+                    'Спасибо тебе за то, что с тобой можно спокойно обсудить абсолютно любую тему — от полной ерунды до самых серьёзных вещей — и всегда знать, что тебя услышат без лишнего осуждения. Чтобы в некст году ты всех мог мог,люблю тебя братишка,надеюсь мы с тобой так же будем близки как и щас',
+                    'Пусть 2027-й будет для тебя спокойным, добрым и щедрым на хорошие новости. Желаю, чтобы все планы складывались без лишних нервов, а поводов для наших долгих разговоров по душам становилось только больше.'
+                ],
+                signoff: 'Всегда на связи. С Новым годом!'
+            },
+            {
+                id: '02',
+                name: 'Динар',
+                aliases: ['динар', 'динарчик'],
+                photo: 'photos/dinar.jpg',
+                title: 'Динар, с наступающим 2027-м!',
+                paragraphs: [
+                    'Круто, что у меня есть друг, с которым можно честно поговорить обо всём на свете — без масок, пафоса и недосказанности. Спасибо за поддержку, здравый взгляд на вещи и за то, что на тебя всегда можно положиться.Обожаю тебя динарчик ,люблю братанчик чтобы в некст году всех выебал и сдал диплом',
+                    'Желаю тебе в новом году стабильности, крутых достижений и побольше моментов, когда можно просто выдохнуть и порадоваться тому, как всё классно складывается. Пусть 2027-й принесёт много поводов для гордости!'
+                ],
+                signoff: 'Обнял, бро. С Новым годом!'
+            },
+            {
+                id: '03',
+                name: 'Даник',
+                aliases: ['даник'],
+                photo: 'photos/danik.jpg',
+                title: 'Даник, с Новым 2027 годом!',
+                paragraphs: [
+                    'Хоть мы и познакомились совсем недавно, ощущение, будто общаемся уже давно — катки в Fortnite отлично нас сблизили. Было круто провести эти вечера вместе, и надеюсь, что впереди ещё куча побед и весёлых моментов.Давай одноклассник чтобы накачался до того чтобы в дверь не проходил',
+                    'Желаю тебе в 2027 году стабильного пинга, поменьше душных соперников, а в реальной жизни — максимум удачи, энергии и классных событий. Пусть год начнётся бодро!'
+                ],
+                signoff: 'Увидимся в лобби. С Новым годом!'
+            },
+            {
+                id: '04',
+                name: 'Максон',
+                aliases: ['максон', 'макс', 'максим'],
+                photo: 'photos/makson.jpg',
+                title: 'Максон, с Новым 2027 годом!',
+                paragraphs: [
+                    'С тобой невозможно скучать — любая встреча и любой разговор гарантированно превращаются в отличный вечер. Спасибо за твой настрой, лёгкость и умение зарядить позитивом даже в самый обычный день.',
+                    'Пусть в 2027-м вокруг тебя будет столько же драйва и хороших людей, сколько ты сам даришь окружающим. Желаю ярких историй, лёгких решений и чтобы всё задуманное получалось с первого раза!'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '05',
+                name: 'Рамзик',
+                aliases: ['рамзик', 'рамзес'],
+                photo: 'photos/ramzik.jpg',
+                title: 'Рамзик, с Новым 2027 годом!',
+                paragraphs: [
+                    'Рамзес спасибо тебе за этот год ты легенда броски чтобы нашел себе ту самую грязнульку и чтобы темки успешные были чтобы факался в этой теме',
+                    'Желаю тебе в новом году уверенного движения вперёд, крепкого здоровья и чтобы все дела шли ровно и без лишней суеты. Пусть 2027-й подарит ещё больше поводов собраться и вспомнить наши лучшие истории.'
+                ],
+                signoff: 'С Новым годом, дружище!'
+            },
+            {
+                id: '06',
+                name: 'Ярослав',
+                aliases: ['ярослав'],
+                photo: 'photos/yaroslav.jpg',
+                title: 'Ярослав, с Новым 2027 годом!',
+                paragraphs: [
+                    'Желаю, чтобы в 2027 году поводов поднять бокал было много — и все они были исключительно радостными и достойными. Ну а утро после любых праздников пусть всегда остаётся бодрым и ясным!',
+                    'Если серьёзно — желаю тебе отличного здоровья, финансового роста, классных компаний и по-настоящему душевных вечеров. Пусть новый год заходит мягко и оставляет только приятное послевкусие.'
+                ],
+                signoff: 'За отличный 2027-й! С Новым годом!'
+            },
+            {
+                id: '07',
+                name: 'Ванёк',
+                aliases: ['ванек', 'ванёк'],
+                photo: 'photos/vanek.jpg',
+                title: 'Ванёк, с Новым 2027 годом!',
+                paragraphs: [
+                    'Твой талант вовремя и метко кого-нибудь подъебать — это отдельное искусство. Без твоего чувства юмора любая компания была бы в разы скучнее, так что спасибо за постоянный подъебы=))',
+                    'Пусть в 2027 году твоя острота ума помогает не только в шутках, но и во всех важных делах. Желаю крутых эмоций, удачи во всём и только таких людей рядом, которые ценят твой юмор на все сто.'
+                ],
+                signoff: 'Не сбавляй обороты. С Новым годом!'
+            },
+            {
+                id: '08',
+                name: 'Хисам',
+                aliases: ['хисам'],
+                photo: 'photos/hisam.jpg',
+                title: 'Хисам, с Новым 2027 годом!',
+                paragraphs: [
+                    'Ты наш главный поставщик свежих мемов и человек(заебал честно со своим айда и изи)), который узнаёт о любом приколе раньше, чем он вообще успевает стать популярным. Спасибо, что не даёшь отставать от жизни и регулярно поднимаешь настроение.',
+                    'Желаю тебе в 2027-м, чтобы сама жизнь подкидывала только смешные и добрые сюжеты, а все серьёзные задачи решались легко и без напряга. Пусть новый год будет легендарным!'
+                ],
+                signoff: 'Жду новых мемов в 2027-м!'
+            },
+            {
+                id: '09',
+                name: 'Ярик',
+                aliases: ['ярик'],
+                photo: 'photos/yarik.jpg',
+                title: 'Ярик, с Новым 2027 годом!',
+                paragraphs: [
+                    'Пройти путь от одного детского сада до жизни в одной квартире — это реально легендарная история. За столько лет ты стал уже не просто другом, а почти братом, и очень круто, что мы до сих пор идём по жизни рядом.',
+                    'Пусть в 2027 году у нас дома всегда будет уютно, спокойно и весело, а у тебя лично — максимум успехов в учёбе, делах и всех начинаниях. Желаю, чтобы этот год стал для тебя по-настоящему прорывным!'
+                ],
+                signoff: 'Твой сосед и друг с садика. С Новым годом!'
+            },
+            {
+                id: '10',
+                name: 'Андрей',
+                aliases: ['андрей'],
+                photo: 'photos/andrey.jpg',
+                title: 'Андрей, с Новым 2027 годом!',
+                paragraphs: [
+                    'Передаю тёплый новогодний привет в Самару! Желаю тебе в 2027-м поменьше травм, идеального газона, точных передач и побольше красивых голов — и на футбольном поле, и в жизни.',
+                    'Пусть расстояние не мешает нам оставаться на связи и почаще пересекаться. Желаю мощного настроя, крутых побед и отличного года во всех смыслах!'
+                ],
+                signoff: 'До встречи на поле и вне его. С Новым годом!'
+            },
+            {
+                id: '11',
+                name: 'Роберт',
+                aliases: ['роберт'],
+                photo: 'photos/robert.jpg',
+                title: 'Роберт, с Новым 2027 годом!',
+                paragraphs: [
+                    'Сколько вечеров мы провели в Дискорде и в играх в этом году — уже и не сосчитать, и каждый из них был в кайф. Спасибо за отличную компанию, командную игру и разговоры обо всём подряд в перерывах между катками.Сургут21 чисто так',
+                    'Пусть в 2027-м у тебя будет всё супер и в играх, и в реале: крутые проекты, классные эмоции, стабильный интернет и побольше свободного времени для наших вечерних посиделок.'
+                ],
+                signoff: 'Газан в дс. С Новым годом!'
+            },
+            {
+                id: '12',
+                name: 'Даниил',
+                aliases: ['даниил'],
+                photo: 'photos/daniil.jpg',
+                title: 'Даниил, с Новым 2027 годом!',
+                paragraphs: [
+                    'Очень рад,пацан, что в этом году мы стали ближе общаться — здорово, когда среди одногруппников появляются люди, с которыми реально комфортно и на парах, и за их пределами.Сначала ебались над лабами вместе ,а потом на парном 3 по проекту)))',
+                    'Желаю тебе в 2027-м лёгких сессий, автоматов без нервов и побольше свободного времени на то, что по-настоящему нравится. Пусть новый год принесёт много удачи и крутых моментов!'
+                ],
+                signoff: 'Увидимся на парах. С Новым годом!'
+            },
+            {
+                id: '13',
+                name: 'Азалия',
+                aliases: ['азалия'],
+                photo: 'photos/azaliya.jpg',
+                title: 'Азалия, с Новым 2027 годом!',
+                paragraphs: [
+                    'Поздравляю тебя с наступающим Новым годом! Пусть учёба даётся легко, все дедлайны закрываются вовремя и без стресса, а в расписании всегда находится место для отдыха и приятных встреч.Пусть на работе будет легче и денег чтобы было побольше,оставайся такой же веселой)',
+                    'Желаю тебе в 2027 году тёплых эмоций, вдохновения, исполнения задуманного и побольше поводов искренне улыбаться каждый день.'
+                ],
+                signoff: 'С Новым годом!'
+            },
+            {
+                id: '14',
+                name: 'Илья',
+                aliases: ['илья', 'илюха'],
+                photo: 'photos/ilya.jpg',
+                title: 'Илья, с Новым 2027 годом!',
+                paragraphs: [
+                    'Спасибо Илюх тебе за этот год иногда твои фразы которые ты говоришь оч смешные да ты и сам веселый по жизни пацан оставайся таким же ну и чтобы у тебя гпт не слетела',
+                    'Желаю тебе в 2027-м уверенно закрыть все сессии, не выгорать, находить время на классный отдых и двигаться только вперёд к своим целям. Пусть год сложится отлично!'
+                ],
+                signoff: 'С наступающим, Илья!'
+            },
+            {
+                id: '15',
+                name: 'Клим',
+                aliases: ['клим'],
+                photo: 'photos/klim.jpg',
+                title: 'Клим, с Новым 2027 годом!',
+                paragraphs: [
+                    'Привет пацан честно ебал я твои тиктоки у тебя как-будто там вся залупа которая могла а так спасибо тебе за год ну хули лудоманы держаться вместе',
+                    'Желаю тебе в 2027 году крепкого здоровья, лёгкой учёбы, крутых идей и энергии на их реализацию. Пусть все зачёты и экзамены сдаются на ура, а сам год будет полон приятных сюрпризов!'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '16',
+                name: 'Иван',
+                aliases: ['иван', 'ваня'],
+                photo: 'photos/ivan.jpg',
+                title: 'Иван, с Новым 2027 годом!',
+                paragraphs: [
+                    'Здорово,ванек что с тобой сдружились ты угарный парень и очень добрый я надеюсь ты не злишься на меня из-за моих подколов они не со зла а наоборот,удачи тебе в некст году и чтобы смог наконец-то машину продать)',
+                    'Желаю тебе в 2027-м отличного настроения, успехов в учёбе и во всех личных планах. Пусть новый год принесёт больше поводов для радости, меньше лишней суеты и много крутых событий!'
+                ],
+                signoff: 'С Новым годом, Вань!'
+            },
+            {
+                id: '17',
+                name: 'Андрюха',
+                aliases: ['андрюха'],
+                photo: 'photos/andryuha.jpg',
+                title: 'Андрюха, с Новым 2027 годом!',
+                paragraphs: [
+                    'Бля андрюха ну ты чисто лега,я твои подъебы в рот ебал конечно но они смешные оставайся таким же веселым пацан и не одевай трусик маленький',
+                    'Желаю тебе в 2027 году, чтобы сессии закрывались без головной боли, энергии хватало на всё задуманное, а рядом всегда были надёжные люди. Пусть год будет по-настоящему удачным!'
+                ],
+                signoff: 'Увидимся в новом году!'
+            },
+            {
+                id: '18',
+                name: 'Мурат',
+                aliases: ['мурат'],
+                photo: 'photos/murat.jpg',
+                title: 'Мурат, с Новым 2027 годом!',
+                paragraphs: [
+                    'Хоть сейчас мы и видимся намного реже, чем раньше, когда пропадали вместе почти каждый день, я всё равно очень тепло вспоминаю то время и ценю нашу дружбу. У каждого сейчас свои дела и ритм, но связь никуда не делась.',
+                    'Желаю тебе в 2027 году, чтобы всё, над чем ты сейчас работаешь, обязательно принесло крутой результат. И очень надеюсь, что в новом году мы всё-таки найдём время почаще выбираться и видеться вживую!'
+                ],
+                signoff: 'Надо обязательно пересечься. С Новым годом!'
+            },
+            {
+                id: '19',
+                name: 'Кирилл',
+                aliases: ['кирилл'],
+                photo: 'photos/kirill.jpg',
+                title: 'Кирилл, с Новым 2027 годом!',
+                paragraphs: [
+                    'Поздравляю тебя с наступающим 2027-м! Спасибо за дружбу и за все классные моменты, которые мы разделили в этом году.',
+                    'Желаю тебе стабильности, крепкого здоровья, финансового роста и побольше ярких дней, которые захочется запомнить надолго. Пусть всё, что ты задумал на новый год, сбудется без лишних преград!'
+                ],
+                signoff: 'Обнял. С Новым годом!'
+            },
+            {
+                id: '20',
+                name: 'Соня',
+                aliases: ['соня', 'софа'],
+                photo: 'photos/sonya.jpg',
+                title: 'Соня, с Новым 2027 годом!',
+                paragraphs: [
+                    'Сонб привет поздравляю тебе с новым году,оставайся такой же доброй и трудолюбивой,спасибо тебе за каждую твою помощь и каждый мой закрытый прогул)',
+                    'Желаю тебе в 2027 году поменьше организационной суеты, побольше благодарных людей вокруг и только лёгких сессий. Пусть новый год будет таким же добрым и тёплым, как ты сама!'
+                ],
+                signoff: 'Спасибо за всё! С Новым годом!'
+            },
+            {
+                id: '21',
+                name: 'Рустам',
+                aliases: ['рустам'],
+                photo: 'photos/rustam.jpg',
+                title: 'Рустам, с Новым 2027 годом!',
+                paragraphs: [
+                    'С наступающим Новым годом, дружище! Желаю, чтобы 2027-й стал для тебя годом уверенного роста, классных побед и спокойствия за завтрашний день.',
+                    'Пусть рядом всегда будут свои люди, дела идут в гору, а в жизни будет достаточно времени и на серьёзные цели, и на нормальный отдых в хорошей компании.'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '22',
+                name: 'Лёха',
+                aliases: ['леха', 'лёха', 'алексей'],
+                photo: 'photos/leha.jpg',
+                title: 'Лёха, с Новым 2027 годом!',
+                paragraphs: [
+                    'Хоть Москва и разделяет нас, и видимся мы примерно раз в полгода, каждая наша встреча всегда проходит так, будто мы не расставались ни на день. Очень ценю, что расстояние никак не мешает нашей дружбе.',
+                    'Желаю тебе в 2027-м покорять столицу в своём темпе, не перегорать в московской суете и ловить максимум кайфа от жизни. Жду нашей следующей встречи!'
+                ],
+                signoff: 'Привет в Москву! С Новым годом!'
+            },
+            {
+                id: '23',
+                name: 'Ильдан',
+                aliases: ['ильдан'],
+                photo: 'photos/ildan.jpg',
+                title: 'Ильдан, с Новым 2027 годом!',
+                paragraphs: [
+                    'Передаю большой новогодний привет в Оренбург! Видимся мы, к сожалению, всего пару раз в год, но зато каждая встреча — это всегда отличное настроение и куча тем для разговора.',
+                    'Желаю тебе в 2027 году крепкого здоровья, удачи во всех начинаниях и побольше радостных событий. Надеюсь, в новом году получится пересечься почаще!'
+                ],
+                signoff: 'До скорой встречи. С Новым годом!'
+            },
+            {
+                id: '24',
+                name: 'Юлиана',
+                aliases: ['юлиана', 'юля'],
+                photo: 'photos/yuliana.jpg',
+                title: 'Юлиана, с Новым 2027 годом, любимая!',
+                paragraphs: [
+                    'Мы вместе уже больше четырёх лет, и каждый год рядом с тобой делает мою жизнь намного теплее, спокойнее и счастливее. Спасибо тебе за твою заботу, понимание, поддержку и за то, что ты всегда рядом — и в радостные дни, и в непростые моменты.',
+                    'Я очень хочу, чтобы 2027 год принёс тебе море счастья, улыбок и исполнения твоих самых заветных желаний. Пусть впереди у нас будет ещё больше совместных путешествий, уютных вечеров и общих побед. Очень тебя люблю!'
+                ],
+                signoff: 'С любовью, твой в 2027-м и всегда.'
+            },
+            {
+                id: '25',
+                name: 'Антоха',
+                aliases: ['антоха', 'антон'],
+                photo: 'photos/antoha.jpg',
+                title: 'Антоха, с Новым 2027 годом!',
+                paragraphs: [
+                    'Восемь лет дружбы, которая началась с обычной катки в Fortnite — звучит как сюжет, которым реально можно гордиться. Очень круто, что спустя столько лет мы всё ещё на связи, и передаю огромный привет в Вологду!',
+                    'Желаю тебе в 2027 году, чтобы в жизни всё складывалось так же удачно, как в лучших наших матчах. Крепкого здоровья, классных событий, стабильности и чтобы когда-нибудь мы всё-таки отметили это всё вживую!'
+                ],
+                signoff: 'На связи уже 8 лет и дальше больше. С Новым годом!'
+            },
+            {
+                id: '26',
+                name: 'Даниил Ж',
+                aliases: ['даниил ж', 'даниил ж.', 'данил ж'],
+                photo: 'photos/daniil_zh.jpg',
+                title: 'Даниил, с Новым 2027 годом!',
+                paragraphs: [
+                    'Не ну даниил легенда Васильево оставайся таким же веселым и добрым,мб в некст году апнешь дивайна)',
+                    'Пусть год принесёт отличное настроение, новые возможности и много поводов для гордости!'
+                ],
+                signoff: 'С Новым годом!'
+            },
+            {
+                id: '27',
+                name: 'Исмаил',
+                aliases: ['исмаил', 'исмалдрун'],
+                photo: 'photos/ismail.jpg',
+                title: 'Исмаил, с Новым 2027 годом!',
+                paragraphs: [
+                    'Ты внатуре еще тот пацан,феникс тебе помнит. Спасибо за классную компанию и в поездке, и на учёбе!',
+                    'Желаю тебе в 2027 году ещё больше таких же ярких поездок, лёгких сессий, уверенного движения к целям и отличного настроения каждый день.'
+                ],
+                signoff: 'С Новым годом, Исмалдрун!'
+            },
+            {
+                id: '28',
+                name: 'Раниль',
+                aliases: ['раниль'],
+                photo: 'photos/ranil.jpg',
+                title: 'Раниль, с Новым 2027 годом!',
+                paragraphs: [
+                    'С наступающим Новым годом! Желаю тебе в 2027-м, чтобы учёба давалась легко, все дедлайны и экзамены проходили спокойно, а за пределами универа ждало много классных событий и хорошего отдыха.',
+                    'Пусть новый год принесёт удачу, крепкое здоровье и отличные результаты во всём, за что ты возьмёшься!'
+                ],
+                signoff: 'Увидимся в 2027-м. С Новым годом!'
+            },
+            {
+                id: '29',
+                name: 'Витя',
+                aliases: ['витя', 'виктор'],
+                photo: 'photos/vitya.jpg',
+                title: 'Витя, с Новым 2027 годом!',
+                paragraphs: [
+                    'Поздравляю тебя с наступающим 2027-м! Желаю бодрого начала года, спокойных сессий, интересных проектов и побольше свободного времени на то, что приносит настоящее удовольствие.',
+                    'Пусть в новом году всё задуманное складывается легко, а рядом всегда будут надёжные люди!'
+                ],
+                signoff: 'С Новым годом, Витя!'
+            },
+            {
+                id: '30',
+                name: 'Мама',
+                aliases: ['мама', 'мамочка', 'мамуля'],
+                photo: 'photos/mama.jpg',
+                title: 'Мама, с Новым 2027 годом!',
+                paragraphs: [
+                    'Спасибо тебе за бесконечную заботу, тепло и поддержку, которую я чувствую каждый день. Ты всегда рядом, всегда поймёшь, подскажешь и поверишь в меня, даже когда бывает непросто.',
+                    'Желаю тебе в 2027 году самого главного — крепкого здоровья, душевного спокойствия и поменьше поводов для переживаний. Пусть каждый день приносит радость, уют и только хорошие новости. Очень тебя люблю!'
+                ],
+                signoff: 'С любовью, твой сын. С Новым годом!'
+            },
+            {
+                id: '31',
+                name: 'Папа',
+                aliases: ['папа', 'папуля', 'отец'],
+                photo: 'photos/papa.jpg',
+                title: 'Папа, с Новым 2027 годом!',
+                paragraphs: [
+                    'Спасибо тебе за поддержку, мужской пример, дельные советы и за то, что на тебя всегда можно опереться. Я очень ценю всё, что ты делаешь для нашей семьи.',
+                    'Желаю тебе в 2027-м крепкого здоровья, железных нервов, стабильности во всех делах и побольше времени на нормальный отдых. Пусть новый год будет спокойным, удачным и щедрым на хорошие моменты!'
+                ],
+                signoff: 'Обнимаю. С Новым годом!'
+            },
+            {
+                id: '32',
+                name: 'Брат',
+                aliases: ['брат', 'братик', 'братишка'],
+                photo: 'photos/brat.jpg',
+                title: 'Брат, с Новым 2027 годом!',
+                paragraphs: [
+                    'Круто, что ты у меня есть — всегда знаешь, как поддержать, подбодрить и разрядить обстановку. Хоть иногда мы и можем спорить по мелочам, ты всё равно один из самых близких для меня людей.',
+                    'Желаю тебе в 2027 году мощного роста во всём, за что берёшься, крепкого здоровья, верных людей рядом и побольше крутых побед. Пусть год сложится ровно так, как ты сам задумал!'
+                ],
+                signoff: 'Всегда на твоей стороне. С Новым годом!'
+            },
+            {
+                id: '33',
+                name: 'Бабушка и дедушка',
+                aliases: ['бабушка и дедушка', 'бабушка', 'дедушка', 'бабушка с дедушкой'],
+                photo: 'photos/babushka_dedushka.jpg',
+                title: 'Бабушка и дедушка, с Новым 2027 годом!',
+                paragraphs: [
+                    'Спасибо вам за вашу доброту, мудрость, заботу и ту особую тёплую атмосферу, в которую всегда так приятно возвращаться. Каждая встреча с вами — это настоящий уют и спокойствие.',
+                    'Желаю вам в 2027 году самого крепкого здоровья, бодрости духа, ясных и спокойных дней и как можно больше поводов для улыбок. Берегите себя, а я постараюсь приезжать и видеться с вами почаще!'
+                ],
+                signoff: 'С любовью, ваш внук. С Новым годом!'
+            },
+            {
+                id: '34',
+                name: 'Крёстный',
+                aliases: ['крестный', 'крёстный'],
+                photo: 'photos/krestny.jpg',
+                title: 'Крёстный, с Новым 2027 годом!',
+                paragraphs: [
+                    'Поздравляю с наступающим 2027-м! Спасибо за внимание, поддержку и тёплое отношение — очень ценю, что ты всегда рядом и интересуешься тем, как у меня дела.',
+                    'Желаю крепкого здоровья, стабильности, отличного настроения и чтобы в новом году всё задуманное складывалось легко и без лишних преград. Пусть 2027-й принесёт только добрые события!'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '35',
+                name: 'Виталик',
+                aliases: ['виталик', 'виталий'],
+                photo: 'photos/vitalik.jpg',
+                title: 'Виталик, с Новым 2027 годом!',
+                paragraphs: [
+                    'Виталик спасибо тебе за каждую помощь которую ты сделал мне за этот год оставайся таким же добрым и веселым,удачи желать не буду и так удачливый)',
+                    'Желаю крепкого здоровья, стабильности, отличного настроения и чтобы в новом году всё задуманное складывалось легко и без лишних преград. Пусть 2027-й принесёт только добрые события!'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '36',
+                name: 'Вадим',
+                aliases: ['вадим', 'вадик', 'вадос', 'вадимка'],
+                photo: 'photos/vadim.jpg',
+                title: 'Вадим, с Новым 2027 годом!',
+                paragraphs: [
+                    'С наступающим Новым годом, дружище! Спасибо за этот год, за отличное общение и все крутые моменты, которые мы успели разделить.',
+                    'Желаю тебе в 2027-м крепкого здоровья, стабильности, мощной энергии на все планы и побольше поводов для искренней радости. Пусть всё задуманное складывается легко и на максималках!'
+                ],
+                signoff: 'Обнял, жму руку. С Новым годом!'
+            }
+        ];
+
+        const TOTAL_CARDS = FRIENDS.length;
+
+        /* =========================================================================
+           2. ГЕНЕРАТОР КРАФТОВЫХ ЗИМНИХ SVG-ЗАГЛУШЕК (4:5)
+           Показывается автоматически, если файл photos/<slug>.jpg ещё не загружен.
+           ========================================================================= */
+        function createWinterPhotoPlaceholder(filePath, name) {
+            const safePath = String(filePath || 'photos/friend.jpg');
+            const safeName = String(name || '2027');
+            const initial = safeName.trim().charAt(0).toUpperCase() || '★';
+
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+                <rect width="800" height="1000" fill="#DFD7C8"/>
+                <rect x="34" y="34" width="732" height="932" fill="none" stroke="rgba(24,24,27,0.2)" stroke-width="2"/>
+
+                <!-- Минималистичные снежинки -->
+                <g stroke="#EAE3D6" stroke-width="3" stroke-linecap="round">
+                    <path d="M150,160 L150,196 M132,178 L168,178 M137,165 L163,191 M163,165 L137,191"/>
+                    <path d="M645,205 L645,235 M630,220 L660,220 M634,209 L656,231 M656,209 L634,231"/>
+                </g>
+
+                <!-- Хвойная веточка сверху -->
+                <g transform="translate(400, 265)" fill="none" stroke="#1E3F20" stroke-width="3" stroke-linecap="round">
+                    <path d="M0,-65 L0,45"/>
+                    <path d="M0,-45 L-28,-22 M0,-45 L28,-22"/>
+                    <path d="M0,-18 L-42,10 M0,-18 L42,10"/>
+                    <path d="M0,12 L-54,42 M0,12 L54,42"/>
+                    <circle cx="-12" cy="-24" r="4.5" fill="#8B1E24" stroke="none"/>
+                    <circle cx="16" cy="2" r="4.5" fill="#8B1E24" stroke="none"/>
+                </g>
+
+                <!-- Круг с инициалом друга -->
+                <circle cx="400" cy="510" r="96" fill="#EAE3D6" stroke="rgba(24,24,27,0.22)" stroke-width="2"/>
+                <text x="400" y="542" font-family="Georgia, serif" font-size="92" fill="#8B1E24" text-anchor="middle">${initial}</text>
+
+                <text x="400" y="680" font-family="Georgia, serif" font-size="44" fill="#18181B" text-anchor="middle">${safeName}</text>
+                <text x="400" y="726" font-family="sans-serif" font-size="20" letter-spacing="3" fill="#524E47" text-anchor="middle">2026 → 2027</text>
+
+                <!-- Спокойный сугроб внизу -->
+                <path d="M34,835 Q250,790 440,825 T766,812 L766,966 L34,966 Z" fill="#EAE3D6"/>
+
+                <!-- Тонкая подсказка имени файла для загрузки на GitHub -->
+                <text x="400" y="905" font-family="monospace" font-size="18" fill="#524E47" text-anchor="middle">${safePath}</text>
+            </svg>`;
+
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        /* =========================================================================
+           3. ПОИСК ИМЕНИ И УПРАВЛЕНИЕ 3 ЭТАПАМИ
+           ========================================================================= */
+        function normalizeName(value) {
+            return value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+        }
+
+        function formatDisplayName(value) {
+            const clean = value.trim().replace(/\s+/g, ' ');
+            return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : '';
+        }
+
+        function formatCardNumber(id) {
+            const num = String(id).padStart(2, '0');
+            return `№ ${num} / ${TOTAL_CARDS}`;
+        }
+
+        function findFriend(rawInput) {
+            const normalized = normalizeName(rawInput);
+            const match = FRIENDS.find(item =>
+                normalizeName(item.name) === normalized ||
+                item.aliases.some(alias => normalizeName(alias) === normalized)
+            );
+
+            if (match) {
+                return match;
+            }
+
+            // Тёплая универсальная открытка, если имени нет в списке
+            const niceName = formatDisplayName(rawInput);
+            return {
+                id: 0,
+                name: niceName,
+                photo: 'photos/new-year-2027.jpg',
+                title: `${niceName}, с Новым 2027 годом!`,
+                paragraphs: [
+                    'Рад, что ты заглянул сюда перед самым Новым годом. Пусть последние дни декабря пройдут спокойно, без лишней спешки и в хорошем настроении.',
+                    'Желаю, чтобы 2027-й принёс ясные цели, надёжных людей рядом и побольше тёплых моментов, которые захочется запомнить надолго.'
+                ],
+                signoff: 'С наступающим 2027 годом!'
+            };
+        }
+
+        // Элементы DOM
+        const stageEntry = document.getElementById('stage-entry');
+        const stageClosed = document.getElementById('stage-closed');
+        const stageOpen = document.getElementById('stage-open');
+
+        const nameForm = document.getElementById('name-form');
+        const nameInput = document.getElementById('name-input');
+        const inputError = document.getElementById('input-error');
+
+        const closedCard = document.getElementById('closed-card');
+        const closedNumber = document.getElementById('closed-number');
+        const closedTag = document.getElementById('closed-tag');
+
+        const openPhoto = document.getElementById('open-photo');
+        const openPhotoCaption = document.getElementById('open-photo-caption');
+        const openNumber = document.getElementById('open-number');
+        const openTitle = document.getElementById('open-title');
+        const openParagraphs = document.getElementById('open-paragraphs');
+        const openSignoff = document.getElementById('open-signoff');
+
+        const btnBackFromClosed = document.getElementById('btn-back-from-closed');
+        const btnChangeName = document.getElementById('btn-change-name');
+        const btnFoldCard = document.getElementById('btn-fold-card');
+
+        let isTransitioning = false;
+
+        function switchStage(targetStage) {
+            [stageEntry, stageClosed, stageOpen].forEach(panel => {
+                if (panel === targetStage) {
+                    panel.classList.remove('stage-hidden');
+                    requestAnimationFrame(() => panel.classList.add('stage-visible'));
+                } else {
+                    panel.classList.remove('stage-visible');
+                    panel.classList.add('stage-hidden');
+                }
+            });
+        }
+
+        function showClosedCard(rawName) {
+            const friend = findFriend(rawName);
+            const cardLabel = friend.id > 0 ? formatCardNumber(friend.id) : 'ЗИМА · 2027';
+
+            // Обложка закрытой открытки
+            closedNumber.textContent = cardLabel;
+            closedTag.textContent = friend.name;
+            closedCard.classList.remove('is-untying');
+
+            // Подготовка разворота
+            openNumber.textContent = cardLabel;
+            openTitle.textContent = friend.title;
+            openPhotoCaption.textContent = friend.name;
+            openSignoff.textContent = friend.signoff || 'С Новым годом!';
+
+            openParagraphs.innerHTML = '';
+            friend.paragraphs.forEach(paragraph => {
+                const p = document.createElement('p');
+                p.textContent = paragraph;
+                openParagraphs.appendChild(p);
+            });
+
+            // Загрузка реального фото с надёжным onerror-фоллбэком
+            openPhoto.onerror = function () {
+                this.onerror = null;
+                this.src = createWinterPhotoPlaceholder(friend.photo, friend.name);
+            };
+            openPhoto.alt = `Фото: ${friend.name}`;
+            openPhoto.src = friend.photo;
+
+            switchStage(stageClosed);
+        }
+
+        function untieAndOpenCard() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            closedCard.classList.add('is-untying');
+            triggerGoldenSparks();
+
+            setTimeout(() => {
+                switchStage(stageOpen);
+                isTransitioning = false;
+            }, 300);
+        }
+
+        function resetToEntry() {
+            nameInput.value = '';
+            inputError.classList.add('opacity-0');
+            switchStage(stageEntry);
+            setTimeout(() => nameInput.focus(), 100);
+        }
+
+        // Обработка формы
+        nameForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const val = nameInput.value.trim();
+
+            if (!val) {
+                inputError.classList.remove('opacity-0');
+                nameInput.focus();
+                return;
+            }
+
+            inputError.classList.add('opacity-0');
+            showClosedCard(val);
+        });
+
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.trim().length > 0) {
+                inputError.classList.add('opacity-0');
+            }
+        });
+
+        // Клик или Enter/Пробел по закрытой открытке
+        closedCard.addEventListener('click', untieAndOpenCard);
+        closedCard.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                untieAndOpenCard();
+            }
+        });
+
+        btnBackFromClosed.addEventListener('click', resetToEntry);
+        btnChangeName.addEventListener('click', resetToEntry);
+        btnFoldCard.addEventListener('click', () => {
+            closedCard.classList.remove('is-untying');
+            switchStage(stageClosed);
+        });
+
+        /* =========================================================================
+           4. МЯГКИЙ ПАДАЮЩИЙ СНЕГ НА HTML5 CANVAS (СВЕТЛО-КРЕМОВЫЙ ОТТЕНОК)
+           ========================================================================= */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            initSnowflakes();
+        }
+
+        function initSnowflakes() {
+            const count = Math.min(75, Math.floor(window.innerWidth / 18));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.4 + 1.1,
+                    speedY: Math.random() * 0.65 + 0.35,
+                    swayAmp: Math.random() * 0.45 + 0.15,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.35
+                });
+            }
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                const f = snowflakes[i];
+                f.y += f.speedY;
+                f.swayPhase += 0.012;
+                f.x += Math.sin(f.swayPhase) * f.swayAmp;
+
+                if (f.y > snowCanvas.height + 6) {
+                    f.y = -6;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width + 6) f.x = -6;
+                if (f.x < -6) f.x = snowCanvas.width + 6;
+
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(247, 243, 234, ${f.opacity})`;
+                snowCtx.fill();
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        /* =========================================================================
+           5. ДЕЛИКАТНЫЙ ВСПЛЕСК ЗОЛОТИСТЫХ И СНЕЖНЫХ ИСКР ПРИ РАСКРЫТИИ
+           ========================================================================= */
+        const sparkCanvas = document.getElementById('spark-canvas');
+        const sparkCtx = sparkCanvas.getContext('2d');
+        let sparks = [];
+        let sparkAnimating = false;
+
+        function resizeSparkCanvas() {
+            sparkCanvas.width = window.innerWidth;
+            sparkCanvas.height = window.innerHeight;
+        }
+
+        function triggerGoldenSparks() {
+            const originX = sparkCanvas.width / 2;
+            const originY = sparkCanvas.height * 0.42;
+            const palette = ['#F3C978', '#F3EFE7', '#EAE3D6', '#8A2429'];
+
+            for (let i = 0; i < 42; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.8;
+                sparks.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.6,
+                    size: Math.random() * 3.5 + 2,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.014 + 0.012
+                });
+            }
+
+            if (!sparkAnimating) {
+                sparkAnimating = true;
+                animateSparks();
+            }
+        }
+
+        function animateSparks() {
+            sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.08;
+                s.vx *= 0.985;
+                s.alpha -= s.decay;
+
+                if (s.alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                sparkCtx.save();
+                sparkCtx.globalAlpha = s.alpha;
+                sparkCtx.fillStyle = s.color;
+                sparkCtx.beginPath();
+                sparkCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                sparkCtx.fill();
+                sparkCtx.restore();
+            }
+
+            if (sparks.length > 0) {
+                requestAnimationFrame(animateSparks);
+            } else {
+                sparkAnimating = false;
+                sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+            }
+        }
+
+        /* =========================================================================
+           6. ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+           ========================================================================= */
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            resizeSparkCanvas();
+        });
+
+        window.onload = function () {
+            resizeSnowCanvas();
+            resizeSparkCanvas();
+            animateSnow();
+
+            // Поддержка персональной ссылки вида ?for=Саша
+            const params = new URLSearchParams(window.location.search);
+            const prefilled = params.get('for');
+            if (prefilled && prefilled.trim()) {
+                showClosedCard(prefilled);
+            }
+        };
+    </script>
+</body>
+</html>
