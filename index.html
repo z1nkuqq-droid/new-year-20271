@@ -59,6 +59,54 @@
                 radial-gradient(circle at 86% 12%, rgba(253, 230, 138, 0.12) 0%, transparent 36%);
         }
 
+        /* Северное сияние (включается переключателем атмосферы) */
+        .aurora-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1.1s ease;
+            overflow: hidden;
+        }
+
+        body.weather-aurora .aurora-layer {
+            opacity: 1;
+        }
+
+        .aurora-ribbon {
+            position: absolute;
+            top: -12vh;
+            left: -15vw;
+            width: 130vw;
+            height: 58vh;
+            filter: blur(34px);
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
+        }
+
+        .aurora-ribbon-1 {
+            background: radial-gradient(ellipse 58% 45% at 32% 45%, rgba(52, 211, 153, 0.42), rgba(56, 189, 248, 0.2) 48%, transparent 76%);
+            animation: auroraDrift1 13s ease-in-out infinite alternate;
+        }
+
+        .aurora-ribbon-2 {
+            background: radial-gradient(ellipse 52% 42% at 68% 38%, rgba(167, 139, 250, 0.38), rgba(45, 212, 191, 0.22) 52%, transparent 78%);
+            animation: auroraDrift2 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift1 {
+            0% { transform: translate3d(-4%, 0, 0) skewX(-10deg) scaleY(0.92); opacity: 0.72; }
+            50% { transform: translate3d(5%, 3%, 0) skewX(6deg) scaleY(1.12); opacity: 0.98; }
+            100% { transform: translate3d(-2%, -2%, 0) skewX(-6deg) scaleY(1); opacity: 0.8; }
+        }
+
+        @keyframes auroraDrift2 {
+            0% { transform: translate3d(4%, -2%, 0) skewX(8deg) scaleY(1.06); opacity: 0.65; }
+            50% { transform: translate3d(-5%, 4%, 0) skewX(-8deg) scaleY(0.94); opacity: 0.94; }
+            100% { transform: translate3d(2%, 0, 0) skewX(5deg) scaleY(1.08); opacity: 0.78; }
+        }
+
         .star-layer {
             position: fixed;
             inset: 0;
@@ -416,15 +464,189 @@
             transition: opacity 0.1s ease;
         }
 
+        .lamp-beam {
+            pointer-events: none;
+        }
+
         .swing-seat-sway {
             transform-box: fill-box;
             transform-origin: 50% 0%;
             animation: swingSway 4.8s ease-in-out infinite;
         }
 
+        #yard-swings.swing-boost .swing-seat-sway {
+            animation: swingSwayBoost 1.6s ease-in-out 2;
+        }
+
         @keyframes swingSway {
-            0%, 100% { transform: rotate(-3.5deg); }
-            50% { transform: rotate(3.5deg); }
+            0%, 100% { transform: rotate(-5.5deg); }
+            50% { transform: rotate(5.5deg); }
+        }
+
+        @keyframes swingSwayBoost {
+            0%, 100% { transform: rotate(-13deg); }
+            50% { transform: rotate(13deg); }
+        }
+
+        /* Новые персонажи во дворе: девушка с бенгальским огнём, девочка на качелях и пёсик у подъезда */
+        .sparkler-arm {
+            transform-box: fill-box;
+            transform-origin: 12% 70%;
+            animation: sparklerWave 2.4s ease-in-out infinite;
+        }
+
+        #sparkler-girl.sparkle-cheer .sparkler-arm {
+            animation: sparklerCheer 0.7s ease-in-out 2;
+        }
+
+        @keyframes sparklerWave {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(12deg); }
+        }
+
+        @keyframes sparklerCheer {
+            0%, 100% { transform: rotate(-28deg); }
+            50% { transform: rotate(-4deg); }
+        }
+
+        .sparkler-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparklerTwinkle 0.45s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparklerTwinkle {
+            0% { transform: scale(0.75) rotate(0deg); opacity: 0.75; }
+            100% { transform: scale(1.28) rotate(22deg); opacity: 1; }
+        }
+
+        .yard-dog-hop {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: dogIdleHop 2.1s ease-in-out infinite;
+        }
+
+        #dog-walker-group.dog-excited .yard-dog-hop {
+            animation: dogExcitedJump 0.55s ease-in-out 2;
+        }
+
+        @keyframes dogIdleHop {
+            0%, 72%, 100% { transform: translateY(0) rotate(0deg); }
+            84% { transform: translateY(-5px) rotate(-4deg); }
+            92% { transform: translateY(0) rotate(2deg); }
+        }
+
+        @keyframes dogExcitedJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            45% { transform: translateY(-15px) rotate(-10deg); }
+        }
+
+        .dog-tail-wag {
+            transform-box: fill-box;
+            transform-origin: 0% 80%;
+            animation: dogTailWag 0.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes dogTailWag {
+            0% { transform: rotate(-16deg); }
+            100% { transform: rotate(18deg); }
+        }
+
+        /* Анимации артистов во дворе: OG Buda, Kai Angel и 9mice */
+        .artist-groove {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: artistIdleBounce 2.2s ease-in-out infinite;
+        }
+
+        .artist-groove-alt {
+            animation-delay: 0.55s;
+        }
+
+        @keyframes artistIdleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2.4px); }
+        }
+
+        .buda-mic-arm {
+            transform-box: fill-box;
+            transform-origin: 15% 75%;
+            animation: budaMicWave 1.9s ease-in-out infinite;
+        }
+
+        @keyframes budaMicWave {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(9deg); }
+        }
+
+        #og-buda-group.buda-hype {
+            animation: budaJumpHype 0.55s ease-in-out 2;
+        }
+
+        @keyframes budaJumpHype {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-9px) scale(1.03); }
+        }
+
+        .kai-horns-arm {
+            transform-box: fill-box;
+            transform-origin: 85% 75%;
+            animation: kaiHornsRock 2.1s ease-in-out infinite;
+        }
+
+        @keyframes kaiHornsRock {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        #kai-angel-group.viperr-pulse,
+        #ninemice-group.viperr-pulse {
+            filter: drop-shadow(0 0 10px rgba(225, 29, 72, 0.85)) brightness(1.12);
+        }
+
+        #villian-group.dynasty-flash {
+            filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.9)) brightness(1.18);
+        }
+
+        #madk1d-group.madk1d-vibe {
+            animation: budaJumpHype 0.55s ease-in-out 2;
+            filter: drop-shadow(0 0 10px rgba(248, 250, 252, 0.75)) brightness(1.12);
+        }
+
+        #dark-prince-group.prince-glow {
+            filter: drop-shadow(0 0 11px rgba(190, 18, 60, 0.9)) brightness(1.15);
+        }
+
+        #friendly-thug-group.thug-hype {
+            animation: budaJumpHype 0.55s ease-in-out 2;
+            filter: drop-shadow(0 0 11px rgba(56, 189, 248, 0.85)) brightness(1.14);
+        }
+
+        #danger-lyoha-group .lyoha-minion {
+            display: none;
+        }
+
+        #danger-lyoha-group.is-minion .lyoha-normal {
+            display: none;
+        }
+
+        #danger-lyoha-group.is-minion .lyoha-minion {
+            display: block;
+        }
+
+        #danger-lyoha-group.is-minion {
+            filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.9)) brightness(1.08);
+            animation: minionPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes minionPop {
+            0% { transform: scale(0.72) translateY(8px); }
+            60% { transform: scale(1.12) translateY(-6px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        .chain-glint {
+            animation: treeTwinkle 1.6s ease-in-out infinite;
         }
 
         .yard-wire-bulb-1 { animation: treeTwinkle 2.2s ease-in-out infinite; }
@@ -867,11 +1089,138 @@
             text-underline-offset: 3px;
         }
 
+        /* Компактный мини-плеер винила (появляется после запуска музыки) */
+        .vinyl-mini-player {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(12, 20, 40, 0.88);
+            border: 1px solid rgba(230, 194, 122, 0.45);
+            backdrop-filter: blur(10px);
+            font-size: 12.5px;
+            color: var(--gold-bright);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            max-width: min(92vw, 310px);
+        }
+
+        .vinyl-mini-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 600;
+        }
+
+        .vinyl-mini-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(230, 194, 122, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fffbeb;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .vinyl-mini-btn:hover {
+            background: rgba(253, 230, 138, 0.22);
+            transform: scale(1.06);
+        }
+
         .quest-hud {
             position: fixed;
             top: 16px;
             left: 16px;
             z-index: 35;
+        }
+
+        .hud-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .weather-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 999px;
+            background: rgba(12, 20, 40, 0.82);
+            border: 1px solid rgba(230, 194, 122, 0.4);
+            color: #e2e8f0;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .weather-pill:hover {
+            transform: translateY(-1px);
+            border-color: rgba(253, 230, 138, 0.8);
+            color: var(--gold-bright);
+        }
+
+        /* Компактный мини-плеер виниловой пластинки */
+        .vinyl-mini-player {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(12, 20, 40, 0.88);
+            border: 1px solid rgba(230, 194, 122, 0.45);
+            backdrop-filter: blur(10px);
+            color: var(--gold-bright);
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            max-width: min(86vw, 310px);
+        }
+
+        .vinyl-mini-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #f8fafc;
+        }
+
+        .vinyl-mini-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(230, 194, 122, 0.3);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 11px;
+            flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .vinyl-mini-btn:hover {
+            background: rgba(253, 230, 138, 0.2);
+            transform: scale(1.06);
         }
 
         .quest-pill {
@@ -1851,6 +2200,16 @@
                 font-size: 12px;
                 padding: 8px 12px;
             }
+            .weather-pill {
+                font-size: 11.5px;
+                padding: 7px 11px;
+            }
+            .vinyl-mini-player {
+                left: 12px;
+                bottom: 52px;
+                font-size: 11.5px;
+                padding: 6px 10px;
+            }
             .quest-popover {
                 width: min(248px, calc(100vw - 24px));
             }
@@ -1867,6 +2226,14 @@
                 white-space: nowrap;
                 font-size: 12px;
                 padding: 7px 12px;
+            }
+            .vinyl-mini-player {
+                top: 56px;
+                left: 12px;
+                bottom: auto;
+                max-width: calc(100vw - 88px);
+                font-size: 11.5px;
+                padding: 6px 10px;
             }
             .codeword-dialog {
                 padding: 26px 18px 22px;
@@ -1898,25 +2265,20 @@
     </style>
 </head>
 <body>
-    <!-- Фоновые слои: зимнее свечение горизонта, звёзды и салюты -->
+    <!-- Фоновые слои: зимнее свечение горизонта, северное сияние, звёзды и салюты -->
     <div class="horizon-glow" aria-hidden="true"></div>
+    <div id="aurora-layer" class="aurora-layer" aria-hidden="true">
+        <div class="aurora-ribbon aurora-ribbon-1"></div>
+        <div class="aurora-ribbon aurora-ribbon-2"></div>
+    </div>
     <div id="star-layer" class="star-layer" aria-hidden="true"></div>
     <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
-    <!-- Пролёт Деда Мороза на санях с упряжкой оленей впереди и надписью «С Новым годом!» -->
+    <!-- Пролёт Деда Мороза на санях по ночному небу -->
     <div class="santa-layer" aria-hidden="true">
-        <div id="santa-sleigh" class="santa-sleigh" title="Нажми на Деда Мороза!">
-            <svg viewBox="0 0 360 140" width="100%" height="100%" overflow="visible">
-                <!-- Золотая надпись над санями -->
-                <text id="santa-banner-text" x="180" y="28" text-anchor="middle" font-size="22" class="santa-banner-text">С Новым годом!</text>
-
-                <!-- Волшебный звёздный след за санями -->
-                <g fill="#fef08a" opacity="0.78">
-                    <circle cx="14" cy="96" r="2.2" />
-                    <circle cx="26" cy="88" r="1.6" />
-                    <circle cx="8" cy="84" r="1.4" />
-                    <circle cx="34" cy="102" r="1.8" />
-                </g>
+        <div id="santa-sleigh" class="santa-sleigh" title="Поймай Деда Мороза!">
+            <svg viewBox="0 0 360 128" width="100%" height="100%" overflow="visible">
+                <text id="santa-banner-text" x="155" y="28" text-anchor="middle" font-size="22" class="santa-banner-text">С Новым годом!</text>
 
                 <!-- Сани Деда Мороза и мешок с подарками -->
                 <g id="sleigh-body">
@@ -2337,8 +2699,8 @@
                     <rect x="508" y="269" width="4" height="4" rx="1" fill="#fde68a" opacity="0.55" />
                 </g>
 
-                <!-- Классические дворовые металлические качели (справа от центра) -->
-                <g id="yard-swings">
+                <!-- Классические дворовые металлические качели с девочкой (справа от центра) -->
+                <g id="yard-swings" class="secret-clickable" title="Нажми на качели">
                     <ellipse cx="888" cy="288" rx="34" ry="5" fill="#0f172a" opacity="0.34" />
                     <!-- А-образные стойки -->
                     <line x1="858" y1="288" x2="868" y2="224" stroke="#334155" stroke-width="3" stroke-linecap="round" />
@@ -2348,13 +2710,36 @@
                     <!-- Перекладина со снегом -->
                     <line x1="864" y1="224" x2="914" y2="224" stroke="#475569" stroke-width="3.4" stroke-linecap="round" />
                     <path d="M866,222.5 Q889,220 912,222.5" stroke="#f8fafc" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.88" />
-                    <!-- Покачивающееся сиденье на цепях/прутьях -->
+                    <!-- Покачивающееся сиденье на цепях/прутьях с девочкой в розовом пуховике -->
                     <g class="swing-seat-sway">
                         <line x1="879" y1="225" x2="879" y2="269" stroke="#94a3b8" stroke-width="1.3" />
                         <line x1="899" y1="225" x2="899" y2="269" stroke="#94a3b8" stroke-width="1.3" />
+                        <!-- Девочка на качелях -->
+                        <g id="swing-girl">
+                            <path d="M884,268 L880,281 L885,282 L888,269 Z" fill="#1e293b" />
+                            <path d="M893,268 L890,281 L895,282 L897,269 Z" fill="#0f172a" />
+                            <path d="M881,250 Q883,244 889,245 Q896,244 897,250 L898,269 Q889,272 880,269 Z" fill="#db2777" stroke="#fbcfe8" stroke-opacity="0.4" stroke-width="0.7" />
+                            <path d="M883,245 Q889,249 895,245 Q896,248 889,250 Q882,248 883,245 Z" fill="#5eead4" />
+                            <path d="M894,247 Q903,251 907,258 L903,259 Q899,253 892,249 Z" fill="#2dd4bf" />
+                            <path d="M882,253 L879,255" stroke="#be185d" stroke-width="3.6" stroke-linecap="round" />
+                            <path d="M896,253 L899,255" stroke="#be185d" stroke-width="3.6" stroke-linecap="round" />
+                            <circle cx="879" cy="255" r="2.2" fill="#f8fafc" />
+                            <circle cx="899" cy="255" r="2.2" fill="#f8fafc" />
+                            <circle cx="889" cy="239" r="5.6" fill="url(#skinAnimeCool)" />
+                            <circle cx="887.2" cy="239" r="0.9" fill="#0f172a" />
+                            <circle cx="890.8" cy="239" r="0.9" fill="#0f172a" />
+                            <path d="M887.5,241.5 Q889,243 890.5,241.5" stroke="#8a4b38" stroke-width="0.8" fill="none" stroke-linecap="round" />
+                            <path d="M883,238 Q884,230 889,230 Q894,230 895,238 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6" />
+                            <circle cx="889" cy="228.5" r="2.5" fill="#fbcfe8" />
+                        </g>
                         <rect x="875" y="268" width="28" height="4.5" rx="1.5" fill="#9a3412" stroke="#451a03" stroke-width="0.7" />
-                        <path d="M876,268 Q889,265.5 902,268 Z" fill="#f1f5f9" opacity="0.9" />
                     </g>
+                </g>
+
+                <!-- Облачко-реплика девочки на качелях -->
+                <g id="swing-bubble" class="speech-bubble">
+                    <rect x="836" y="190" width="112" height="24" rx="9" fill="#fffbeb" stroke="#f472b6" stroke-width="1.5" />
+                    <text id="swing-bubble-text" x="892" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Выше к звёздам! ❄️</text>
                 </g>
 
                 <!-- Низкий металлический дворовый заборчик вдоль сугробов -->
@@ -2411,12 +2796,132 @@
 
             <!-- МЯГКИЕ ТЕНИ НА СНЕГУ ПОД ПЕРСОНАЖАМИ -->
             <g fill="#1e293b" opacity="0.34">
+                <ellipse cx="58" cy="330" rx="22" ry="5" />
+                <ellipse cx="112" cy="330" rx="22" ry="5" />
                 <ellipse cx="192" cy="329" rx="19" ry="4.5" />
                 <ellipse cx="248" cy="327" rx="29" ry="5.8" />
                 <ellipse cx="304" cy="329" rx="19" ry="4.5" />
+                <ellipse cx="360" cy="330" rx="20" ry="4.6" />
+                <ellipse cx="402" cy="330" rx="20" ry="4.6" />
+                <ellipse cx="450" cy="330" rx="20" ry="4.6" />
+                <ellipse cx="516" cy="330" rx="20" ry="4.6" />
                 <ellipse cx="568" cy="331" rx="23" ry="5.2" />
                 <ellipse cx="792" cy="331" rx="23" ry="5.2" />
+                <ellipse cx="842" cy="331" rx="20" ry="4.8" />
+                <ellipse cx="948" cy="331" rx="21" ry="4.8" />
+                <ellipse cx="994" cy="331" rx="21" ry="4.8" />
                 <ellipse cx="1142" cy="333" rx="78" ry="7.8" />
+                <ellipse cx="1312" cy="330" rx="34" ry="5.2" />
+            </g>
+
+            <!-- ===============================================================
+                 СЛЕВА ОТ OG BUDA: FRIENDLY THUG 52 NGG (ПО ФОТО: КОРОТКАЯ СТРИЖКА, ОЧКИ БЕЗ ОПРАВЫ, ЧЁРНАЯ ПАРКА С БЕЛЫМ МЕХОМ И СЕРОЕ ХУДИ «ЗЕНИТ»)
+                 =============================================================== -->
+            <g id="friendly-thug-group" class="artist-groove artist-groove-alt secret-clickable" filter="url(#charRimGlow)" title="Нажми на FRIENDLY THUG 52 NGG">
+                <!-- Широкие тёмные штаны и зимние кроссовки -->
+                <path d="M48,298 L44,325 L53,325 L56,299 Z" fill="#0f172a" />
+                <path d="M59,298 L62,325 L71,325 L67,298 Z" fill="#18181b" />
+                <path d="M42,324 Q48,322 55,326 L55,330 L41,330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+                <path d="M61,324 Q67,322 73,326 L73,330 L60,330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+                <!-- Белая пушистая меховая опушка капюшона парки за плечами (как на фото!) -->
+                <path d="M39,264 Q42,250 58,251 Q74,250 77,264 Q71,269 58,268 Q45,269 39,264 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9" />
+                <!-- Объёмная чёрная зимняя парка со светоотражающими полосками на рукавах/груди -->
+                <path d="M41,264 Q45,257 58,258 Q71,257 75,264 L76,302 Q58,307 40,302 Z" fill="#090b10" stroke="#334155" stroke-width="0.85" />
+                <!-- Светло-серое худи внутри расстёгнутой парки с белыми шнурками и синим лого «Зенит» -->
+                <path d="M50,259 L66,259 L65,301 L51,301 Z" fill="#cbd5e1" />
+                <path d="M51,258 Q58,266 65,258" stroke="#e2e8f0" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                <line x1="55.5" y1="264" x2="54.8" y2="278" stroke="#ffffff" stroke-width="1.05" stroke-linecap="round" />
+                <line x1="60.5" y1="264" x2="61.2" y2="278" stroke="#ffffff" stroke-width="1.05" stroke-linecap="round" />
+                <!-- Маленькая голубая эмблема Зенита на груди худи -->
+                <path d="M54.5,281 L62,279.5 L61,283 L55,283 Z" fill="#0284c7" />
+                <circle cx="58.2" cy="278.5" r="0.7" fill="#eab308" />
+                <!-- Светоотражающие серебристые полосы на чёрной парке -->
+                <rect x="42" y="279" width="7" height="2.6" rx="0.6" fill="#e2e8f0" opacity="0.88" />
+                <rect x="67" y="279" width="7" height="2.6" rx="0.6" fill="#e2e8f0" opacity="0.88" />
+                <!-- Руки в карманах парки -->
+                <path d="M42,269 Q37,281 44,291" stroke="#11131a" stroke-width="5.6" stroke-linecap="round" fill="none" />
+                <path d="M74,269 Q79,281 72,291" stroke="#11131a" stroke-width="5.6" stroke-linecap="round" fill="none" />
+                <!-- Голова: очень короткая стрижка ёжик, усики + бородка и светлые безободковые очки -->
+                <rect x="55.5" y="253" width="5" height="6" rx="2" fill="#d9a58b" />
+                <path d="M50,245 Q50,233 58,233 Q66,233 66,245 Q65,254 58,256 Q51,254 50,245 Z" fill="url(#skinAnimeWarm)" />
+                <!-- Короткий ёжик (buzzcut) -->
+                <path d="M50.5,241 Q51,232.5 58,232.5 Q65,232.5 65.5,241 Q62,237.5 58,237.5 Q54,237.5 50.5,241 Z" fill="#6b4f3b" opacity="0.72" />
+                <!-- Прямоугольные жёлто-янтарные очки без оправы -->
+                <rect x="51.2" y="242.5" width="6" height="3.3" rx="0.7" fill="#fde68a" fill-opacity="0.32" stroke="#d4af37" stroke-width="0.55" />
+                <rect x="58.8" y="242.5" width="6" height="3.3" rx="0.7" fill="#fde68a" fill-opacity="0.32" stroke="#d4af37" stroke-width="0.55" />
+                <line x1="57.2" y1="243.8" x2="58.8" y2="243.8" stroke="#d4af37" stroke-width="0.65" />
+                <circle cx="54.2" cy="244.1" r="0.95" fill="#0f172a" />
+                <circle cx="61.8" cy="244.1" r="0.95" fill="#0f172a" />
+                <!-- Тонкие усы и аккуратная бородка (как на фото!) -->
+                <path d="M55.2,249.6 Q58,248.8 60.8,249.6" stroke="#3b2416" stroke-width="0.9" fill="none" stroke-linecap="round" />
+                <path d="M55.4,253.8 Q58,256.2 60.6,253.8 L59.8,252.6 Q58,253.5 56.2,252.6 Z" fill="#3b2416" />
+            </g>
+
+            <!-- Облачко-реплика FRIENDLY THUG 52 NGG -->
+            <g id="friendly-thug-bubble" class="speech-bubble">
+                <rect x="10" y="146" width="194" height="26" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+                <polygon points="54,172 62,172 58,180" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1" />
+                <text id="friendly-thug-bubble-text" x="107" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">52! Да здравствует Питер! 🖐✌️</text>
+            </g>
+
+            <!-- ===============================================================
+                 СЛЕВА У ПЯТИЭТАЖКИ: OG BUDA (ПО ФОТО: УШАНКА, МЯТНО-КОРИЧНЕВЫЙ ЖИЛЕТ, ПЭЧВОРК-ШТАНЫ, ТЕЛЕФОН)
+                 =============================================================== -->
+            <g id="og-buda-group" class="artist-groove secret-clickable" filter="url(#charRimGlow)" title="Нажми на OG Buda">
+                <!-- Штаны пэчворк (коричневые, оливковые, серо-голубые вставки) и кроссовки -->
+                <path d="M102,297 L97,325 L107,325 L110,299 Z" fill="#5c4636" />
+                <path d="M113,297 L116,325 L126,325 L122,297 Z" fill="#475569" />
+                <!-- Цветные патчи на штанах -->
+                <polygon points="101,303 108,305 106,313 99,311" fill="#4d6b45" />
+                <polygon points="99,314 106,315 105,323 98,322" fill="#94a3b8" />
+                <polygon points="114,302 122,304 123,312 115,310" fill="#b47b4e" />
+                <polygon points="116,313 124,314 125,322 117,322" fill="#3f5a3a" />
+                <path d="M95,324 Q101,322 108,326 L108,330 L94,330 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6" />
+                <path d="M115,324 Q121,322 128,326 L128,330 L114,330 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6" />
+                <!-- Выцветшая коричневая оверсайз-футболка под жилеткой -->
+                <path d="M96,265 Q100,258 112,259 Q124,258 128,265 L129,301 Q112,305 95,301 Z" fill="#57473d" />
+                <!-- Объёмная дутая жилетка мятно-коричневого тай-дай окраса -->
+                <path d="M98,262 L111,262 L110,298 Q103,300 97,297 Z" fill="#6b9e92" stroke="#99c2b8" stroke-width="0.7" />
+                <path d="M113,262 L126,262 L127,297 Q121,300 114,298 Z" fill="#9c7248" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+                <!-- Тай-дай пятна и прострочка жилетки -->
+                <ellipse cx="103" cy="276" rx="4.5" ry="6" fill="#d1fae5" opacity="0.35" />
+                <ellipse cx="121" cy="274" rx="4.5" ry="5.5" fill="#7aa899" opacity="0.45" />
+                <path d="M98,275 L110,275 M114,275 L126,275 M97,287 L110,287 M114,287 L127,287" stroke="#3f342c" stroke-width="0.9" opacity="0.5" />
+                <!-- Серебряные цепочки на шее -->
+                <path d="M106,261 Q112,270 118,261" stroke="#e2e8f0" stroke-width="1.5" fill="none" class="chain-glint" />
+                <!-- Правая рука держит смартфон перед собой -->
+                <path d="M98,268 Q92,279 102,282" stroke="#57473d" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <circle cx="103" cy="282" r="2.7" fill="url(#skinAnimeWarm)" />
+                <rect x="103" y="274" width="6.5" height="9.5" rx="1.4" fill="#3b2f26" stroke="#cbd5e1" stroke-width="0.7" />
+                <!-- Левая рука поднята к шапке-ушанке (как на фото!) -->
+                <g class="buda-mic-arm">
+                    <path d="M126,267 Q136,260 132,243 Q129,235 123,234" stroke="#d9a58b" stroke-width="4.4" stroke-linecap="round" fill="none" />
+                    <path d="M125,267 L131,262" stroke="#57473d" stroke-width="5.4" stroke-linecap="round" />
+                </g>
+                <!-- Голова, тёмная чёлка, узкие тёмные очки и пушистая оливково-бежевая ушанка -->
+                <rect x="109.5" y="254" width="5" height="5" rx="2" fill="#d9a58b" />
+                <path d="M103,245 Q103,235 112,235 Q121,235 121,246 Q120,254 112,256 Q104,254 103,245 Z" fill="url(#skinAnimeWarm)" />
+                <!-- Тёмные волосы из-под ушанки -->
+                <path d="M104,242 Q108,236 112,239 Q116,236 120,242 L119,243 Q112,240 105,243 Z" fill="#3b2416" />
+                <!-- Узкие прямоугольные тонированные очки без оправы -->
+                <rect x="104.5" y="243.5" width="6.2" height="3.2" rx="0.8" fill="#1e293b" fill-opacity="0.86" stroke="#94a3b8" stroke-width="0.5" />
+                <rect x="112.5" y="243.5" width="6.2" height="3.2" rx="0.8" fill="#1e293b" fill-opacity="0.86" stroke="#94a3b8" stroke-width="0.5" />
+                <line x1="110.7" y1="244.7" x2="112.5" y2="244.7" stroke="#94a3b8" stroke-width="0.6" />
+                <path d="M109.2,251.2 Q112,252.2 114.8,251" stroke="#7c4a3a" stroke-width="0.95" fill="none" stroke-linecap="round" />
+                <!-- Пушистая шапка-ушанка (оливковый верх + бежевый мех + опущенные ушки) -->
+                <path d="M101,238 Q103,225 112,225 Q121,225 123,238 Z" fill="#556b2f" stroke="#36471d" stroke-width="0.7" />
+                <!-- Меховой отворот спереди -->
+                <rect x="102.5" y="230" width="19" height="8.5" rx="3.2" fill="#e6cfa8" stroke="#cbb084" stroke-width="0.7" />
+                <!-- Опущенные меховые уши ушанки по бокам -->
+                <path d="M102,237 Q97,246 99,257 Q103,258 105,250 Z" fill="#e6cfa8" stroke="#556b2f" stroke-width="1.2" />
+                <path d="M122,237 Q127,244 125,252 Q121,253 119,246 Z" fill="#e6cfa8" stroke="#556b2f" stroke-width="1.2" />
+            </g>
+
+            <!-- Облачко-реплика OG Buda -->
+            <g id="og-buda-bubble" class="speech-bubble">
+                <rect x="18" y="180" width="206" height="26" rx="10" fill="#fffbeb" stroke="#6b9e92" stroke-width="1.6" />
+                <polygon points="108,206 116,206 112,214" fill="#fffbeb" stroke="#6b9e92" stroke-width="1.1" />
+                <text id="og-buda-bubble-text" x="121" y="197" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Йоу, Гриша в ушанке на связи! 🔥</text>
             </g>
 
             <!-- ===============================================================
@@ -2565,6 +3070,233 @@
             <g id="hey-bubble" class="speech-bubble">
                 <rect x="296" y="196" width="52" height="24" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
                 <text x="322" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Эй! 😠</text>
+            </g>
+
+            <!-- ===============================================================
+                 ДУЭТ «ДИНАСТИЯ»: VILLIAN (x=360) И MADK1D (x=402) РЯДОМ ПО ФОТО
+                 =============================================================== -->
+            <!-- VILLIAN (по фото: тёмные кудрявые волосы, большие чёрные очки на лбу, чёрная куртка, камера и CD «Династия») -->
+            <g id="villian-group" class="artist-groove secret-clickable" filter="url(#charRimGlow)" title="Нажми на Villian">
+                <!-- Тёмные широкие брюки и ботинки -->
+                <path d="M352,298 L348,325 L356,325 L359,299 Z" fill="#090b10" />
+                <path d="M361,298 L364,325 L372,325 L368,298 Z" fill="#18181b" />
+                <path d="M346,324 Q352,322 358,326 L358,330 L345,330 Z" fill="#0f172a" />
+                <path d="M363,324 Q369,322 374,326 L374,330 L362,330 Z" fill="#090b10" />
+                <!-- Тёмная винтажная куртка с бордовой подкладкой / футболкой «Красивое Зло» -->
+                <path d="M346,265 Q350,257 360,258 Q370,257 374,265 L375,301 Q360,306 345,301 Z" fill="url(#blackCoatGrad)" stroke="#991b1b" stroke-opacity="0.55" stroke-width="0.9" />
+                <path d="M355,260 L365,260 L363,275 L357,275 Z" fill="#7f1d1d" />
+                <!-- Левая рука с ретро-камерой (как на обложке фото) -->
+                <path d="M347,269 Q341,278 345,286" stroke="#18181b" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <rect x="336" y="282" width="11" height="8" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.7" />
+                <circle cx="341.5" cy="286" r="2.6" fill="#020617" stroke="#cbd5e1" stroke-width="0.8" />
+                <!-- Правая рука с красным CD «Династия» -->
+                <path d="M373,269 Q379,278 375,286" stroke="#11131a" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <circle cx="376" cy="287" r="4.6" fill="#dc2626" stroke="#fca5a5" stroke-width="0.8" />
+                <circle cx="376" cy="287" r="1.4" fill="#0f172a" />
+                <!-- Голова: тёмные густые кудрявые волосы, выразительные брови и большие чёрные очки на лбу -->
+                <rect x="357.5" y="254" width="4.8" height="5" rx="2" fill="#d9a58b" />
+                <!-- Кудрявый объём волос сзади -->
+                <path d="M349,243 Q346,232 353,228 Q360,224 367,228 Q374,232 371,244 Q373,252 367,255 L353,255 Q347,252 349,243 Z" fill="#1c1411" />
+                <path d="M352,246 Q352,236 360,236 Q368,236 368,247 Q367,255 360,257 Q353,255 352,246 Z" fill="url(#skinAnimeWarm)" />
+                <!-- Густые брови и спокойный взгляд -->
+                <path d="M354.5,244 L358.5,243.5 M361.5,243.5 L365.5,244" stroke="#1c1411" stroke-width="1.35" stroke-linecap="round" />
+                <circle cx="356.5" cy="246.2" r="1.1" fill="#0f172a" />
+                <circle cx="363.5" cy="246.2" r="1.1" fill="#0f172a" />
+                <path d="M357.5,252 Q360,253.2 362.5,252" stroke="#8a4b38" stroke-width="1" fill="none" stroke-linecap="round" />
+                <!-- Большие чёрные очки, поднятые на лоб (как на фото!) -->
+                <path d="M351.5,236.5 Q355.5,233.5 359.5,236.5 L359,241.2 Q355.5,242.5 352,240.5 Z" fill="#020617" stroke="#64748b" stroke-width="0.6" />
+                <path d="M360.5,236.5 Q364.5,233.5 368.5,236.5 L368,240.5 Q364.5,242.5 361,241.2 Z" fill="#020617" stroke="#64748b" stroke-width="0.6" />
+                <line x1="359.2" y1="238" x2="360.8" y2="238" stroke="#64748b" stroke-width="0.8" />
+            </g>
+
+            <!-- MADK1D (по фото: платиновое лохматое каре, чёрные очки на голове, септум, чёрно-белый полосатый свитер) -->
+            <g id="madk1d-group" class="artist-groove artist-groove-alt secret-clickable" filter="url(#charRimGlow)" title="Нажми на madk1d">
+                <!-- Чёрные джинсы и ботинки -->
+                <path d="M394,298 L390,325 L398,325 L401,299 Z" fill="#0f172a" />
+                <path d="M403,298 L406,325 L414,325 L410,298 Z" fill="#18181b" />
+                <path d="M388,324 Q394,322 400,326 L400,330 L387,330 Z" fill="#090b10" />
+                <path d="M405,324 Q411,322 416,326 L416,330 L404,330 Z" fill="#0f172a" />
+                <!-- Фирменный чёрно-белый полосатый мохеровый свитер (как на фото!) -->
+                <path d="M388,264 Q392,257 402,258 Q412,257 416,264 L417,301 Q402,306 387,301 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7" />
+                <!-- Горизонтальные чёрные полосы свитера -->
+                <path d="M389,264 L415,264 M388,271 L416,271 M388,278 L416,278 M388,285 L416,285 M387,292 L417,292 M388,299 L416,299" stroke="#090b10" stroke-width="3.6" />
+                <!-- Руки сложены спереди в полосатых рукавах (как на интервью с фото) -->
+                <path d="M390,268 Q384,282 396,292" stroke="#11131a" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <path d="M414,268 Q420,282 408,292" stroke="#11131a" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <circle cx="402" cy="292.5" r="3.4" fill="#f3e8e2" />
+                <!-- Голова: платиновое лохматое каре/маллет, очки на голове и септум -->
+                <rect x="399.5" y="254" width="4.8" height="5" rx="2" fill="#dcc3b8" />
+                <!-- Задний слой белых лохматых волос до плеч -->
+                <path d="M391,240 Q387,252 390,261 L414,261 Q417,252 413,240 Q412,226 402,225 Q392,226 391,240 Z" fill="#e5e2d9" stroke="#cbd5e1" stroke-width="0.6" />
+                <path d="M394,246 Q394,236 402,236 Q410,236 410,247 Q409,255 402,257 Q395,255 394,246 Z" fill="#f5e6de" />
+                <!-- Выразительный слегка хмурый взгляд и пирсинг-септум -->
+                <circle cx="399" cy="246.2" r="1.1" fill="#0f172a" />
+                <circle cx="405.2" cy="246.2" r="1.1" fill="#0f172a" />
+                <path d="M401.2,249.6 Q402,251.2 402.8,249.6" stroke="#cbd5e1" stroke-width="0.95" fill="none" />
+                <path d="M399.8,252.8 Q402,251.8 404.2,252.8" stroke="#8a4b38" stroke-width="0.95" fill="none" stroke-linecap="round" />
+                <!-- Рваная платиновая чёлка -->
+                <path d="M391,242 Q391,228 402,227 Q413,228 413,242 L408,238 L405,243 L401,238 L397,243 Z" fill="#f1efe7" />
+                <!-- Чёрные очки, закинутые на макушку (как на фото!) -->
+                <rect x="394" y="227.5" width="7" height="4.2" rx="1.6" fill="#090b10" stroke="#94a3b8" stroke-width="0.6" />
+                <rect x="403" y="227.5" width="7" height="4.2" rx="1.6" fill="#090b10" stroke="#94a3b8" stroke-width="0.6" />
+                <line x1="401" y1="229.5" x2="403" y2="229.5" stroke="#94a3b8" stroke-width="0.8" />
+            </g>
+
+            <!-- Облачко-реплика Villian -->
+            <g id="villian-bubble" class="speech-bubble">
+                <rect x="266" y="172" width="188" height="26" rx="10" fill="#0f172a" stroke="#dc2626" stroke-width="1.6" />
+                <polygon points="356,198 364,198 360,206" fill="#0f172a" stroke="#dc2626" stroke-width="1.1" />
+                <text id="villian-bubble-text" x="360" y="189" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">ДИНАСТИЯ на репите! 💿</text>
+            </g>
+
+            <!-- Облачко-реплика madk1d -->
+            <g id="madk1d-bubble" class="speech-bubble">
+                <rect x="314" y="142" width="194" height="26" rx="10" fill="#0f172a" stroke="#f8fafc" stroke-width="1.6" />
+                <polygon points="398,168 406,168 402,176" fill="#0f172a" stroke="#f8fafc" stroke-width="1.1" />
+                <text id="madk1d-bubble-text" x="411" y="159" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">Извините за внимание! 🦓</text>
+            </g>
+
+            <!-- НОВЫЙ ПЕРСОНАЖ 1: ДЕВУШКА В ЛАВАНДОВОМ ПУХОВИКЕ С БЕНГАЛЬСКИМ ОГНЁМ (x=450) -->
+            <g id="sparkler-girl" class="secret-clickable" filter="url(#charRimGlow)" title="Нажми на девушку с бенгальским огнём">
+                <!-- Ноги и белые зимние ботинки -->
+                <path d="M443,298 L439,324 L446,324 L449,299 Z" fill="#1e293b" />
+                <path d="M452,298 L455,324 L462,324 L458,298 Z" fill="#0f172a" />
+                <path d="M437,323 Q442,321.5 448,325 L448,329 L436,329 Z" fill="#e2e8f0" />
+                <path d="M454,323 Q460,321.5 465,325 L465,329 L453,329 Z" fill="#cbd5e1" />
+                <!-- Уютный лавандово-фиолетовый пуховик -->
+                <path d="M438,266 Q441,259 450,260 Q460,259 462,266 L465,301 Q450,306 435,301 Z" fill="#7c3aed" stroke="#ddd6fe" stroke-opacity="0.45" stroke-width="0.85" />
+                <path d="M439,277 Q450,281 461,277 M438,289 Q450,293 462,289" stroke="#4c1d95" stroke-width="1.1" fill="none" opacity="0.65" />
+                <!-- Белый пушистый шарф -->
+                <path d="M441,260 Q450,266 459,260 Q460,265 450,268 Q440,265 441,260 Z" fill="#f8fafc" />
+                <path d="M442,265 Q436,274 438,284 L443,283 Q442,275 446,267 Z" fill="#e2e8f0" />
+                <!-- Свободная рука с тёплым стаканчиком какао -->
+                <path d="M440,270 Q432,277 434,284" stroke="#6d28d9" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <rect x="429" y="280" width="7" height="9" rx="1.5" fill="#dc2626" stroke="#fde68a" stroke-width="0.6" />
+                <!-- Голова, длинные каштановые волосы и белая шапка -->
+                <path d="M441,246 Q437,257 441,265 L459,265 Q463,257 459,246 Z" fill="#451a03" />
+                <rect x="448" y="256" width="4.2" height="5" rx="2" fill="#d9a58b" />
+                <path d="M442,247 Q442,238 450,238 Q458,238 458,248 Q457,256 450,258 Q443,256 442,247 Z" fill="url(#skinAnimeCool)" />
+                <circle cx="447.5" cy="247" r="1.25" fill="#0f172a" />
+                <circle cx="453.2" cy="247" r="1.25" fill="#0f172a" />
+                <ellipse cx="446" cy="250.2" rx="2" ry="1" fill="#fb7185" opacity="0.45" />
+                <ellipse cx="454.5" cy="250.2" rx="2" ry="1" fill="#fb7185" opacity="0.45" />
+                <path d="M448,253 Q450.4,255 452.6,253" stroke="#8a4b38" stroke-width="1" fill="none" stroke-linecap="round" />
+                <path d="M441,244 Q442,232 450,232 Q458,232 459,244 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7" />
+                <circle cx="450" cy="230" r="3.6" fill="#fde68a" />
+                <!-- Правая рука с горящим бенгальским огнём -->
+                <g class="sparkler-arm">
+                    <path d="M459,268 Q470,261 477,253" stroke="#7c3aed" stroke-width="5.4" stroke-linecap="round" fill="none" />
+                    <circle cx="478" cy="252" r="3.1" fill="#f8fafc" />
+                    <!-- Палочка бенгальского огня -->
+                    <line x1="479" y1="251" x2="492" y2="236" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+                    <!-- Искрящаяся звёздочка -->
+                    <g class="sparkler-star">
+                        <circle cx="493" cy="235" r="8" fill="#fde047" opacity="0.32" />
+                        <path d="M493,225 L494.6,233.4 L503,235 L494.6,236.6 L493,245 L491.4,236.6 L483,235 L491.4,233.4 Z" fill="#fffbeb" />
+                        <circle cx="487" cy="229" r="1.3" fill="#fde047" />
+                        <circle cx="499" cy="229" r="1.2" fill="#fbbf24" />
+                        <circle cx="499" cy="241" r="1.2" fill="#fde047" />
+                        <circle cx="487" cy="240" r="1.1" fill="#ffffff" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Облачко-реплика девушки с бенгальским огнём -->
+            <g id="sparkler-bubble" class="speech-bubble">
+                <rect x="392" y="186" width="128" height="25" rx="10" fill="#fffbeb" stroke="#a78bfa" stroke-width="1.5" />
+                <text id="sparkler-bubble-text" x="456" y="202.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">С наступающим! ✨</text>
+            </g>
+
+            <!-- ===============================================================
+                 ДЕНЖЕР ЛЁХА (x=516, ПО ФОТО: ПЫШНЫЕ СВЕТЛЫЕ КУДРИ, ОЧКИ, СЕПТУМ, ОРАНЖЕВЫЙ ТЕЛЕФОН + ПРЕВРАЩЕНИЕ В МИНЬОНА!)
+                 =============================================================== -->
+            <g id="danger-lyoha-group" class="artist-groove secret-clickable" filter="url(#charRimGlow)" title="Нажми на Денжер Лёху">
+                <!-- ОБЫЧНЫЙ ОБРАЗ ДЕНЖЕР ЛЁХИ -->
+                <g class="lyoha-normal">
+                    <!-- Широкие чёрные штаны и кроссовки -->
+                    <path d="M508,298 L504,325 L512,325 L515,299 Z" fill="#0f172a" />
+                    <path d="M517,298 L520,325 L528,325 L524,298 Z" fill="#18181b" />
+                    <path d="M502,324 Q508,322 514,326 L514,330 L501,330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+                    <path d="M519,324 Q525,322 530,326 L530,330 L518,330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.6" />
+                    <!-- Чёрный оверсайз-лонгслив / футболка -->
+                    <path d="M502,264 Q506,257 516,258 Q526,257 530,264 L531,301 Q516,306 501,301 Z" fill="#090b10" stroke="#334155" stroke-width="0.8" />
+                    <!-- Левая рука опущена -->
+                    <path d="M503,268 Q498,280 502,291" stroke="#11131a" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                    <!-- Правая рука держит оранжевый смартфон (как на фото!) -->
+                    <path d="M529,268 Q536,272 534,259" stroke="#11131a" stroke-width="5" stroke-linecap="round" fill="none" />
+                    <circle cx="534" cy="258" r="2.5" fill="url(#skinAnimeWarm)" />
+                    <rect x="531" y="246" width="7.2" height="12.5" rx="1.8" fill="#f97316" stroke="#fdba74" stroke-width="0.7" />
+                    <circle cx="533.2" cy="248.5" r="0.9" fill="#0f172a" />
+                    <circle cx="533.2" cy="251" r="0.9" fill="#0f172a" />
+                    <!-- Голова: пышная осветлённая кудрявая шапка волос, тонкие очки, септум и серёжка -->
+                    <rect x="513.5" y="254" width="4.8" height="5" rx="2" fill="#e0b5a0" />
+                    <!-- Задний тёмно-русый объём волос у корней -->
+                    <path d="M504,242 Q501,231 508,225 Q516,220 524,225 Q531,231 528,243 Q529,250 524,253 L508,253 Q503,250 504,242 Z" fill="#7c6855" />
+                    <path d="M508,246 Q508,236 516,236 Q524,236 524,247 Q523,255 516,257 Q509,255 508,246 Z" fill="url(#skinAnimeWarm)" />
+                    <!-- Серёжка в ухе -->
+                    <circle cx="507.2" cy="248.5" r="1.2" fill="none" stroke="#e2e8f0" stroke-width="0.8" />
+                    <!-- Тонкие металлические прямоугольные очки (как на фото!) -->
+                    <rect x="509.5" y="243" width="5.8" height="4.2" rx="1.2" fill="#e0f2fe" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.65" />
+                    <rect x="516.7" y="243" width="5.8" height="4.2" rx="1.2" fill="#e0f2fe" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="0.65" />
+                    <line x1="515.3" y1="244.6" x2="516.7" y2="244.6" stroke="#cbd5e1" stroke-width="0.65" />
+                    <circle cx="512.4" cy="245.1" r="1" fill="#0f172a" />
+                    <circle cx="519.6" cy="245.1" r="1" fill="#0f172a" />
+                    <!-- Септум в носу и спокойные губы -->
+                    <path d="M515.2,249.4 Q516,250.9 516.8,249.4" stroke="#cbd5e1" stroke-width="0.85" fill="none" />
+                    <path d="M513.8,252.6 Q516,253.2 518.2,252.6" stroke="#9a5c4d" stroke-width="1" fill="none" stroke-linecap="round" />
+                    <!-- Взъерошенные светло-блондинистые кудри сверху -->
+                    <path d="M504,241 L501,235 L506,233 L504,227 L510,228 L511,221 L516,226 L520,221 L522,228 L528,226 L526,233 L531,235 L528,241 L523,238 L520,242 L516,237 L512,242 L508,238 Z" fill="#e7dec8" stroke="#9e8b72" stroke-width="0.55" />
+                </g>
+
+                <!-- СЕКРЕТНАЯ ФОРМА: МЕМНЫЙ МИНЬОН ДЕНЖЕР ЛЁХА (ПО ФОТО!) -->
+                <g class="lyoha-minion">
+                    <!-- Короткие джинсовые ножки и чёрные ботиночки -->
+                    <rect x="506" y="317" width="7" height="9" rx="2" fill="#1d4ed8" />
+                    <rect x="519" y="317" width="7" height="9" rx="2" fill="#1d4ed8" />
+                    <ellipse cx="508.5" cy="327.5" rx="5.5" ry="3.2" fill="#090b10" />
+                    <ellipse cx="523.5" cy="327.5" rx="5.5" ry="3.2" fill="#090b10" />
+                    <!-- Жёлтые ручки и чёрные перчатки -->
+                    <path d="M498,295 Q494,306 497,315" stroke="#facc15" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                    <path d="M534,295 Q538,306 535,315" stroke="#facc15" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                    <circle cx="497.5" cy="316" r="4.2" fill="#090b10" />
+                    <circle cx="534.5" cy="316" r="4.2" fill="#090b10" />
+                    <!-- Два пучка чёрных волос на пробор на макушке -->
+                    <path d="M504,257 Q509,249 515,255 M507,256 Q511,250 515,255" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                    <path d="M528,257 Q523,249 517,255 M525,256 Q521,250 517,255" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                    <!-- Жёлтое капсульное тело миньона -->
+                    <rect x="498" y="254" width="36" height="65" rx="18" fill="#facc15" stroke="#ca8a04" stroke-width="1" />
+                    <!-- Синий джинсовый комбинезон с лямками и карманом с логотипом G -->
+                    <path d="M498,298 L534,298 L534,306 Q534,321 516,321 Q498,321 498,306 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9" />
+                    <rect x="504" y="294" width="24" height="16" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.7" />
+                    <line x1="499" y1="291" x2="506" y2="297" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" />
+                    <line x1="533" y1="291" x2="526" y2="297" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" />
+                    <circle cx="505.5" cy="296.5" r="1.2" fill="#0f172a" />
+                    <circle cx="526.5" cy="296.5" r="1.2" fill="#0f172a" />
+                    <!-- Кармашек с буквой G -->
+                    <rect x="511" y="301" width="10" height="9" rx="2" fill="#1d4ed8" stroke="#60a5fa" stroke-width="0.6" />
+                    <circle cx="516" cy="305.5" r="3" fill="none" stroke="#090b10" stroke-width="1.2" />
+                    <line x1="516" y1="305.5" x2="518.8" y2="305.5" stroke="#090b10" stroke-width="1.1" />
+                    <!-- Ремешок очков и большие серебристые круглые очки -->
+                    <rect x="495" y="268" width="42" height="4.5" rx="1.5" fill="#18181b" />
+                    <circle cx="508.5" cy="270.5" r="8.2" fill="#fef08a" stroke="#cbd5e1" stroke-width="2.6" />
+                    <circle cx="523.5" cy="270.5" r="8.2" fill="#fef08a" stroke="#cbd5e1" stroke-width="2.6" />
+                    <!-- Человеческие прищуренные мемные глаза внутри очков -->
+                    <ellipse cx="508.5" cy="271.2" rx="4.2" ry="1.8" fill="#fffbeb" stroke="#7c2d12" stroke-width="0.7" />
+                    <circle cx="508.5" cy="271.2" r="1.45" fill="#29140a" />
+                    <ellipse cx="523.5" cy="271.2" rx="4.2" ry="1.8" fill="#fffbeb" stroke="#7c2d12" stroke-width="0.7" />
+                    <circle cx="523.5" cy="271.2" r="1.45" fill="#29140a" />
+                    <!-- Носик с золотым септумом и губы (как на фото миньона!) -->
+                    <path d="M513.8,282 Q516,283.8 518.2,282" stroke="#b45309" stroke-width="1.1" fill="none" stroke-linecap="round" />
+                    <path d="M514.6,283.6 Q516,286.2 517.4,283.6" stroke="#fde047" stroke-width="1.1" fill="none" />
+                    <path d="M511,291.5 Q516,293.8 521,291.5" stroke="#9a3412" stroke-width="1.35" fill="none" stroke-linecap="round" />
+                </g>
+            </g>
+
+            <!-- Облачко-реплика Денжер Лёхи -->
+            <g id="danger-lyoha-bubble" class="speech-bubble">
+                <rect x="424" y="152" width="188" height="26" rx="10" fill="#0f172a" stroke="#f97316" stroke-width="1.6" />
+                <polygon points="512,178 520,178 516,186" fill="#0f172a" stroke="#f97316" stroke-width="1.1" />
+                <text id="danger-lyoha-bubble-text" x="518" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">Йоу, чат! С Новым 2027-м! 🧡</text>
             </g>
 
             <!-- ===============================================================
@@ -2724,8 +3456,127 @@
             </g>
 
             <!-- ===============================================================
+                 СПРАВА ОТ СНЕЖКОВ: ТЁМНЫЙ ПРИНЦ (ПО ФОТО: РАСТРЁПАННЫЕ ТЁМНЫЕ ВОЛОСЫ, ЧЁРНЫЙ ПИДЖАК, БЕЛАЯ РУБАШКА, ПИРСИНГ И ЦЕПОЧКА НА ЩЕКЕ)
+                 =============================================================== -->
+            <g id="dark-prince-group" class="artist-groove secret-clickable" filter="url(#charRimGlow)" title="Нажми на тёмного принца">
+                <!-- Узкие чёрные брюки и тёмные ботинки -->
+                <path d="M834,298 L831,326 L839,326 L841,299 Z" fill="#07080d" />
+                <path d="M843,298 L845,326 L853,326 L850,298 Z" fill="#0f1117" />
+                <path d="M829,325 L840,325 L840,331 L828,331 Z" fill="#020305" stroke="#334155" stroke-width="0.55" />
+                <path d="M844,325 L855,325 L855,331 L843,331 Z" fill="#020305" stroke="#334155" stroke-width="0.55" />
+                <!-- Чёрный пиджак/пальто поверх небрежно расстёгнутой белой рубашки (как на фото!) -->
+                <path d="M829,264 Q833,257 842,258 Q851,257 855,264 L856,301 Q842,306 828,301 Z" fill="#0a0b10" stroke="#334155" stroke-width="0.8" />
+                <!-- Белый отложной воротник и расстёгнутый вырез рубашки -->
+                <polygon points="837,258 842,271 847,258" fill="#f8fafc" />
+                <path d="M836,258 L833,265 L839,264 Z M848,258 L851,265 L845,264 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5" />
+                <!-- Руки в рукавах чёрного пиджака -->
+                <path d="M830,268 Q825,280 829,291" stroke="#0f1117" stroke-width="5" stroke-linecap="round" fill="none" />
+                <path d="M854,268 Q859,280 855,291" stroke="#0f1117" stroke-width="5" stroke-linecap="round" fill="none" />
+                <!-- Голова: бледное лицо, густые растрёпанные тёмно-каштановые волосы до плеч, тонкая нить/цепочка от губы к щеке -->
+                <rect x="839.8" y="253" width="4.4" height="6" rx="2" fill="#e5dcd7" />
+                <!-- Задний объёмный слой растрёпанных тёмных волос -->
+                <path d="M830,240 Q826,251 831,261 L835,258 L834,263 L850,263 L852,258 Q857,250 853,239 Q852,224 842,223 Q832,224 830,240 Z" fill="#1c1411" stroke="#3b2b24" stroke-width="0.5" />
+                <path d="M834.5,245 Q834.5,235 842,235 Q849.5,235 849.5,246 Q848.5,254 842,256 Q835.5,254 834.5,245 Z" fill="#f5eeea" />
+                <!-- Мрачный взгляд, тёмные губы, пирсинг в носу и фирменная металлическая нить по щеке (как на фото!) -->
+                <circle cx="839" cy="245.5" r="1.15" fill="#0f172a" />
+                <circle cx="845" cy="245.5" r="1.15" fill="#0f172a" />
+                <circle cx="841.5" cy="248.4" r="0.65" fill="#94a3b8" />
+                <path d="M839.2,251.5 Q842,252.3 844.8,251.5" stroke="#1e1b24" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                <line x1="842.2" y1="251.5" x2="849" y2="246.8" stroke="#94a3b8" stroke-width="0.75" opacity="0.9" />
+                <!-- Густая рваная чёлка, слегка закрывающая глаза -->
+                <path d="M830,244 Q829,227 842,224 Q854,227 854,244 L849,239 L846,246 L842,239 L838,246 L834,240 Z" fill="#231814" />
+                <path d="M835,230 Q842,227 849,230" stroke="#574036" stroke-width="0.9" fill="none" opacity="0.65" />
+            </g>
+
+            <!-- Облачко-реплика тёмного принца -->
+            <g id="dark-prince-bubble" class="speech-bubble">
+                <rect x="746" y="166" width="194" height="26" rx="10" fill="#0f172a" stroke="#be123c" stroke-width="1.6" />
+                <polygon points="838,192 846,192 842,200" fill="#0f172a" stroke="#be123c" stroke-width="1.1" />
+                <text id="dark-prince-bubble-text" x="843" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">Я тёмный принц, с 2027-м 🥀</text>
+            </g>
+
+            <!-- ===============================================================
                  СПРАВА: ФОНАРЬ, ЛАВОЧКА, ПАРЕНЬ С ЛОХМАТЫМИ ЧЁРНЫМИ ВОЛОСАМИ И В НАУШНИКАХ
                  =============================================================== -->
+            <!-- KAI ANGEL (x=948, по фото: более короткая рваная русо-блондинистая причёска, пирсинг, тату на шее, белая оверсайз-футболка и цепь) -->
+            <g id="kai-angel-group" class="artist-groove secret-clickable" filter="url(#charRimGlow)" title="Нажми на Kai Angel">
+                <!-- Широкие чёрные штаны и ботинки -->
+                <path d="M939,297 L935,326 L944,326 L947,299 Z" fill="#05060a" />
+                <path d="M949,297 L952,326 L961,326 L957,297 Z" fill="#0c0e14" />
+                <path d="M932,324 L945,324 L945,331 L931,331 Z" fill="#020305" stroke="#475569" stroke-width="0.6" />
+                <path d="M951,324 L964,324 L964,331 L950,331 Z" fill="#020305" stroke="#475569" stroke-width="0.6" />
+                <!-- Белая оверсайз-футболка / лонгслив (как на фото!) с тонкой серебряной цепью -->
+                <path d="M933,262 Q938,255 948,256 Q958,255 963,262 L965,301 Q948,306 931,301 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.85" />
+                <path d="M942,258 Q948,274 954,258" stroke="#94a3b8" stroke-width="1.2" fill="none" class="chain-glint" />
+                <!-- Правая рука -->
+                <path d="M962,268 Q967,280 964,292" stroke="#e2e8f0" stroke-width="5.6" stroke-linecap="round" fill="none" />
+                <!-- Левая рука с жестом «коза» (Heavy Metal 🤘) -->
+                <g class="kai-horns-arm">
+                    <path d="M934,267 Q924,260 920,250" stroke="#e2e8f0" stroke-width="5.6" stroke-linecap="round" fill="none" />
+                    <circle cx="919.5" cy="249" r="2.8" fill="#f5e6de" />
+                    <path d="M917.5,247 L916,241 M921.5,247 L923,241" stroke="#f5e6de" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+                <!-- Укороченные текстурные русо-блондинистые волосы (аккуратно до середины ушей/шеи) -->
+                <path d="M937,239 Q935,245 938,251 L958,251 Q961,245 959,239 Q957,226 948,225 Q939,226 937,239 Z" fill="#a88358" stroke="#785936" stroke-width="0.55" />
+                <!-- Шея с тату «angel» и лицо с прикрытыми глазами, тату под глазом и пирсингом -->
+                <rect x="945.5" y="253" width="4.8" height="6" rx="2" fill="#f1d3c2" />
+                <line x1="946.2" y1="256.5" x2="949.8" y2="256.5" stroke="#1e293b" stroke-width="0.9" stroke-dasharray="1.2 0.8" />
+                <path d="M940,244 Q940,234 948,234 Q956,234 956,245 Q955,253 948,255 Q941,253 940,244 Z" fill="#f7dfd1" />
+                <!-- Спокойные прикрытые глаза, тату под правым глазом и пирсинг септум + губа -->
+                <path d="M942.5,244.5 Q944.5,246 946.5,244.5 M949.5,244.5 Q951.5,246 953.5,244.5" stroke="#3b2416" stroke-width="1.15" fill="none" stroke-linecap="round" />
+                <line x1="950" y1="247.2" x2="953.5" y2="246.5" stroke="#334155" stroke-width="0.7" opacity="0.75" />
+                <path d="M947.2,248.6 Q948,250 948.8,248.6" stroke="#94a3b8" stroke-width="0.9" fill="none" />
+                <path d="M945.8,251.5 Q948,252.8 950.2,251.5" stroke="#b97468" stroke-width="1.15" fill="none" stroke-linecap="round" />
+                <circle cx="945.6" cy="252" r="0.65" fill="#cbd5e1" />
+                <!-- Короткая рваная русо-золотистая чёлка -->
+                <path d="M937,240 Q937,228 944,226 L948,224 L953,226 Q959,229 959,240 L955,237 L952,240 L948,236 L944,240 L941,237 Z" fill="#c29b6b" />
+                <path d="M942,229 Q948,227 954,229" stroke="#fde68a" stroke-opacity="0.55" stroke-width="1" fill="none" />
+            </g>
+
+            <!-- 9MICE (x=994, по фото: чёрные волосы на пробор, бледное лицо, чёрный кожаный жилет + огромный кожаный бомбер спущен с плеч, штаны с белыми пятнами) -->
+            <g id="ninemice-group" class="artist-groove artist-groove-alt secret-clickable" filter="url(#charRimGlow)" title="Нажми на 9mice">
+                <!-- Чёрные штаны с белыми высветленными пятнами-разводами (как на фото!) -->
+                <path d="M985,297 L981,326 L990,326 L993,299 Z" fill="#0c0e14" />
+                <path d="M995,297 L998,326 L1007,326 L1003,297 Z" fill="#090b10" />
+                <ellipse cx="985" cy="308" rx="3.2" ry="4.5" fill="#cbd5e1" opacity="0.72" />
+                <ellipse cx="1002" cy="313" rx="3.5" ry="4.8" fill="#cbd5e1" opacity="0.68" />
+                <ellipse cx="988" cy="320" rx="2.6" ry="3" fill="#94a3b8" opacity="0.6" />
+                <path d="M979,324 L991,324 L991,331 L978,331 Z" fill="#020305" stroke="#475569" stroke-width="0.6" />
+                <path d="M997,324 L1009,324 L1009,331 L996,331 Z" fill="#020305" stroke="#475569" stroke-width="0.6" />
+                <!-- Чёрный кожаный топ/жилет и татуированные руки + спущенный с плеч объёмный чёрный кожаный бомбер -->
+                <path d="M983,262 Q994,259 1005,262 L1005,296 Q994,300 983,296 Z" fill="#18181b" stroke="#52525b" stroke-width="0.85" />
+                <!-- Объёмные кожаные рукава бомбера, накинутые на плечи (как на фото!) -->
+                <path d="M982,265 Q972,277 974,295 L983,295 Q982,281 986,269 Z" fill="#11131a" stroke="#64748b" stroke-width="0.8" />
+                <path d="M1006,265 Q1018,274 1015,294 L1005,294 Q1007,280 1002,269 Z" fill="#18181b" stroke="#64748b" stroke-width="0.8" />
+                <!-- Светлая татуированная кожа на плече и в просвете топа -->
+                <path d="M981,264 Q978,272 981,277" stroke="#f1e4de" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Голова: бледное вытянутое лицо, чёрные прямые волосы на пробор с длинной прядью -->
+                <rect x="991.5" y="254" width="4.8" height="5" rx="2" fill="#e5d5cd" />
+                <path d="M986,245 Q986,235 994,235 Q1002,235 1002,246 Q1001,254 994,256 Q987,254 986,245 Z" fill="#f8efe9" />
+                <!-- Взгляд и тонкие губы -->
+                <circle cx="991" cy="245.5" r="1.1" fill="#0f172a" />
+                <circle cx="997" cy="245.5" r="1.1" fill="#0f172a" />
+                <path d="M991.5,251.5 Q994,252.4 996.5,251.5" stroke="#a17066" stroke-width="0.95" fill="none" stroke-linecap="round" />
+                <!-- Чёрные волосы на пробор (прядь падает на один глаз, как на фото!) -->
+                <path d="M984,244 Q984,230 993,229 L994,233 L996,229 Q1004,231 1004,244 L1000,247 Q998,239 995,235 L990,238 L987,247 Z" fill="#090b10" />
+                <path d="M996,232 Q1001,239 998,249" stroke="#090b10" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Облачко-реплика Kai Angel -->
+            <g id="kai-bubble" class="speech-bubble">
+                <rect x="854" y="176" width="184" height="26" rx="10" fill="#0f172a" stroke="#e11d48" stroke-width="1.6" />
+                <polygon points="944,202 952,202 948,210" fill="#0f172a" stroke="#e11d48" stroke-width="1.1" />
+                <text id="kai-bubble-text" x="946" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">Хэви Метал 3 будет! 🤘</text>
+            </g>
+
+            <!-- Облачко-реплика 9mice -->
+            <g id="mice-bubble" class="speech-bubble">
+                <rect x="910" y="146" width="184" height="26" rx="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6" />
+                <polygon points="990,172 998,172 994,180" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.1" />
+                <text id="mice-bubble-text" x="1002" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fffbeb">Хэви Метал 3 будет! 🔥</text>
+            </g>
+
+            <!-- Дворовый фонарь (секретный клик — мигает и гаснет на секунду) -->
             <g id="street-lamp" class="lamp-flicker secret-clickable" title="Нажми на фонарь">
                 <polygon class="lamp-beam" points="1032,140 932,336 1192,336 1068,140" fill="url(#lampGlowGrad)" />
                 <rect x="1037" y="132" width="6.5" height="196" fill="#1e293b" stroke="#475569" stroke-width="0.65" />
@@ -2754,7 +3605,7 @@
             <!-- СПОКОЙНОЕ СОСТОЯНИЕ: ПАРЕНЬ С ЛОХМАТЫМИ ЧЁРНЫМИ ВОЛОСАМИ + ОБЛАЧКО С ВИНИЛОМ + ДРУГ -->
             <g class="calm-only">
                 <!-- МЕЧТАТЕЛЬНОЕ ОБЛАЧКО МЫСЛЕЙ СО СВЕТЯЩЕЙСЯ ВИНИЛОВОЙ ПЛАСТИНКОЙ И НОТАМИ -->
-                <g id="dream-bubble" class="dream-bubble-group secret-clickable" filter="url(#dreamBlurGlow)" title="Нажми на пластинку, чтобы включить музыку">
+                <g id="dream-bubble" class="dream-bubble-group secret-clickable" filter="url(#dreamBlurGlow)" title="Нажми на пластинку: включить или переключить трек">
                     <!-- Невидимая область клика для удобного нажатия на телефоне и ПК -->
                     <circle cx="1091" cy="145" r="48" fill="transparent" />
                     <circle cx="1108" cy="220" r="2.8" fill="#e9d5ff" fill-opacity="0.42" stroke="#fde68a" stroke-opacity="0.35" stroke-width="0.7" />
@@ -2973,6 +3824,59 @@
                 <rect x="1166" y="232" width="84" height="24" rx="10" fill="#fffbeb" stroke="#f97316" stroke-width="1.5" />
                 <text id="cat-bubble-text" x="1208" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Мяу! 🐾</text>
             </g>
+
+            <!-- НОВЫЙ ПЕРСОНАЖ 3: СОСЕД С ПРЫГАЮЩИМ ПЁСИКОМ НА ПОВОДКЕ У ПОДЪЕЗДА (x=1296..1346) -->
+            <g id="dog-walker-group" class="secret-clickable" filter="url(#charRimGlow)" title="Нажми на соседа с пёсиком">
+                <!-- Сосед в тёмно-синей куртке с пакетом мандаринов/подарков -->
+                <path d="M1289,298 L1286,325 L1293,325 L1296,299 Z" fill="#0f172a" />
+                <path d="M1298,298 L1302,325 L1309,325 L1305,298 Z" fill="#1e293b" />
+                <path d="M1284,324 Q1289,322.5 1295,326 L1295,330 L1283,330 Z" fill="#334155" />
+                <path d="M1300,324 Q1306,322.5 1311,326 L1311,330 L1299,330 Z" fill="#1e293b" />
+                <path d="M1284,266 Q1287,258 1297,259 Q1308,258 1310,266 L1311,301 Q1297,306 1283,301 Z" fill="#334155" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="0.85" />
+                <path d="M1287,260 Q1297,266 1307,260 Q1308,264 1297,267 Q1286,264 1287,260 Z" fill="#b91c1c" />
+                <!-- Левая рука с новогодним пакетом -->
+                <path d="M1286,271 Q1279,280 1280,290" stroke="#1e293b" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <rect x="1271" y="290" width="14" height="17" rx="2" fill="#dc2626" stroke="#fde68a" stroke-width="0.9" />
+                <path d="M1275,290 Q1278,284 1281,290" stroke="#fde047" stroke-width="1.2" fill="none" />
+                <!-- Голова и шапка -->
+                <path d="M1289,247 Q1289,238 1297,238 Q1305,238 1305,248 Q1304,256 1297,258 Q1290,256 1289,247 Z" fill="url(#skinAnimeWarm)" />
+                <circle cx="1300.5" cy="247" r="1.25" fill="#0f172a" />
+                <path d="M1298,252.5 Q1300.5,254 1302.5,252.2" stroke="#7c4a3a" stroke-width="0.95" fill="none" stroke-linecap="round" />
+                <path d="M1288,244 Q1289,232 1297,232 Q1305,232 1306,244 Z" fill="#78350f" stroke="#d97706" stroke-width="0.65" />
+                <!-- Правая рука держит поводок -->
+                <path d="M1308,270 Q1315,279 1317,288" stroke="#1e293b" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <circle cx="1317.5" cy="288.5" r="3" fill="#b91c1c" />
+                <!-- Поводок к пёсику -->
+                <path d="M1318,289 Q1326,304 1334,310" stroke="#dc2626" stroke-width="1.3" fill="none" />
+
+                <!-- Весёлый пушистый пёсик (корги) -->
+                <g class="yard-dog-hop">
+                    <!-- Виляющий хвостик -->
+                    <path d="M1347,315 Q1354,308 1352,302" stroke="#d97706" stroke-width="3.6" fill="none" stroke-linecap="round" class="dog-tail-wag" />
+                    <!-- Лапки -->
+                    <line x1="1331" y1="322" x2="1330" y2="330" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+                    <line x1="1337" y1="323" x2="1338" y2="330" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+                    <line x1="1344" y1="322" x2="1345" y2="330" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+                    <!-- Тело и белая грудка -->
+                    <ellipse cx="1338" cy="318" rx="11.5" ry="6.8" fill="#d97706" />
+                    <ellipse cx="1332" cy="320" rx="5.2" ry="4.5" fill="#fffbeb" />
+                    <!-- Красный ошейник -->
+                    <path d="M1331,312 Q1335,315 1338,312" stroke="#dc2626" stroke-width="2.2" fill="none" />
+                    <!-- Голова с торчащими ушками -->
+                    <circle cx="1332" cy="308" r="6.2" fill="#f59e0b" />
+                    <ellipse cx="1329.5" cy="310" rx="3.4" ry="2.4" fill="#fffbeb" />
+                    <polygon points="1327,303 1326,296 1331,301" fill="#b45309" />
+                    <polygon points="1333,301 1337,295 1338,303" fill="#b45309" />
+                    <circle cx="1329.5" cy="307.2" r="1.2" fill="#0f172a" />
+                    <circle cx="1326.5" cy="309.5" r="1.3" fill="#0f172a" />
+                </g>
+            </g>
+
+            <!-- Облачко-реплика пёсика у подъезда -->
+            <g id="dog-bubble" class="speech-bubble">
+                <rect x="1264" y="246" width="114" height="24" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+                <text id="dog-bubble-text" x="1321" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Гав! С 2027-м! 🐶</text>
+            </g>
         </svg>
     </div>
 
@@ -2989,14 +3893,27 @@
         <button id="btn-return-timer" type="button" class="preview-banner-btn">Вернуться к таймеру</button>
     </div>
 
-    <!-- Мини-квест: счётчик найденных секретов двора -->
+    <!-- Мини-плеер виниловой пластинки (появляется после запуска музыки) -->
+    <div id="vinyl-mini-player" class="vinyl-mini-player hidden" role="region" aria-label="Плеер виниловой пластинки">
+        <span>🎵</span>
+        <span id="vinyl-mini-title" class="vinyl-mini-title">Зимний Lo-Fi #1</span>
+        <button id="vinyl-mini-toggle" type="button" class="vinyl-mini-btn" title="Пауза / Продолжить" aria-label="Пауза или продолжить">⏸</button>
+        <button id="vinyl-mini-next" type="button" class="vinyl-mini-btn" title="Следующий трек" aria-label="Следующий трек">⏭</button>
+    </div>
+
+    <!-- Мини-квест и переключатель атмосферы неба -->
     <div id="quest-hud" class="quest-hud">
-        <button id="quest-pill" type="button" class="quest-pill" aria-expanded="false">
-            <span>✦</span>
-            <span id="quest-count-text">Секреты двора: 0 / 8</span>
-        </button>
+        <div class="hud-pills-row">
+            <button id="quest-pill" type="button" class="quest-pill" aria-expanded="false">
+                <span>✦</span>
+                <span id="quest-count-text">Секреты двора: 0 / 19</span>
+            </button>
+            <button id="weather-toggle-btn" type="button" class="weather-pill" title="Переключить атмосферу неба">
+                <span id="weather-toggle-text">🌙 Ночь</span>
+            </button>
+        </div>
         <div id="quest-popover" class="quest-popover" role="region" aria-label="Список секретов двора">
-            <div class="quest-popover-title">Найди все 8 секретов во дворе</div>
+            <div class="quest-popover-title">Найди все 19 секретов во дворе</div>
             <ul id="quest-list" class="quest-list"></ul>
         </div>
     </div>
@@ -3219,6 +4136,7 @@
                         </div>
 
                         <div class="open-actions">
+                            <button id="btn-launch-firework" type="button" class="btn-ghost">🎆 Запустить салют</button>
                             <button id="btn-save-card" type="button" class="btn-ghost">📸 Сохранить на память</button>
                             <button id="btn-fold-card" type="button" class="btn-ghost">← Сложить обратно</button>
                             <button id="btn-change-name" type="button" class="btn-ghost">Другое имя</button>
@@ -3232,15 +4150,19 @@
 
     <script>
         /* =========================================================================
-           0. ДАТА И ВРЕМЯ ОТКРЫТИЯ САЙТА (МОЖНО ЛЕГКО ПОМЕНЯТЬ В ОДНОЙ СТРОКЕ)
+           0. ДАТА ОТКРЫТИЯ, ПЛЕЙЛИСТ ВИНИЛА И КОДОВОЕ СЛОВО
            ========================================================================= */
         const UNLOCK_DATE = new Date('2026-12-31T23:00:00+03:00');
-        const VINYL_TRACK_URL = 'music/lofi.mp3';
+        const VINYL_PLAYLIST = [
+            { title: 'Зимний Lo-Fi #1', src: 'music/lofi.mp3' },
+            { title: 'Ночной двор #2', src: 'music/track2.mp3' },
+            { title: 'Снежный винил #3', src: 'music/track3.mp3' }
+        ];
         // Кодовое слово для секретного режима предпросмотра (можно поменять в одной строке)
         const PREVIEW_CODEWORD = 'sdahasda14wndywxcc';
 
         /* =========================================================================
-           1. ВСЕ 41 ПОЛУЧАТЕЛЬ
+           1. ВСЕ 41 ПОЛУЧАТЕЛЬ (№ 01–35 ДОСЛОВНО + № 36–41)
            ========================================================================= */
         const FRIENDS = [
             {
@@ -3618,7 +4540,7 @@
             {
                 id: '32',
                 name: 'Брат',
-                aliases: ['брат', 'братик'],
+                aliases: ['брат', 'братик', 'братан'],
                 photo: 'photos/brat.jpg',
                 title: 'Брат, с Новым 2027 годом!',
                 paragraphs: [
@@ -3630,7 +4552,7 @@
             {
                 id: '33',
                 name: 'Бабушка и дедушка',
-                aliases: ['бабушка и дедушка', 'бабушка', 'дедушка', 'баба и деда'],
+                aliases: ['бабушка и дедушка', 'бабушка', 'дедушка', 'бабуля', 'дедуля'],
                 photo: 'photos/babushka_dedushka.jpg',
                 title: 'Бабушка и дедушка, с Новым 2027 годом!',
                 paragraphs: [
@@ -3670,46 +4592,46 @@
                 photo: 'photos/vadim.jpg',
                 title: 'Вадим, с Новым 2027 годом!',
                 paragraphs: [
-                    'С наступающим, Вадим! Желаю тебе в 2027 году ровных дорог, поменьше камер на пути и чтобы машина всегда радовала и никогда не подводила в самый неподходящий момент.',
-                    'Пусть бензин не кусается, ночные покатушки приносят только кайф, а в жизни всё складывается так же легко и уверенно. Хорошего тебе года!'
+                    'Вадим, с наступающим 2027-м! Желаю ровных дорог, поменьше пробок, камер и поломок, и чтобы тачка всегда заводилась с пол-оборота даже в лютый мороз.',
+                    'Пусть в новом году всегда будет полный бак, отличная музыка в салоне и побольше поводов просто выехать покататься по ночному городу в кайф!'
                 ],
-                signoff: 'Ни гвоздя, ни жезла. С Новым годом!'
+                signoff: 'Ни гвоздя ни жезла. С Новым годом!'
             },
             {
                 id: '37',
                 name: 'Илья Р',
-                aliases: ['ильяр', 'илья р', 'илья р.'],
+                aliases: ['илья р', 'илья р.'],
                 photo: 'photos/ilya_r.jpg',
                 title: 'Илья, с Новым 2027 годом!',
                 paragraphs: [
-                    'Круто, что когда-то пересеклись в общем дискорде и начали общаться. Реально уважаю твою голову и то, как ты шаришь в вещах, в которых обычные люди даже не пытаются разобраться.',
-                    'Желаю в 2027-м, чтобы твои мозги приносили тебе хорошие деньги и крутые проекты, без лишнего напряга и выгорания. Ну и чтобы всегда находилось время зайти в дс поболтать.'
+                    'Круто, что когда-то пересеклись в общем Дискорде и начали нормально общаться. Всегда приятно поболтать с реально умным человеком, у которого голова на месте и с которым можно обсудить вообще что угодно.',
+                    'Желаю тебе в 2027 году, чтобы твои мозги приносили крутые результаты и хорошие деньги, а в жизни было меньше головняка и больше спокойных вечеров в хорошей компании.'
                 ],
                 signoff: 'На связи в дс. С Новым годом!'
             },
             {
                 id: '38',
                 name: 'Илья М',
-                aliases: ['ильям', 'илья м', 'илья м.'],
+                aliases: ['илья м', 'илья м.'],
                 photo: 'photos/ilya_m.jpg',
                 title: 'Илья, с Новым 2027 годом!',
                 paragraphs: [
-                    'С Новым годом, бро! Знаю, что встречать праздник в армии такое себе удовольствие, но держись там. Желаю, чтобы служба шла спокойно, время летело быстро, а вокруг были нормальные пацаны.',
-                    'Самое главное сейчас это здоровье и терпение. Ждём тебя дома, как вернёшься, обязательно соберёмся и нормально всё отметим!'
+                    'Илья, поздравляю с Новым 2027 годом! Знаю, что встречать его в армии непросто, поэтому желаю тебе в первую очередь крепкого здоровья, терпения, адекватных людей рядом и чтобы служба летела максимально быстро.',
+                    'Держись там бодро, дни до дембеля всё равно идут только вниз. Ждём тебя на гражданке, обязательно нормально отметим, когда вернёшься!'
                 ],
-                signoff: 'Лёгкой службы и скорейшего дембеля!'
+                signoff: 'Лёгкой службы и скорого дембеля. С Новым годом!'
             },
             {
                 id: '39',
                 name: 'Айдар',
-                aliases: ['айдар', 'айдарчик'],
+                aliases: ['айдар'],
                 photo: 'photos/aidar.jpg',
                 title: 'Айдар, с Новым 2027 годом!',
                 paragraphs: [
-                    'С наступающим, дружище! Мы с тобой знакомы ещё с садика, и как-то непривычно, что этот Новый год ты встречаешь в армии. Желаю тебе спокойной службы, нормальных командиров и чтобы дни до дома пролетели незаметно.',
-                    'Береги здоровье, не теряй свой настрой и знай, что дома тебя всегда ждут. Вернёшься, наверстаем всё, что пропустили!'
+                    'Айдар, с Новым годом, дружище! Знакомы ещё с детского сада, и сейчас хочется просто пожелать тебе, чтобы служба проходила ровно, спокойно и без лишней дичи, а время до дома летело незаметно.',
+                    'Крепкого здоровья, железного настроя и поменьше нарядов в 2027-м. Как вернёшься с армии, обязательно соберёмся и всё наверстаем!'
                 ],
-                signoff: 'Держись там, друг с садика. С Новым годом!'
+                signoff: 'Ждём домой, бро. С Новым годом!'
             },
             {
                 id: '40',
@@ -3718,10 +4640,10 @@
                 photo: 'photos/ilyuha.jpg',
                 title: 'Илюха, с Новым 2027 годом!',
                 paragraphs: [
-                    'Кто бы мог подумать, что случайное знакомство выльется в столько разговоров обо всём подряд. С тобой реально кайфово, можно в один вечер обсуждать какие-то глубокие вещи про жизнь, а через пять минут угарать над полной хернёй.',
-                    'Желаю тебе в 2027 году побольше свободного времени, хороших людей рядом и чтобы все дела шли ровно. Надеюсь, в новом году ещё не раз посидим и пообщаемся так же душевно.'
+                    'Илюха, с наступающим! Прикольно, что мы вообще познакомились случайно, а в итоге успели перетереть уже миллион тем, от самых глубоких до откровенно тупых и угарных.',
+                    'Желаю тебе в 2027-м, чтобы всё по жизни шло ровно, было побольше классных историй и поводов поржать, а мы ещё не раз зависли и поболтали обо всём подряд.'
                 ],
-                signoff: 'Обнял, Илюх. С Новым годом!'
+                signoff: 'Обнял. С Новым годом!'
             },
             {
                 id: '41',
@@ -3730,8 +4652,8 @@
                 photo: 'photos/vlados.jpg',
                 title: 'Владос, с Новым 2027 годом!',
                 paragraphs: [
-                    'С наступающим, Владос! До сих пор приятно вспоминать, как мы познакомились в старом парке. Рад, что тогда заобщались и до сих пор поддерживаем связь.',
-                    'Желаю тебе в 2027-м крепкого здоровья, побольше поводов для хорошего настроения и чтобы всё, что ты себе наметил на этот год, получилось без лишних заморочек.'
+                    'Владос, с Новым 2027 годом! До сих пор приятно вспомнить, как мы познакомились в старом парке, отличное было время и круто, что до сих пор на связи.',
+                    'Желаю тебе в новом году крепкого здоровья, удачи во всех делах, поменьше суеты и побольше тёплых встреч, когда можно просто посидеть и душевно пообщаться.'
                 ],
                 signoff: 'Жму руку. С Новым годом!'
             }
@@ -3852,6 +4774,7 @@
         const openTitle = document.getElementById('open-title');
         const openParagraphs = document.getElementById('open-paragraphs');
         const openSignoff = document.getElementById('open-signoff');
+        const btnLaunchFirework = document.getElementById('btn-launch-firework');
         const btnSaveCard = document.getElementById('btn-save-card');
         const btnFoldCard = document.getElementById('btn-fold-card');
         const btnChangeName = document.getElementById('btn-change-name');
@@ -4187,6 +5110,16 @@
             nameInput.focus();
         });
 
+        // Кнопка ручного запуска салюта прямо во время чтения открытки
+        if (btnLaunchFirework) {
+            btnLaunchFirework.addEventListener('click', () => {
+                launchThreeFireworks();
+                const w = fwCanvas.width || window.innerWidth;
+                const h = fwCanvas.height || window.innerHeight;
+                setTimeout(() => spawnFirework(w * (0.2 + Math.random() * 0.6), h * (0.14 + Math.random() * 0.18)), 480);
+            });
+        }
+
         // Печенье с предсказанием
         cookieBtn.addEventListener('click', () => {
             let nextIdx = Math.floor(Math.random() * FORTUNES.length);
@@ -4286,6 +5219,34 @@
             });
         }
 
+        // Переключатель атмосферы неба: Ночь -> Северное сияние -> Метель
+        const WEATHER_MODES = [
+            { id: 'night', label: '🌙 Ночь', toast: 'Тихая зимняя ночь 🌙' },
+            { id: 'aurora', label: '🌌 Сияние', toast: 'Над двором зажглось северное сияние 🌌' },
+            { id: 'blizzard', label: '🌬️ Метель', toast: 'Поднялась настоящая зимняя метель 🌬️' }
+        ];
+        let weatherModeIdx = 0;
+        let weatherMode = 'night';
+        const weatherToggleBtn = document.getElementById('weather-toggle-btn');
+        const weatherToggleText = document.getElementById('weather-toggle-text');
+
+        function applyWeatherMode(idx) {
+            weatherModeIdx = idx % WEATHER_MODES.length;
+            const cfg = WEATHER_MODES[weatherModeIdx];
+            weatherMode = cfg.id;
+            document.body.classList.toggle('weather-aurora', weatherMode === 'aurora');
+            document.body.classList.toggle('weather-blizzard', weatherMode === 'blizzard');
+            if (weatherToggleText) weatherToggleText.textContent = cfg.label;
+            initSnowflakes(snowCanvas.width || window.innerWidth, snowCanvas.height || window.innerHeight);
+        }
+
+        if (weatherToggleBtn) {
+            weatherToggleBtn.addEventListener('click', () => {
+                applyWeatherMode(weatherModeIdx + 1);
+                showToast(WEATHER_MODES[weatherModeIdx].toast, 2200);
+            });
+        }
+
         function scheduleShootingStar() {
             const delay = 9000 + Math.random() * 7000;
             setTimeout(() => {
@@ -4327,6 +5288,7 @@
                 target.closest('.falling-gift') ||
                 target.closest('.quest-hud') ||
                 target.closest('.preview-banner') ||
+                target.closest('.vinyl-mini-player') ||
                 target.closest('.yard-swipe-hint')
             ) {
                 return;
@@ -4338,7 +5300,8 @@
         });
 
         function initSnowflakes(w, h) {
-            const count = Math.min(140, Math.max(75, Math.floor(w / 10)));
+            const baseCount = Math.min(140, Math.max(75, Math.floor(w / 10)));
+            const count = weatherMode === 'blizzard' ? Math.round(baseCount * 1.9) : baseCount;
             snowflakes = [];
             for (let i = 0; i < count; i++) {
                 snowflakes.push({
@@ -4394,16 +5357,6 @@
                 }, { passive: true });
                 setTimeout(hideHint, 6500);
             }
-        }
-
-        function resizeCanvases() {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            snowCanvas.width = w;
-            snowCanvas.height = h;
-            fwCanvas.width = w;
-            fwCanvas.height = h;
-            initSnowflakes(w, h);
         }
 
         function spawnFirework(x, y) {
@@ -4599,12 +5552,15 @@
         function animateAll(now) {
             const tNow = now || performance.now();
 
-            // Падающий зимний снег
+            // Падающий зимний снег (учитывает режим «Метель»)
+            const isBlizzard = weatherMode === 'blizzard';
+            const speedMul = isBlizzard ? 2.15 : 1;
+            const windPush = isBlizzard ? 2.4 : 0;
             snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
             for (let i = 0; i < snowflakes.length; i++) {
                 const f = snowflakes[i];
-                f.y += f.speedY;
-                f.x += Math.sin(tNow * 0.0008 + f.phase) * f.drift;
+                f.y += f.speedY * speedMul;
+                f.x += Math.sin(tNow * 0.0008 + f.phase) * f.drift + windPush;
 
                 if (f.y > snowCanvas.height + 6) {
                     f.y = -6;
@@ -4696,7 +5652,7 @@
         }
 
         /* =========================================================================
-           6. ИНТЕРАКТИВНЫЕ СЕКРЕТЫ ДВОРА, МИНИ-КВЕСТ (0/8) И ДЕД МОРОЗ
+           6. ИНТЕРАКТИВНЫЕ СЕКРЕТЫ ДВОРА, МИНИ-КВЕСТ (0/19) И ДЕД МОРОЗ
            ========================================================================= */
         const QUEST_SECRETS = [
             { id: 'musicGuy', label: 'Парень в наушниках' },
@@ -4706,7 +5662,18 @@
             { id: 'tree', label: 'Новогодняя ёлка' },
             { id: 'lamp', label: 'Дворовый фонарь' },
             { id: 'window', label: 'Окна в панельке' },
-            { id: 'santa', label: 'Дед Мороз в небе' }
+            { id: 'santa', label: 'Дед Мороз в небе' },
+            { id: 'sparklerGirl', label: 'Девушка с бенгальским огнём' },
+            { id: 'swingGirl', label: 'Девочка на качелях' },
+            { id: 'dogWalker', label: 'Сосед с пёсиком' },
+            { id: 'ogBuda', label: 'OG Buda' },
+            { id: 'kaiAngel', label: 'Kai Angel' },
+            { id: 'nineMice', label: '9mice' },
+            { id: 'villian', label: 'Villian' },
+            { id: 'madk1d', label: 'madk1d' },
+            { id: 'darkPrince', label: 'тёмный принц' },
+            { id: 'friendlyThug', label: 'FRIENDLY THUG 52 NGG' },
+            { id: 'dangerLyoha', label: 'Денжер Лёха' }
         ];
         const foundSecrets = new Set();
         const questPill = document.getElementById('quest-pill');
@@ -4723,7 +5690,7 @@
                 ? 'Все секреты найдены! (' + total + '/' + total + ')'
                 : 'Секреты двора: ' + count + ' / ' + total;
 
-            if (count === total) {
+            if (count === total && questPill) {
                 questPill.classList.add('completed');
             }
 
@@ -4744,7 +5711,7 @@
 
             if (foundSecrets.size === QUEST_SECRETS.length && !questCompletedCelebrated) {
                 questCompletedCelebrated = true;
-                showToast('Поздравляю! Все 8 секретов двора найдены! 🎆', 4200);
+                showToast('Поздравляю! Все ' + QUEST_SECRETS.length + ' секретов двора найдены! 🎆', 4200);
                 launchThreeFireworks();
                 setTimeout(launchThreeFireworks, 950);
             }
@@ -4778,57 +5745,59 @@
         const santaSleigh = document.getElementById('santa-sleigh');
         const santaBannerText = document.getElementById('santa-banner-text');
 
-        // Секрет 1: Парень в наушниках снимает их и спрашивает «Зачем ты так рано сюда пришёл?»
-        let musicGuyTimer = null;
-        if (musicGuyCalm) {
-            musicGuyCalm.addEventListener('click', () => {
-                registerSecret('musicGuy');
-                const isOff = musicGuyCalm.classList.toggle('headphones-off');
-                if (musicGuyTimer) clearTimeout(musicGuyTimer);
+        // Интерактивная виниловая пластинка в облачке мыслей: автоплейлист MP3 + переключение трека по клику на винил
+        const vinylMiniPlayer = document.getElementById('vinyl-mini-player');
+        const vinylMiniTitle = document.getElementById('vinyl-mini-title');
+        const vinylMiniToggle = document.getElementById('vinyl-mini-toggle');
+        const vinylMiniNext = document.getElementById('vinyl-mini-next');
 
-                if (isOff) {
-                    dreamBubble.classList.add('paused');
-                    musicGuyBubbleText.textContent = isUnlockedByTime
-                        ? 'О, уже пора праздновать? 🎧'
-                        : 'Зачем ты так рано сюда пришёл?';
-                    musicGuyBubble.classList.add('show');
-
-                    musicGuyTimer = setTimeout(() => {
-                        musicGuyCalm.classList.remove('headphones-off');
-                        dreamBubble.classList.remove('paused');
-                        musicGuyBubble.classList.remove('show');
-                    }, 4800);
-                } else {
-                    dreamBubble.classList.remove('paused');
-                    musicGuyBubble.classList.remove('show');
-                }
-            });
-        }
-
-        // Интерактивная виниловая пластинка в облачке мыслей: играет music/lofi.mp3 или встроенный зимний lo-fi
         const vinylPlayer = {
             isPlaying: false,
             usingFallback: false,
+            trackIndex: 0,
             audio: null,
             audioCtx: null,
             chordTimer: null,
             chordIndex: 0
         };
 
-        // Мягкая зимняя lo-fi прогрессия (Fmaj7 -> Em7 -> Dm7 -> Cmaj7) как резерв, если MP3 ещё не загружен
-        const LOFI_CHORDS = [
-            [174.61, 220.00, 261.63, 329.63],
-            [164.81, 196.00, 246.94, 293.66],
-            [146.83, 174.61, 220.00, 261.63],
-            [130.81, 164.81, 196.00, 246.94]
+        // 3 разные встроенные зимние lo-fi прогрессии как резерв, если MP3 ещё не загружены
+        const LOFI_PRESETS = [
+            [
+                [174.61, 220.00, 261.63, 329.63],
+                [164.81, 196.00, 246.94, 293.66],
+                [146.83, 174.61, 220.00, 261.63],
+                [130.81, 164.81, 196.00, 246.94]
+            ],
+            [
+                [196.00, 246.94, 293.66, 369.99],
+                [164.81, 207.65, 246.94, 329.63],
+                [146.83, 185.00, 220.00, 293.66],
+                [130.81, 164.81, 196.00, 261.63]
+            ],
+            [
+                [146.83, 174.61, 220.00, 277.18],
+                [130.81, 164.81, 196.00, 246.94],
+                [116.54, 146.83, 174.61, 220.00],
+                [110.00, 138.59, 164.81, 207.65]
+            ]
         ];
+
+        function updateVinylMiniUI() {
+            if (!vinylMiniPlayer) return;
+            const current = VINYL_PLAYLIST[vinylPlayer.trackIndex] || { title: 'Зимний Lo-Fi' };
+            if (vinylMiniTitle) vinylMiniTitle.textContent = current.title;
+            if (vinylMiniToggle) vinylMiniToggle.textContent = vinylPlayer.isPlaying ? '⏸' : '▶';
+            vinylMiniPlayer.classList.remove('hidden');
+        }
 
         function playLofiChordStep() {
             if (!vinylPlayer.isPlaying || !vinylPlayer.audioCtx) return;
             try {
                 const ctx = vinylPlayer.audioCtx;
                 const now = ctx.currentTime;
-                const chord = LOFI_CHORDS[vinylPlayer.chordIndex % LOFI_CHORDS.length];
+                const preset = LOFI_PRESETS[vinylPlayer.trackIndex % LOFI_PRESETS.length];
+                const chord = preset[vinylPlayer.chordIndex % preset.length];
                 vinylPlayer.chordIndex += 1;
 
                 const filter = ctx.createBiquadFilter();
@@ -4856,6 +5825,13 @@
             }
         }
 
+        function stopFallbackLofi() {
+            if (vinylPlayer.chordTimer) {
+                clearInterval(vinylPlayer.chordTimer);
+                vinylPlayer.chordTimer = null;
+            }
+        }
+
         function startFallbackLofi() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -4867,8 +5843,8 @@
                     vinylPlayer.audioCtx.resume();
                 }
                 vinylPlayer.usingFallback = true;
+                stopFallbackLofi();
                 playLofiChordStep();
-                if (vinylPlayer.chordTimer) clearInterval(vinylPlayer.chordTimer);
                 vinylPlayer.chordTimer = setInterval(playLofiChordStep, 2600);
             } catch (err) {
                 console.error('Web Audio init error:', err);
@@ -4881,20 +5857,30 @@
             if (vinylPlayer.audio) {
                 try { vinylPlayer.audio.pause(); } catch (e) {}
             }
-            if (vinylPlayer.chordTimer) {
-                clearInterval(vinylPlayer.chordTimer);
-                vinylPlayer.chordTimer = null;
-            }
+            stopFallbackLofi();
+            updateVinylMiniUI();
         }
 
-        function startVinylMusic() {
+        function playVinylTrack(index) {
+            if (!VINYL_PLAYLIST.length) return;
+            vinylPlayer.trackIndex = ((index % VINYL_PLAYLIST.length) + VINYL_PLAYLIST.length) % VINYL_PLAYLIST.length;
             vinylPlayer.isPlaying = true;
-            if (dreamBubble) dreamBubble.classList.add('playing');
+            vinylPlayer.usingFallback = false;
+            vinylPlayer.chordIndex = 0;
+            stopFallbackLofi();
 
-            if (!vinylPlayer.audio && VINYL_TRACK_URL) {
-                const audio = new Audio(VINYL_TRACK_URL);
-                audio.loop = true;
+            if (dreamBubble) dreamBubble.classList.add('playing');
+            const track = VINYL_PLAYLIST[vinylPlayer.trackIndex];
+            updateVinylMiniUI();
+
+            if (!vinylPlayer.audio) {
+                const audio = new Audio();
                 audio.volume = 0.45;
+                audio.addEventListener('ended', () => {
+                    if (vinylPlayer.isPlaying) {
+                        playVinylTrack(vinylPlayer.trackIndex + 1);
+                    }
+                });
                 audio.addEventListener('error', () => {
                     if (vinylPlayer.isPlaying && !vinylPlayer.usingFallback) {
                         startFallbackLofi();
@@ -4903,29 +5889,74 @@
                 vinylPlayer.audio = audio;
             }
 
-            if (vinylPlayer.audio && !vinylPlayer.usingFallback) {
-                const playPromise = vinylPlayer.audio.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(() => {
-                        if (vinylPlayer.isPlaying) {
-                            startFallbackLofi();
-                        }
-                    });
-                }
-            } else {
-                startFallbackLofi();
+            vinylPlayer.audio.src = track.src;
+            vinylPlayer.audio.currentTime = 0;
+            const playPromise = vinylPlayer.audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    if (vinylPlayer.isPlaying && !vinylPlayer.usingFallback) {
+                        startFallbackLofi();
+                    }
+                });
             }
         }
 
         if (dreamBubble) {
             dreamBubble.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (!vinylPlayer.isPlaying) {
+                    playVinylTrack(vinylPlayer.trackIndex);
+                    showToast('🎵 ' + VINYL_PLAYLIST[vinylPlayer.trackIndex].title, 2200);
+                } else {
+                    playVinylTrack(vinylPlayer.trackIndex + 1);
+                    showToast('⏭ Трек: ' + VINYL_PLAYLIST[vinylPlayer.trackIndex].title, 2200);
+                }
+            });
+        }
+
+        if (vinylMiniToggle) {
+            vinylMiniToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (vinylPlayer.isPlaying) {
                     stopVinylMusic();
-                    showToast('⏸ Винил на паузе', 1800);
+                    showToast('⏸ Винил на паузе', 1600);
                 } else {
-                    startVinylMusic();
-                    showToast('🎵 Пластинка заиграла!', 2200);
+                    playVinylTrack(vinylPlayer.trackIndex);
+                }
+            });
+        }
+
+        if (vinylMiniNext) {
+            vinylMiniNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playVinylTrack(vinylPlayer.trackIndex + 1);
+                showToast('⏭ Трек: ' + VINYL_PLAYLIST[vinylPlayer.trackIndex].title, 2000);
+            });
+        }
+
+        // Секрет 1: Парень в наушниках снимает их и спрашивает «Зачем ты так рано сюда пришёл?»
+        let musicGuyTimer = null;
+        if (musicGuyCalm) {
+            musicGuyCalm.addEventListener('click', () => {
+                registerSecret('musicGuy');
+                const isOff = musicGuyCalm.classList.toggle('headphones-off');
+                if (musicGuyTimer) clearTimeout(musicGuyTimer);
+
+                if (isOff) {
+                    dreamBubble.classList.add('paused');
+                    musicGuyBubbleText.textContent = isUnlockedByTime
+                        ? 'О, уже пора праздновать? 🎧'
+                        : 'Зачем ты так рано сюда пришёл?';
+                    musicGuyBubble.classList.add('show');
+
+                    musicGuyTimer = setTimeout(() => {
+                        musicGuyCalm.classList.remove('headphones-off');
+                        dreamBubble.classList.remove('paused');
+                        musicGuyBubble.classList.remove('show');
+                    }, 4800);
+                } else {
+                    dreamBubble.classList.remove('paused');
+                    musicGuyBubble.classList.remove('show');
                 }
             });
         }
@@ -5191,6 +6222,370 @@
             });
         }
 
+        // Секрет 9: Девушка с бенгальским огнём
+        const sparklerGirl = document.getElementById('sparkler-girl');
+        const sparklerBubble = document.getElementById('sparkler-bubble');
+        const sparklerBubbleText = document.getElementById('sparkler-bubble-text');
+        const sparklerPhrases = ['С наступающим! ✨', 'Загадай желание! 🎇', 'Вкусное какао! ☕'];
+        let sparklerPhraseIdx = 0;
+        let sparklerTimer = null;
+        if (sparklerGirl) {
+            sparklerGirl.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('sparklerGirl');
+                sparklerGirl.classList.remove('sparkle-cheer');
+                void sparklerGirl.offsetWidth;
+                sparklerGirl.classList.add('sparkle-cheer');
+                const rect = sparklerGirl.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    spawnSparkle(rect.left + rect.width * 0.85, rect.top + rect.height * 0.25);
+                }
+                if (sparklerBubble && sparklerBubbleText) {
+                    sparklerBubbleText.textContent = sparklerPhrases[sparklerPhraseIdx % sparklerPhrases.length];
+                    sparklerPhraseIdx += 1;
+                    sparklerBubble.classList.add('show');
+                    if (sparklerTimer) clearTimeout(sparklerTimer);
+                    sparklerTimer = setTimeout(() => {
+                        sparklerBubble.classList.remove('show');
+                        sparklerGirl.classList.remove('sparkle-cheer');
+                    }, 2500);
+                }
+            });
+        }
+
+        // Секрет 10: Девочка на качелях
+        const yardSwings = document.getElementById('yard-swings');
+        const swingBubble = document.getElementById('swing-bubble');
+        const swingBubbleText = document.getElementById('swing-bubble-text');
+        const swingPhrases = ['Выше к звёздам! ❄️', 'Уиии! ⛄', 'Раскачай ещё! ✨'];
+        let swingPhraseIdx = 0;
+        let swingTimer = null;
+        if (yardSwings) {
+            yardSwings.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('swingGirl');
+                yardSwings.classList.remove('swing-boost');
+                void yardSwings.offsetWidth;
+                yardSwings.classList.add('swing-boost');
+                if (swingBubble && swingBubbleText) {
+                    swingBubbleText.textContent = swingPhrases[swingPhraseIdx % swingPhrases.length];
+                    swingPhraseIdx += 1;
+                    swingBubble.classList.add('show');
+                    if (swingTimer) clearTimeout(swingTimer);
+                    swingTimer = setTimeout(() => {
+                        swingBubble.classList.remove('show');
+                        yardSwings.classList.remove('swing-boost');
+                    }, 3000);
+                }
+            });
+        }
+
+        // Секрет 11: Сосед с прыгающим пёсиком у подъезда
+        const dogWalkerGroup = document.getElementById('dog-walker-group');
+        const dogBubble = document.getElementById('dog-bubble');
+        const dogBubbleText = document.getElementById('dog-bubble-text');
+        const dogPhrases = ['Гав! С 2027-м! 🐶', 'Дай вкусняшку! 🦴', 'Снег! Ура! ❄️'];
+        let dogPhraseIdx = 0;
+        let dogTimer = null;
+        if (dogWalkerGroup) {
+            dogWalkerGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('dogWalker');
+                dogWalkerGroup.classList.remove('dog-excited');
+                void dogWalkerGroup.offsetWidth;
+                dogWalkerGroup.classList.add('dog-excited');
+                if (dogBubble && dogBubbleText) {
+                    dogBubbleText.textContent = dogPhrases[dogPhraseIdx % dogPhrases.length];
+                    dogPhraseIdx += 1;
+                    dogBubble.classList.add('show');
+                    if (dogTimer) clearTimeout(dogTimer);
+                    dogTimer = setTimeout(() => {
+                        dogBubble.classList.remove('show');
+                        dogWalkerGroup.classList.remove('dog-excited');
+                    }, 2400);
+                }
+            });
+        }
+
+        // Секрет 12: OG Buda слева у пятиэтажки
+        const ogBudaGroup = document.getElementById('og-buda-group');
+        const ogBudaBubble = document.getElementById('og-buda-bubble');
+        const ogBudaBubbleText = document.getElementById('og-buda-bubble-text');
+        const ogBudaPhrases = [
+            'Йоу, Гриша в ушанке на связи! 🔥',
+            'Ща зачитаю фристайл прямо на сугробе! 🎤',
+            'Зацени жилетку и пэчворк, бро! 💎',
+            'Чисто по-братски, с 2027-м! 🤙',
+            'Эй, кто выключил бит?! С Новым годом! ❄️'
+        ];
+        let ogBudaIdx = 0;
+        let ogBudaTimer = null;
+        if (ogBudaGroup) {
+            ogBudaGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('ogBuda');
+                ogBudaGroup.classList.remove('buda-hype');
+                void ogBudaGroup.offsetWidth;
+                ogBudaGroup.classList.add('buda-hype');
+                const rect = ogBudaGroup.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    spawnSparkle(rect.left + rect.width * 0.5, rect.top + rect.height * 0.25);
+                }
+                if (ogBudaBubble && ogBudaBubbleText) {
+                    ogBudaBubbleText.textContent = ogBudaPhrases[ogBudaIdx % ogBudaPhrases.length];
+                    ogBudaIdx += 1;
+                    ogBudaBubble.classList.add('show');
+                    if (ogBudaTimer) clearTimeout(ogBudaTimer);
+                    ogBudaTimer = setTimeout(() => {
+                        ogBudaBubble.classList.remove('show');
+                        ogBudaGroup.classList.remove('buda-hype');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 13: Kai Angel (дуэт Viperr)
+        const kaiAngelGroup = document.getElementById('kai-angel-group');
+        const kaiBubble = document.getElementById('kai-bubble');
+        const kaiBubbleText = document.getElementById('kai-bubble-text');
+        const kaiPhrases = [
+            'Хэви Метал 3 будет! 🤘',
+            'Viperr захватил этот двор 🖤',
+            'Мерч ХМ2 скоро доедет... честно 👀',
+            'С Новым годом, ангелы! 🦇'
+        ];
+        let kaiIdx = 0;
+        let kaiTimer = null;
+        if (kaiAngelGroup) {
+            kaiAngelGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('kaiAngel');
+                kaiAngelGroup.classList.add('viperr-pulse');
+                if (kaiBubble && kaiBubbleText) {
+                    kaiBubbleText.textContent = kaiPhrases[kaiIdx % kaiPhrases.length];
+                    kaiIdx += 1;
+                    kaiBubble.classList.add('show');
+                    if (kaiTimer) clearTimeout(kaiTimer);
+                    kaiTimer = setTimeout(() => {
+                        kaiBubble.classList.remove('show');
+                        kaiAngelGroup.classList.remove('viperr-pulse');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 14: 9mice (рядом с Kai Angel)
+        const nineMiceGroup = document.getElementById('ninemice-group');
+        const miceBubble = document.getElementById('mice-bubble');
+        const miceBubbleText = document.getElementById('mice-bubble-text');
+        const micePhrases = [
+            'Хэви Метал 3 будет! 🔥',
+            'Зацени кожу, это чисто Серёжа 🖤',
+            'Мы с Каем уже в 2027-м! 🦇',
+            'Не трогай мой Rick Owens! ⛓️'
+        ];
+        let miceIdx = 0;
+        let miceTimer = null;
+        if (nineMiceGroup) {
+            nineMiceGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('nineMice');
+                nineMiceGroup.classList.add('viperr-pulse');
+                if (miceBubble && miceBubbleText) {
+                    miceBubbleText.textContent = micePhrases[miceIdx % micePhrases.length];
+                    miceIdx += 1;
+                    miceBubble.classList.add('show');
+                    if (miceTimer) clearTimeout(miceTimer);
+                    miceTimer = setTimeout(() => {
+                        miceBubble.classList.remove('show');
+                        nineMiceGroup.classList.remove('viperr-pulse');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 15: Villian (рядом с madk1d)
+        const villianGroup = document.getElementById('villian-group');
+        const villianBubble = document.getElementById('villian-bubble');
+        const villianBubbleText = document.getElementById('villian-bubble-text');
+        const villianPhrases = [
+            'ДИНАСТИЯ на репите! 💿',
+            'Общество Мёртвых Поэтов на связи 🖤',
+            'Красивое зло в этом дворе! 📷',
+            'С 2027-м, ковбои из ТикТока! 🤠'
+        ];
+        let villianIdx = 0;
+        let villianTimer = null;
+        if (villianGroup) {
+            villianGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('villian');
+                villianGroup.classList.add('dynasty-flash');
+                const rect = villianGroup.getBoundingClientRect();
+                for (let i = 0; i < 5; i++) {
+                    spawnSparkle(rect.left + rect.width * 0.2, rect.top + rect.height * 0.55);
+                }
+                if (villianBubble && villianBubbleText) {
+                    villianBubbleText.textContent = villianPhrases[villianIdx % villianPhrases.length];
+                    villianIdx += 1;
+                    villianBubble.classList.add('show');
+                    if (villianTimer) clearTimeout(villianTimer);
+                    villianTimer = setTimeout(() => {
+                        villianBubble.classList.remove('show');
+                        villianGroup.classList.remove('dynasty-flash');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 16: madk1d (рядом с Villian)
+        const madk1dGroup = document.getElementById('madk1d-group');
+        const madk1dBubble = document.getElementById('madk1d-bubble');
+        const madk1dBubbleText = document.getElementById('madk1d-bubble-text');
+        const madk1dPhrases = [
+            'Извините за внимание! С 2027-м! 🦓',
+            'ДИНАСТИЯ — главный хит, врубай! 🔥',
+            'Ты че обиделась? Праздник же! ❄️',
+            'Так по***, го на ёлку! 🎸',
+            'СДВГ на максимуме, погнали! ⚡'
+        ];
+        let madk1dIdx = 0;
+        let madk1dTimer = null;
+        if (madk1dGroup) {
+            madk1dGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('madk1d');
+                madk1dGroup.classList.remove('madk1d-vibe');
+                void madk1dGroup.offsetWidth;
+                madk1dGroup.classList.add('madk1d-vibe');
+                if (madk1dBubble && madk1dBubbleText) {
+                    madk1dBubbleText.textContent = madk1dPhrases[madk1dIdx % madk1dPhrases.length];
+                    madk1dIdx += 1;
+                    madk1dBubble.classList.add('show');
+                    if (madk1dTimer) clearTimeout(madk1dTimer);
+                    madk1dTimer = setTimeout(() => {
+                        madk1dBubble.classList.remove('show');
+                        madk1dGroup.classList.remove('madk1d-vibe');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 17: тёмный принц (рядом со снежками и качелями)
+        const darkPrinceGroup = document.getElementById('dark-prince-group');
+        const darkPrinceBubble = document.getElementById('dark-prince-bubble');
+        const darkPrinceBubbleText = document.getElementById('dark-prince-bubble-text');
+        const darkPrincePhrases = [
+            'Я тёмный принц, с 2027-м 🥀',
+            'Отвратительный король в этом дворе 🖤',
+            'Овердоз новогоднего вайба! ❄️',
+            'Мрачный год? Не, в 2027 будет красиво 🕷️'
+        ];
+        let darkPrinceIdx = 0;
+        let darkPrinceTimer = null;
+        if (darkPrinceGroup) {
+            darkPrinceGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('darkPrince');
+                darkPrinceGroup.classList.add('prince-glow');
+                if (darkPrinceBubble && darkPrinceBubbleText) {
+                    darkPrinceBubbleText.textContent = darkPrincePhrases[darkPrinceIdx % darkPrincePhrases.length];
+                    darkPrinceIdx += 1;
+                    darkPrinceBubble.classList.add('show');
+                    if (darkPrinceTimer) clearTimeout(darkPrinceTimer);
+                    darkPrinceTimer = setTimeout(() => {
+                        darkPrinceBubble.classList.remove('show');
+                        darkPrinceGroup.classList.remove('prince-glow');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 18: FRIENDLY THUG 52 NGG (слева от OG Buda у пятиэтажки)
+        const friendlyThugGroup = document.getElementById('friendly-thug-group');
+        const friendlyThugBubble = document.getElementById('friendly-thug-bubble');
+        const friendlyThugBubbleText = document.getElementById('friendly-thug-bubble-text');
+        const friendlyThugPhrases = [
+            '52! Да здравствует Питер! 🖐✌️',
+            'Здорово, родной! С 2027-м, 52! ❄️',
+            'Cristoforo Colombo на репите 🎧',
+            'За Зенит и за тёплый Новый год! ⚽'
+        ];
+        let friendlyThugIdx = 0;
+        let friendlyThugTimer = null;
+        if (friendlyThugGroup) {
+            friendlyThugGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('friendlyThug');
+                friendlyThugGroup.classList.remove('thug-hype');
+                void friendlyThugGroup.offsetWidth;
+                friendlyThugGroup.classList.add('thug-hype');
+                const rect = friendlyThugGroup.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    spawnSparkle(rect.left + rect.width * 0.5, rect.top + rect.height * 0.25);
+                }
+                if (friendlyThugBubble && friendlyThugBubbleText) {
+                    friendlyThugBubbleText.textContent = friendlyThugPhrases[friendlyThugIdx % friendlyThugPhrases.length];
+                    friendlyThugIdx += 1;
+                    friendlyThugBubble.classList.add('show');
+                    if (friendlyThugTimer) clearTimeout(friendlyThugTimer);
+                    friendlyThugTimer = setTimeout(() => {
+                        friendlyThugBubble.classList.remove('show');
+                        friendlyThugGroup.classList.remove('thug-hype');
+                    }, 2800);
+                }
+            });
+        }
+
+        // Секрет 19: Денжер Лёха (с шансом 38% вместо фразы превращается в мемного Миньона!)
+        const dangerLyohaGroup = document.getElementById('danger-lyoha-group');
+        const dangerLyohaBubble = document.getElementById('danger-lyoha-bubble');
+        const dangerLyohaBubbleText = document.getElementById('danger-lyoha-bubble-text');
+        const dangerLyohaPhrases = [
+            'Йоу, чат! С Новым 2027-м! 🧡',
+            'Денжер Лёха на связи, гоу контент! 📱',
+            'Опа, подрубаю стрим прямо из двора! ❄️',
+            'Зацени оранжевый телефон, чат! 🔥'
+        ];
+        let dangerLyohaIdx = 0;
+        let dangerLyohaTimer = null;
+        if (dangerLyohaGroup) {
+            dangerLyohaGroup.addEventListener('click', (e) => {
+                e.stopPropagation();
+                registerSecret('dangerLyoha');
+                if (dangerLyohaTimer) clearTimeout(dangerLyohaTimer);
+
+                // Если уже в образе миньона — возвращаем обратно в обычный вид
+                if (dangerLyohaGroup.classList.contains('is-minion')) {
+                    dangerLyohaGroup.classList.remove('is-minion');
+                    return;
+                }
+
+                // С шансом 38% вместо фразы превращается в миньона!
+                if (Math.random() < 0.38) {
+                    if (dangerLyohaBubble) dangerLyohaBubble.classList.remove('show');
+                    dangerLyohaGroup.classList.add('is-minion');
+                    const rect = dangerLyohaGroup.getBoundingClientRect();
+                    for (let i = 0; i < 8; i++) {
+                        spawnSparkle(
+                            rect.left + rect.width * (0.25 + Math.random() * 0.5),
+                            rect.top + rect.height * (0.2 + Math.random() * 0.5)
+                        );
+                    }
+                    dangerLyohaTimer = setTimeout(() => {
+                        dangerLyohaGroup.classList.remove('is-minion');
+                    }, 4200);
+                } else if (dangerLyohaBubble && dangerLyohaBubbleText) {
+                    dangerLyohaBubbleText.textContent = dangerLyohaPhrases[dangerLyohaIdx % dangerLyohaPhrases.length];
+                    dangerLyohaIdx += 1;
+                    dangerLyohaBubble.classList.add('show');
+                    dangerLyohaTimer = setTimeout(() => {
+                        dangerLyohaBubble.classList.remove('show');
+                    }, 2800);
+                }
+            });
+        }
+
         /* =========================================================================
            7. СОХРАНЕНИЕ ОТКРЫТКИ НА ПАМЯТЬ В PNG (CANVAS-ЭКСПОРТ)
            ========================================================================= */
@@ -5219,7 +6614,6 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
 
-            // Ночной градиентный фон
             const bg = ctx.createLinearGradient(0, 0, 0, h);
             bg.addColorStop(0, '#070d1f');
             bg.addColorStop(0.55, '#111b36');
@@ -5227,14 +6621,12 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, w, h);
 
-            // Мягкое золотое свечение
             const glow = ctx.createRadialGradient(w * 0.5, 220, 20, w * 0.5, 220, 480);
             glow.addColorStop(0, 'rgba(253, 230, 138, 0.16)');
             glow.addColorStop(1, 'rgba(253, 230, 138, 0)');
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, w, h);
 
-            // Звёздочки на фоне
             ctx.fillStyle = 'rgba(255, 251, 235, 0.65)';
             for (let i = 0; i < 48; i++) {
                 const sx = ((i * 197) % (w - 80)) + 40;
@@ -5245,7 +6637,6 @@
                 ctx.fill();
             }
 
-            // Золотая двойная рамка
             ctx.strokeStyle = 'rgba(230, 194, 122, 0.72)';
             ctx.lineWidth = 3;
             ctx.strokeRect(36, 36, w - 72, h - 72);
@@ -5253,7 +6644,6 @@
             ctx.lineWidth = 1.5;
             ctx.strokeRect(52, 52, w - 104, h - 104);
 
-            // Верхняя подпись номера открытки
             const totalStr = String(FRIENDS.length).padStart(2, '0');
             const badge = recipient.id === '00' ? 'ОБЩАЯ ОТКРЫТКА · ЗИМА 2027' : '№ ' + recipient.id + ' / ' + totalStr + ' · ЗИМА 2027';
             ctx.fillStyle = '#e6c27a';
@@ -5261,7 +6651,6 @@
             ctx.textAlign = 'center';
             ctx.fillText(badge, w / 2, 108);
 
-            // Фото или зимняя эмблема сверху
             let cursorY = 148;
             const photoW = 310;
             const photoH = 360;
@@ -5301,7 +6690,6 @@
 
             cursorY += photoH + 62;
 
-            // Заголовок
             ctx.fillStyle = '#fde68a';
             ctx.font = '700 46px "Cormorant Garamond", Georgia, serif';
             const titleLines = wrapCanvasLines(ctx, recipient.title, w - 180);
@@ -5312,7 +6700,6 @@
 
             cursorY += 16;
 
-            // Основной текст
             ctx.fillStyle = '#f1f5f9';
             ctx.font = '400 26px Inter, sans-serif';
             ctx.textAlign = 'left';
@@ -5327,14 +6714,12 @@
                 cursorY += 18;
             });
 
-            // Подпись
             cursorY += 6;
             ctx.fillStyle = '#e6c27a';
             ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
             ctx.fillText(recipient.signoff, textMargin, cursorY);
             cursorY += 44;
 
-            // Если открыто печенье с предсказанием — добавляем его внизу открытки
             if (currentFortune && cursorY < h - 135) {
                 const boxY = Math.min(cursorY + 12, h - 195);
                 ctx.fillStyle = 'rgba(254, 243, 199, 0.08)';
@@ -5369,7 +6754,6 @@
                         const canvas = renderPostcardCanvas(currentRecipient, true);
                         dataUrl = canvas.toDataURL('image/png');
                     } catch (secErr) {
-                        // Если локальный файл фото блокирует экспорт canvas, сохраняем с зимней эмблемой
                         const fallbackCanvas = renderPostcardCanvas(currentRecipient, false);
                         dataUrl = fallbackCanvas.toDataURL('image/png');
                     }
