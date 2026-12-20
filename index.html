@@ -35,6 +35,7 @@
 
         html, body {
             min-height: 100%;
+            min-height: 100dvh;
             width: 100%;
             overflow-x: hidden;
             font-family: var(--font-sans);
@@ -42,6 +43,7 @@
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-low) 100%);
             background-attachment: fixed;
             -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* =====================================================================
@@ -278,6 +280,33 @@
             width: 100%;
             height: 100%;
             display: block;
+        }
+
+        /* Подсказка свайпа по двору (видна только на телефонах и планшетах) */
+        .yard-swipe-hint {
+            display: none;
+            position: fixed;
+            left: 50%;
+            bottom: clamp(205px, 31vh, 265px);
+            transform: translateX(-50%);
+            z-index: 12;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(12, 20, 40, 0.72);
+            border: 1px solid rgba(230, 194, 122, 0.35);
+            color: var(--gold-bright);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            opacity: 0.92;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .yard-swipe-hint.hidden-hint {
+            opacity: 0;
+            transform: translate(-50%, 6px);
         }
 
         .secret-clickable,
@@ -708,11 +737,23 @@
         }
 
         .headphones-group {
-            transition: transform 0.35s ease;
+            transition: opacity 0.3s ease;
         }
 
-        #music-guy-calm.headphones-off .headphones-group {
-            transform: translateY(15px) scale(0.92);
+        .headphones-on-head {
+            opacity: 1;
+        }
+
+        .headphones-on-neck {
+            opacity: 0;
+        }
+
+        #music-guy-calm.headphones-off .headphones-on-head {
+            opacity: 0;
+        }
+
+        #music-guy-calm.headphones-off .headphones-on-neck {
+            opacity: 1;
         }
 
         .bench-friend-nod {
@@ -926,6 +967,138 @@
             transform: translate(-50%, 0);
         }
 
+        /* Модальное окно ввода кодового слова для предпросмотра */
+        .codeword-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(3, 7, 18, 0.72);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .codeword-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .codeword-card {
+            position: relative;
+            width: min(100%, 410px);
+            padding: 34px 28px 28px;
+            background: var(--card-festive-bg);
+            border: 1px solid rgba(230, 194, 122, 0.5);
+            border-radius: 22px;
+            box-shadow: 0 24px 64px rgba(2, 6, 23, 0.8), 0 0 36px rgba(230, 194, 122, 0.12);
+            text-align: center;
+            transform: translateY(10px) scale(0.97);
+            transition: transform 0.25s ease;
+        }
+
+        .codeword-modal.open .codeword-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .codeword-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .codeword-desc {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .codeword-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .codeword-input {
+            width: 100%;
+            padding: 13px 46px 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(230, 194, 122, 0.42);
+            background: rgba(15, 23, 42, 0.8);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .codeword-input:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.18);
+        }
+
+        .codeword-input.shake {
+            border-color: #fb7185;
+            animation: codewordShake 0.36s ease;
+        }
+
+        @keyframes codewordShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .codeword-toggle-vis {
+            position: absolute;
+            right: 8px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .codeword-toggle-vis:hover {
+            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .codeword-error {
+            min-height: 20px;
+            font-size: 13px;
+            color: #fda4af;
+            margin-bottom: 14px;
+        }
+
+        .codeword-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .codeword-actions .btn-primary,
+        .codeword-actions .btn-ghost {
+            flex: 1;
+        }
+
         /* =====================================================================
            ОСНОВНАЯ СЦЕНА: ТАЙМЕР И ОТКРЫТКИ
            ===================================================================== */
@@ -933,6 +1106,7 @@
             position: relative;
             z-index: 15;
             min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
             display: flex;
             align-items: flex-start;
@@ -1123,7 +1297,7 @@
             background: rgba(15, 23, 42, 0.75);
             color: #ffffff;
             font-family: var(--font-sans);
-            font-size: 15.5px;
+            font-size: 16px;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -1134,6 +1308,7 @@
         }
 
         .btn-primary {
+            min-height: 46px;
             padding: 13px 24px;
             border-radius: 14px;
             border: 1px solid rgba(253, 230, 138, 0.55);
@@ -1153,6 +1328,7 @@
         }
 
         .btn-ghost {
+            min-height: 44px;
             padding: 11px 18px;
             border-radius: 12px;
             border: 1px solid rgba(230, 194, 122, 0.34);
@@ -1460,39 +1636,263 @@
             gap: 10px;
         }
 
+        /* Модальное окно кодового слова для секретного предпросмотра */
+        .codeword-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(5, 8, 20, 0.72);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .codeword-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .codeword-dialog {
+            position: relative;
+            width: min(100%, 400px);
+            padding: 32px 26px 26px;
+            border-radius: 22px;
+            background: var(--card-festive-bg);
+            border: 1px solid rgba(230, 194, 122, 0.45);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+            text-align: center;
+            transform: translateY(10px) scale(0.97);
+            transition: transform 0.25s ease;
+        }
+
+        .codeword-modal.open .codeword-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .codeword-dialog.shake {
+            animation: modalShake 0.36s ease;
+        }
+
+        @keyframes modalShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            45% { transform: translateX(8px); }
+            70% { transform: translateX(-5px); }
+            85% { transform: translateX(4px); }
+        }
+
+        .codeword-title {
+            font-family: var(--font-serif);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .codeword-desc {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .codeword-input-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .codeword-input-wrap .name-input {
+            padding-right: 46px;
+        }
+
+        .codeword-toggle {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 6px;
+            line-height: 1;
+        }
+
+        .codeword-toggle:hover {
+            color: var(--gold-bright);
+        }
+
+        .codeword-error {
+            min-height: 18px;
+            font-size: 13px;
+            color: #fda4af;
+            margin-bottom: 12px;
+        }
+
+        .codeword-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* =====================================================================
+           АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ И ПЛАНШЕТЫ
+           ===================================================================== */
+        @media (max-width: 900px) {
+            html, body {
+                background-attachment: scroll;
+            }
+            /* Панорамный двор со свайпом влево-вправо, чтобы на телефоне были видны все 8 секретов */
+            .courtyard-scene {
+                height: clamp(210px, 31vh, 265px);
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                pointer-events: auto;
+                touch-action: pan-x pan-y;
+            }
+            .courtyard-scene::-webkit-scrollbar {
+                display: none;
+            }
+            .courtyard-svg {
+                width: 980px;
+                min-width: 980px;
+                height: 100%;
+            }
+            .yard-swipe-hint {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+
         @media (max-width: 740px) {
+            .main-stage {
+                padding: 84px 12px clamp(235px, 34vh, 295px);
+            }
+            .santa-sleigh {
+                top: 11vh;
+                width: 220px;
+                height: 92px;
+            }
             .open-card {
-                padding: 52px 20px 26px;
+                padding: 48px 18px 24px;
             }
             .open-grid {
                 grid-template-columns: 1fr;
-                gap: 22px;
+                gap: 20px;
             }
             .photo-column {
-                max-width: 260px;
+                max-width: 240px;
                 margin: 0 auto;
                 width: 100%;
             }
+            .letter-body {
+                font-size: 15px;
+                line-height: 1.62;
+            }
             .countdown-card,
             .entry-card {
-                padding: 52px 20px 28px;
+                padding: 48px 18px 26px;
+            }
+            .closed-card {
+                min-height: 280px;
+                padding: 36px 18px;
             }
             .countdown-grid {
-                gap: 8px;
+                gap: 7px;
+            }
+            .countdown-unit {
+                padding: 11px 4px;
+                border-radius: 13px;
+            }
+            .fortune-trigger-row {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .fortune-cta {
+                justify-content: center;
+            }
+            .cookie-btn {
+                justify-content: center;
+                width: 100%;
+                min-height: 44px;
+            }
+            .open-actions,
+            .closed-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .open-actions .btn-ghost,
+            .closed-actions .btn-primary,
+            .closed-actions .btn-ghost {
+                width: 100%;
             }
             .moon-wrap {
-                width: 64px;
-                height: 64px;
+                width: 58px;
+                height: 58px;
                 top: 14px;
-                right: 16px;
+                right: 14px;
             }
             .quest-hud {
                 top: 14px;
                 left: 12px;
+                max-width: calc(100vw - 92px);
             }
             .quest-pill {
                 font-size: 12px;
-                padding: 7px 11px;
+                padding: 8px 12px;
+            }
+            .quest-popover {
+                width: min(248px, calc(100vw - 24px));
+            }
+            .wish-toast {
+                top: 66px;
+                font-size: 12.5px;
+                padding: 9px 15px;
+            }
+            .preview-banner {
+                left: 50%;
+                right: auto;
+                bottom: 10px;
+                transform: translateX(-50%);
+                white-space: nowrap;
+                font-size: 12px;
+                padding: 7px 12px;
+            }
+            .codeword-dialog {
+                padding: 26px 18px 22px;
+            }
+            .codeword-actions {
+                flex-direction: column;
+            }
+            .codeword-actions .btn-primary,
+            .codeword-actions .btn-ghost {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .countdown-val {
+                font-size: 24px;
+            }
+            .countdown-label {
+                font-size: 10.5px;
+            }
+            .countdown-title,
+            .entry-title {
+                font-size: 29px;
+            }
+            .closed-recipient {
+                font-size: 32px;
             }
         }
     </style>
@@ -2431,8 +2831,7 @@
                         <path d="M1106.8,255.6 Q1109.2,256.8 1111.6,255.6" stroke="#7c4a3a" stroke-width="0.95" fill="none" stroke-linecap="round" />
 
                         <!-- Верхняя лохматая шапка чёрных волос, растрёпанная чёлка и отдельные торчащие пряди -->
-                        <path d="M1094,245 Q1092,232 1098,228 L1096,225 Q1103,225 1106,228 L1108,222 Q1113,225 1115,228 L1121,225 Q1121,230 1124,234 L1127,233 Q1125,240 1123,246
-                                 L1119,243 Q1117,248 1115,245 L1113,241 Q1110,247 1108,244 L1106,241 Q1103,248 1100,245 L1098,249 Z"
+                        <path d="M1094,245 Q1092,232 1098,228 L1096,225 Q1103,225 1106,228 L1108,222 Q1113,225 1115,228 L1121,225 Q1121,230 1124,234 L1127,233 Q1125,240 1123,246 L1119,243 Q1117,248 1115,245 L1113,241 Q1110,247 1108,244 L1106,241 Q1103,248 1100,245 L1098,249 Z"
                               fill="url(#shaggyHairGrad)" />
                         <!-- Передние растрёпанные пряди, обрамляющие лицо -->
                         <path d="M1100,242 Q1096.5,253 1099.5,266" stroke="#0c0e15" stroke-width="2.2" fill="none" stroke-linecap="round" />
@@ -2442,14 +2841,26 @@
                         <path d="M1099,232 Q1105,229 1111,231" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1" fill="none" stroke-linecap="round" />
                         <path d="M1114,232 Q1119,234 1121,238" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="0.9" fill="none" stroke-linecap="round" />
 
-                        <!-- Большие чёрные накладные наушники поверх лохматых волос (сдвигаются на шею при клике) -->
-                        <g class="headphones-group">
-                            <path d="M1096,247 C1094.5,227 1123.5,227 1122,247" stroke="#18181b" stroke-width="3.2" fill="none" />
-                            <path d="M1096.5,245 C1095.5,228.5 1122.5,228.5 1121.5,245" stroke="#94a3b8" stroke-width="0.8" fill="none" opacity="0.65" />
-                            <rect x="1092.5" y="243" width="6.4" height="12.8" rx="3.2" fill="url(#headphoneShellGrad)" stroke="#94a3b8" stroke-width="0.65" />
-                            <rect x="1119.1" y="243" width="6.4" height="12.8" rx="3.2" fill="url(#headphoneShellGrad)" stroke="#94a3b8" stroke-width="0.65" />
-                            <line x1="1094.3" y1="246" x2="1094.3" y2="252.8" stroke="#fde68a" stroke-width="0.9" opacity="0.7" stroke-linecap="round" />
-                            <line x1="1123.7" y1="246" x2="1123.7" y2="252.8" stroke="#94a3b8" stroke-width="0.85" opacity="0.58" stroke-linecap="round" />
+                        <!-- Большие чёрные накладные наушники поверх лохматых волос (видимы по умолчанию) -->
+                        <g class="headphones-group headphones-on-head">
+                            <!-- Широкая дуга оголовья над макушкой с контрастным серебристым бликом -->
+                            <path d="M1095.5,247 C1093.5,221 1124.5,221 1122.5,247" stroke="#11131a" stroke-width="4.2" fill="none" stroke-linecap="round" />
+                            <path d="M1096.5,245 C1095,223 1123,223 1121.5,245" stroke="#cbd5e1" stroke-width="1.15" fill="none" opacity="0.82" stroke-linecap="round" />
+                            <!-- Большие объёмные накладные чашки на ушах -->
+                            <rect x="1091.5" y="241.5" width="7.2" height="14" rx="3.6" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.85" />
+                            <rect x="1119.3" y="241.5" width="7.2" height="14" rx="3.6" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.85" />
+                            <line x1="1093.8" y1="245" x2="1093.8" y2="252" stroke="#fde68a" stroke-width="1.15" opacity="0.88" stroke-linecap="round" />
+                            <line x1="1124.2" y1="245" x2="1124.2" y2="252" stroke="#cbd5e1" stroke-width="1.05" opacity="0.78" stroke-linecap="round" />
+                        </g>
+
+                        <!-- Снятые наушники, аккуратно лежащие на шее/воротнике строго по центру (x=1109) -->
+                        <g class="headphones-group headphones-on-neck">
+                            <path d="M1098.5,263 Q1109,257.5 1119.5,263" stroke="#11131a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                            <path d="M1099.5,262.3 Q1109,258.5 1118.5,262.3" stroke="#cbd5e1" stroke-width="0.9" fill="none" opacity="0.7" stroke-linecap="round" />
+                            <rect x="1095.5" y="259" width="6.4" height="10.2" rx="3.1" transform="rotate(-12 1098.7 264.1)" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.75" />
+                            <rect x="1116.1" y="259" width="6.4" height="10.2" rx="3.1" transform="rotate(12 1119.3 264.1)" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.75" />
+                            <line x1="1098" y1="261.8" x2="1098" y2="266.8" stroke="#fde68a" stroke-width="0.95" opacity="0.82" stroke-linecap="round" />
+                            <line x1="1120" y1="261.8" x2="1120" y2="266.8" stroke="#cbd5e1" stroke-width="0.95" opacity="0.72" stroke-linecap="round" />
                         </g>
                     </g>
 
@@ -2506,9 +2917,13 @@
                     <path d="M1097,228 Q1090,238 1092,250 L1126,250 Q1128,238 1121,228 Q1120,214 1110,213 Q1099,214 1097,228 Z" fill="url(#shaggyHairGrad)" />
                     <path d="M1101,232 Q1101,223 1110,223 Q1119,223 1119,233 Q1118,242 1110,244 Q1102,242 1101,232 Z" fill="url(#skinAnimeWarm)" />
                     <path d="M1096,230 Q1095,217 1103,214 L1109,210 L1116,214 L1124,218 Q1124,225 1122,231 L1114,227 L1107,230 L1101,227 Z" fill="url(#shaggyHairGrad)" />
-                    <!-- Наушники на шее -->
-                    <rect x="1098" y="242" width="5.5" height="9" rx="2.5" fill="url(#headphoneShellGrad)" />
-                    <rect x="1116" y="242" width="5.5" height="9" rx="2.5" fill="url(#headphoneShellGrad)" />
+                    <!-- Большие наушники на голове поверх лохматых волос -->
+                    <path d="M1097.5,232 C1095.5,209 1124.5,209 1122.5,232" stroke="#11131a" stroke-width="3.8" fill="none" stroke-linecap="round" />
+                    <path d="M1098.5,230 C1097,211 1123,211 1121.5,230" stroke="#cbd5e1" stroke-width="1" fill="none" opacity="0.8" stroke-linecap="round" />
+                    <rect x="1094" y="227" width="6.6" height="12.5" rx="3.2" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.8" />
+                    <rect x="1119.4" y="227" width="6.6" height="12.5" rx="3.2" fill="url(#headphoneShellGrad)" stroke="#cbd5e1" stroke-width="0.8" />
+                    <line x1="1096.2" y1="230" x2="1096.2" y2="236.5" stroke="#fde68a" stroke-width="1" opacity="0.85" stroke-linecap="round" />
+                    <line x1="1123.8" y1="230" x2="1123.8" y2="236.5" stroke="#cbd5e1" stroke-width="1" opacity="0.75" stroke-linecap="round" />
                     <!-- Поднятая рука с хлопушкой и конфетти -->
                     <path d="M1097,255 Q1086,239 1078,225" stroke="#151926" stroke-width="6" stroke-linecap="round" fill="none" />
                     <polygon points="1079,226 1068,219 1073,213" fill="#f59e0b" stroke="#fef08a" stroke-width="0.8" />
@@ -2561,6 +2976,9 @@
         </svg>
     </div>
 
+    <!-- Подсказка свайпа по зимнему двору на мобильных устройствах -->
+    <div id="yard-swipe-hint" class="yard-swipe-hint" aria-hidden="true">← Свайпай двор →</div>
+
     <!-- Слой падающего снега -->
     <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
@@ -2585,6 +3003,31 @@
 
     <!-- Всплывающее уведомление (желание на звезду, секреты, сохранение открытки) -->
     <div id="wish-toast" class="wish-toast" role="status" aria-live="polite"></div>
+
+    <!-- Модальное окно кодового слова для секретного режима предпросмотра -->
+    <div id="codeword-modal" class="codeword-modal" role="dialog" aria-modal="true" aria-labelledby="codeword-title">
+        <div id="codeword-dialog" class="codeword-dialog">
+            <h2 id="codeword-title" class="codeword-title">Секретный вход</h2>
+            <p class="codeword-desc">Введи кодовое слово, чтобы открыть режим предпросмотра до запуска таймера.</p>
+            <form id="codeword-form" autocomplete="off">
+                <div class="codeword-input-wrap">
+                    <input
+                        id="codeword-input"
+                        type="password"
+                        class="name-input"
+                        placeholder="Кодовое слово..."
+                        aria-label="Кодовое слово"
+                    />
+                    <button id="codeword-toggle" type="button" class="codeword-toggle" title="Показать или скрыть" aria-label="Показать или скрыть кодовое слово">👁</button>
+                </div>
+                <div id="codeword-error" class="codeword-error" role="status"></div>
+                <div class="codeword-actions">
+                    <button type="submit" class="btn-primary">Войти</button>
+                    <button id="codeword-cancel" type="button" class="btn-ghost">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- =======================================================================
          ОСНОВНАЯ ОБЛАСТЬ (ТАЙМЕР + 3 ЭТАПА ОТКРЫТКИ)
@@ -2792,8 +3235,9 @@
            0. ДАТА И ВРЕМЯ ОТКРЫТИЯ САЙТА (МОЖНО ЛЕГКО ПОМЕНЯТЬ В ОДНОЙ СТРОКЕ)
            ========================================================================= */
         const UNLOCK_DATE = new Date('2026-12-31T23:00:00+03:00');
-        // Путь к твоему MP3-файлу для виниловой пластинки (положи файл в папку music/lofi.mp3)
         const VINYL_TRACK_URL = 'music/lofi.mp3';
+        // Кодовое слово для секретного режима предпросмотра (можно поменять в одной строке)
+        const PREVIEW_CODEWORD = 'sdahasda14wndywxcc';
 
         /* =========================================================================
            1. ВСЕ 41 ПОЛУЧАТЕЛЬ
@@ -3384,6 +3828,14 @@
         const btnReturnTimer = document.getElementById('btn-return-timer');
         const courtyardScene = document.getElementById('courtyard-scene');
 
+        const codewordModal = document.getElementById('codeword-modal');
+        const codewordDialog = document.getElementById('codeword-dialog');
+        const codewordForm = document.getElementById('codeword-form');
+        const codewordInput = document.getElementById('codeword-input');
+        const codewordToggle = document.getElementById('codeword-toggle');
+        const codewordError = document.getElementById('codeword-error');
+        const codewordCancel = document.getElementById('codeword-cancel');
+
         const nameForm = document.getElementById('name-form');
         const nameInput = document.getElementById('name-input');
         const entryFeedback = document.getElementById('entry-feedback');
@@ -3512,6 +3964,21 @@
             switchStage(stageCountdown);
         }
 
+        function openCodewordModal() {
+            if (isUnlockedByTime || isPreviewMode || !codewordModal) return;
+            codewordInput.value = '';
+            codewordInput.type = 'password';
+            codewordError.textContent = '';
+            codewordModal.classList.add('open');
+            setTimeout(() => codewordInput.focus(), 60);
+        }
+
+        function closeCodewordModal() {
+            if (!codewordModal) return;
+            codewordModal.classList.remove('open');
+            codewordError.textContent = '';
+        }
+
         function updateCountdown() {
             const diff = UNLOCK_DATE.getTime() - Date.now();
             if (diff <= 0) {
@@ -3580,14 +4047,13 @@
             updateCountdown();
             countdownIntervalId = setInterval(updateCountdown, 1000);
 
+            switchStage(stageCountdown);
             if (hasPreviewParam) {
-                enterPreviewMode();
-            } else {
-                switchStage(stageCountdown);
+                openCodewordModal();
             }
         }
 
-        // Секретный вход: 5 быстрых кликов по Луне на небе
+        // Секретный вход: 5 быстрых кликов по Луне на небе открывают окно кодового слова
         let moonClicks = 0;
         let moonClickTimer = null;
         moonTrigger.addEventListener('click', () => {
@@ -3596,11 +4062,50 @@
             if (moonClickTimer) clearTimeout(moonClickTimer);
             if (moonClicks >= 5) {
                 moonClicks = 0;
-                enterPreviewMode();
+                openCodewordModal();
             } else {
                 moonClickTimer = setTimeout(() => {
                     moonClicks = 0;
                 }, 2500);
+            }
+        });
+
+        if (codewordForm) {
+            codewordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (normalizeName(codewordInput.value) === normalizeName(PREVIEW_CODEWORD)) {
+                    closeCodewordModal();
+                    enterPreviewMode();
+                } else {
+                    codewordError.textContent = 'Неверное кодовое слово. Попробуй ещё раз.';
+                    codewordDialog.classList.remove('shake');
+                    void codewordDialog.offsetWidth;
+                    codewordDialog.classList.add('shake');
+                    codewordInput.select();
+                }
+            });
+        }
+
+        if (codewordToggle) {
+            codewordToggle.addEventListener('click', () => {
+                codewordInput.type = codewordInput.type === 'password' ? 'text' : 'password';
+                codewordInput.focus();
+            });
+        }
+
+        if (codewordCancel) {
+            codewordCancel.addEventListener('click', closeCodewordModal);
+        }
+
+        if (codewordModal) {
+            codewordModal.addEventListener('click', (e) => {
+                if (e.target === codewordModal) closeCodewordModal();
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && codewordModal && codewordModal.classList.contains('open')) {
+                closeCodewordModal();
             }
         });
 
@@ -3814,13 +4319,15 @@
             if (!target) return;
             if (
                 target.closest('.stage-panel') ||
+                target.closest('.codeword-modal') ||
                 target.closest('.moon-wrap') ||
                 target.closest('.secret-clickable') ||
                 target.closest('.window-clickable') ||
                 target.closest('.santa-sleigh') ||
                 target.closest('.falling-gift') ||
                 target.closest('.quest-hud') ||
-                target.closest('.preview-banner')
+                target.closest('.preview-banner') ||
+                target.closest('.yard-swipe-hint')
             ) {
                 return;
             }
@@ -3843,6 +4350,49 @@
                     phase: Math.random() * Math.PI * 2,
                     opacity: Math.random() * 0.55 + 0.35
                 });
+            }
+        }
+
+        function resizeCanvases() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            snowCanvas.width = w;
+            snowCanvas.height = h;
+            fwCanvas.width = w;
+            fwCanvas.height = h;
+            if (snowflakes.length === 0) {
+                initSnowflakes(w, h);
+            } else {
+                for (let i = 0; i < snowflakes.length; i++) {
+                    if (snowflakes[i].x > w) snowflakes[i].x = Math.random() * w;
+                    if (snowflakes[i].y > h) snowflakes[i].y = Math.random() * h;
+                }
+            }
+        }
+
+        // Центрируем панораму двора на телефонах и скрываем подсказку после первого свайпа
+        function initMobileCourtyardPan() {
+            const swipeHint = document.getElementById('yard-swipe-hint');
+            if (!courtyardScene) return;
+
+            if (window.innerWidth <= 900 && courtyardScene.scrollWidth > courtyardScene.clientWidth) {
+                courtyardScene.scrollLeft = Math.round((courtyardScene.scrollWidth - courtyardScene.clientWidth) * 0.52);
+            }
+
+            if (swipeHint) {
+                let hintHidden = false;
+                const hideHint = () => {
+                    if (hintHidden) return;
+                    hintHidden = true;
+                    swipeHint.classList.add('hidden-hint');
+                    setTimeout(() => { swipeHint.style.display = 'none'; }, 420);
+                };
+                courtyardScene.addEventListener('scroll', () => {
+                    if (Math.abs(courtyardScene.scrollLeft - Math.round((courtyardScene.scrollWidth - courtyardScene.clientWidth) * 0.52)) > 24) {
+                        hideHint();
+                    }
+                }, { passive: true });
+                setTimeout(hideHint, 6500);
             }
         }
 
@@ -4846,6 +5396,7 @@
                 resizeCanvases();
                 initUnlockGate();
                 initInteractiveWindows();
+                initMobileCourtyardPan();
                 renderQuestUI();
                 requestAnimationFrame(animateAll);
                 // Первый пролёт Деда Мороза через 3.5 секунды и первая падающая звезда через 6 секунд
