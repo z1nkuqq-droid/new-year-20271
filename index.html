@@ -2267,6 +2267,412 @@
                 font-size: 32px;
             }
         }
+
+        /* =====================================================================
+           ПОЧТОВЫЙ ЯЩИК д. 27, ТИТУЛЫ ГОДА, КОНВЕРТ И БУМАЖНОЕ ПИСЬМО
+           ===================================================================== */
+        .mailbox-plate {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, rgba(30, 58, 138, 0.55) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid rgba(230, 194, 122, 0.55);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            color: var(--gold-bright);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .mailbox-slot-wrap {
+            position: relative;
+            margin: 0 auto 18px;
+            width: 100%;
+            max-width: 320px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #0b1224 0%, #16223e 100%);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .mailbox-slot-bar {
+            height: 8px;
+            border-radius: 999px;
+            background: #020617;
+            border: 1px solid rgba(230, 194, 122, 0.35);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+            margin-bottom: 8px;
+        }
+
+        .mailbox-slot-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .mailbox-keyhole {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .mailbox-keyhole::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            width: 2px;
+            height: 4px;
+            transform: translateX(-50%);
+            background: var(--gold);
+            border-radius: 1px;
+        }
+
+        .vibe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(230, 194, 122, 0.2) 0%, rgba(159, 18, 57, 0.28) 100%);
+            border: 1px solid rgba(253, 230, 138, 0.5);
+            color: var(--gold-bright);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+            max-width: 100%;
+        }
+
+        .closed-vibe-wrap,
+        .open-vibe-wrap {
+            margin-bottom: 12px;
+        }
+
+        /* Закрытый конверт с клапаном и сургучной печатью */
+        .closed-card {
+            width: min(100%, 460px);
+            min-height: 315px;
+            padding: 36px 26px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(155deg, #f5ecd7 0%, #eadbc0 55%, #dfcca8 100%);
+            border: 1.5px solid #c9a977;
+            color: #1f2937;
+            box-shadow: 0 28px 64px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            overflow: visible;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 128px;
+            background: linear-gradient(180deg, #ecdcc1 0%, #e0c9a3 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(146, 108, 62, 0.25);
+            transform-origin: top center;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 8px rgba(78, 52, 24, 0.18));
+        }
+
+        .envelope-stamp-mini {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 56px;
+            height: 66px;
+            border-radius: 6px;
+            background: #1e293b;
+            border: 2px dashed #e6c27a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fde68a;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1.25;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 98px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #e11d48 0%, #9f1239 58%, #6b0f2a 100%);
+            border: 2px solid rgba(253, 230, 138, 0.65);
+            box-shadow: 0 6px 14px rgba(88, 12, 32, 0.48), inset 0 2px 5px rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 700;
+            color: #fef08a;
+            z-index: 6;
+            transition: transform 0.38s ease, opacity 0.32s ease;
+            pointer-events: none;
+        }
+
+        .closed-card.untying .envelope-flap {
+            transform: rotateX(175deg);
+            opacity: 0.35;
+        }
+
+        .closed-card.untying .wax-seal {
+            transform: translateX(-50%) scale(0.4);
+            opacity: 0;
+        }
+
+        .closed-card.untying .closed-inner {
+            transform: translateY(-28px);
+            opacity: 0;
+        }
+
+        .closed-card .closed-inner {
+            position: relative;
+            z-index: 4;
+            margin-top: 86px;
+            padding: 20px 18px 18px;
+            border-radius: 14px;
+            background: rgba(255, 251, 242, 0.92);
+            border: 1px dashed rgba(146, 108, 62, 0.45);
+            width: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+
+        .closed-card .card-serial { color: #9f1239; }
+        .closed-card .closed-recipient { color: #1c1917; }
+        .closed-card .closed-hint { color: #44403c; }
+        .closed-card .vibe-badge {
+            background: linear-gradient(135deg, rgba(159, 18, 57, 0.12) 0%, rgba(180, 83, 9, 0.12) 100%);
+            border-color: rgba(159, 18, 57, 0.38);
+            color: #881337;
+        }
+        .closed-card .btn-ghost {
+            background: rgba(28, 25, 23, 0.06);
+            border-color: rgba(120, 87, 45, 0.35);
+            color: #292524;
+        }
+
+        /* Открытое бумажное письмо с марками, штемпелем и украшениями */
+        .open-card {
+            padding: 62px 34px 36px;
+            background:
+                radial-gradient(rgba(120, 87, 45, 0.05) 1px, transparent 1px),
+                linear-gradient(160deg, #faf4e6 0%, #f3e8d2 62%, #eadbc0 100%);
+            background-size: 14px 14px, 100% 100%;
+            border: 1.5px solid #c9a977;
+            color: #1c1917;
+            box-shadow: 0 28px 70px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        .stage-visible .open-card {
+            animation: letterSlideOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes letterSlideOut {
+            0% { opacity: 0; transform: translateY(38px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .open-card .gold-inner-frame { border-color: rgba(146, 108, 62, 0.28); }
+        .open-card .corner-ornament { border-color: #9f1239; opacity: 0.45; }
+        .open-card .vibe-badge {
+            background: rgba(159, 18, 57, 0.1);
+            border-color: rgba(159, 18, 57, 0.35);
+            color: #881337;
+        }
+
+        .letter-postage-cluster {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .postage-stamp {
+            width: 52px;
+            height: 62px;
+            padding: 4px;
+            border-radius: 3px;
+            border: 2px dashed rgba(120, 87, 45, 0.55);
+            box-shadow: 0 4px 10px rgba(41, 37, 36, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        .postage-stamp-pine {
+            background: linear-gradient(155deg, #14532d 0%, #0f3d21 100%);
+            color: #fef3c7;
+            border-color: #f5ecd7;
+            transform: rotate(3.5deg);
+        }
+
+        .postage-stamp-red {
+            background: linear-gradient(155deg, #9f1239 0%, #6b0f2a 100%);
+            color: #fde68a;
+            border-color: #f5ecd7;
+            transform: rotate(-4deg);
+        }
+
+        .stamp-icon { font-size: 18px; margin-bottom: 2px; }
+        .stamp-val { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; }
+        .stamp-sub { font-size: 7.5px; opacity: 0.85; margin-top: 1px; }
+
+        .postmark-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(159, 18, 57, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgba(159, 18, 57, 0.65);
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            line-height: 1.25;
+            transform: rotate(-12deg);
+            margin-right: -14px;
+        }
+
+        .cocoa-ring {
+            position: absolute;
+            right: -18px;
+            bottom: -14px;
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            border: 6px solid rgba(146, 94, 52, 0.09);
+            box-shadow: inset 0 0 8px rgba(146, 94, 52, 0.06);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .photo-column { position: relative; }
+
+        .kraft-tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3.5deg);
+            width: 82px;
+            height: 22px;
+            background: rgba(214, 186, 140, 0.78);
+            border-left: 1px dashed rgba(120, 87, 45, 0.35);
+            border-right: 1px dashed rgba(120, 87, 45, 0.35);
+            box-shadow: 0 2px 6px rgba(41, 37, 36, 0.14);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .photo-spruce-twig {
+            position: absolute;
+            top: -14px;
+            right: -12px;
+            width: 58px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 5;
+            transform: rotate(12deg);
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+        }
+
+        .open-card .photo-frame {
+            border-radius: 10px;
+            border: 6px solid #fffdf8;
+            box-shadow: 0 12px 26px rgba(41, 37, 36, 0.28);
+            transform: rotate(-1.2deg);
+        }
+
+        .open-card .photo-caption { color: #78350f; font-weight: 700; }
+
+        .lucky-ticket {
+            margin-top: 2px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #fffdf8 0%, #f5ebd6 100%);
+            border: 1.5px dashed rgba(159, 18, 57, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(41, 37, 36, 0.08);
+            transform: rotate(0.8deg);
+        }
+
+        .lucky-ticket-left { display: flex; flex-direction: column; gap: 2px; }
+        .lucky-ticket-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9f1239; }
+        .lucky-ticket-sub { font-size: 11.5px; font-weight: 600; color: #44403c; }
+        .lucky-ticket-badge { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: #78350f; padding-left: 8px; border-left: 1px dashed rgba(146, 108, 62, 0.45); }
+
+        .open-card .letter-title { color: #881337; padding-right: 110px; }
+        .open-card .letter-body {
+            color: #292524;
+            padding: 4px 0 8px;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 26px,
+                rgba(146, 108, 62, 0.14) 26px,
+                rgba(146, 108, 62, 0.14) 27px
+            );
+        }
+        .open-card .letter-signoff { color: #9f1239; }
+        .open-card .fortune-box { background: rgba(180, 83, 9, 0.08); border: 1px dashed rgba(146, 108, 62, 0.55); }
+        .open-card .fortune-cta { color: #78350f; font-weight: 700; }
+        .open-card .fortune-prediction { color: #881337; }
+        .open-card .fortune-task { color: #44403c; }
+        .open-card .btn-ghost {
+            background: rgba(28, 25, 23, 0.06);
+            border-color: rgba(120, 87, 45, 0.35);
+            color: #292524;
+            font-weight: 600;
+        }
+
+        @media (max-width: 740px) {
+            .letter-postage-cluster { top: 12px; right: 14px; transform: scale(0.84); transform-origin: top right; }
+            .open-card .letter-title { padding-right: 0; }
+        }
     </style>
 </head>
 <body>
@@ -4053,7 +4459,7 @@
             </div>
         </section>
 
-        <!-- ШАГ 1: ВВОД ИМЕНИ -->
+        <!-- ШАГ 1: ПОЧТОВЫЙ ЯЩИК -->
         <section id="stage-entry" class="stage-panel stage-hidden">
             <div class="entry-card">
                 <div class="gold-inner-frame"></div>
@@ -4061,67 +4467,54 @@
                 <div class="corner-ornament corner-tr"></div>
                 <div class="corner-ornament corner-bl"></div>
                 <div class="corner-ornament corner-br"></div>
-
-                <svg class="spruce-decor" viewBox="0 0 400 76" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0,10 Q100,40 200,14 Q300,40 400,10" stroke="#15803d" stroke-width="7" fill="none" stroke-linecap="round" />
-                    <path d="M12,14 Q100,46 196,18 Q300,46 388,14" stroke="#166534" stroke-width="4" fill="none" stroke-dasharray="6 5" />
-                    <circle cx="92" cy="28" r="4" fill="#dc2626" />
-                    <circle cx="306" cy="28" r="4" fill="#dc2626" />
-                    <circle cx="58" cy="22" r="2.6" fill="#fde047" class="garland-dot-1" />
-                    <circle cx="152" cy="26" r="2.6" fill="#38bdf8" class="garland-dot-2" />
-                    <circle cx="248" cy="26" r="2.6" fill="#fde047" class="garland-dot-3" />
-                    <circle cx="344" cy="22" r="2.6" fill="#f43f5e" class="garland-dot-1" />
-                </svg>
-
-                <h1 class="entry-title">С Новым <em>2027</em> годом!</h1>
+                <div class="mailbox-plate">📮 Подъезд № 1 · д. 27</div>
+                <h1 class="entry-title">Почтовый ящик <em>2027</em></h1>
+                <div class="mailbox-slot-wrap" aria-hidden="true">
+                    <div class="mailbox-slot-bar"></div>
+                    <div class="mailbox-slot-caption">
+                        <span>Личная почта</span>
+                        <span class="mailbox-keyhole"></span>
+                        <span>46 конвертов</span>
+                    </div>
+                </div>
                 <p class="entry-desc">
-                    Введи своё имя, чтобы найти и открыть персональную новогоднюю открытку.
+                    Введи своё имя, чтобы открыть ячейку и достать свой конверт с поздравлением.
                 </p>
-
                 <form id="name-form" class="name-form" autocomplete="off">
-                    <input
-                        id="name-input"
-                        type="text"
-                        class="name-input"
-                        placeholder="Например: Эльза, Динар, Мама..."
-                        aria-label="Твоё имя"
-                    />
-                    <button type="submit" class="btn-primary">Найти открытку</button>
+                    <input id="name-input" type="text" class="name-input" placeholder="Например: Эльза, Динар, Мама..." aria-label="Твоё имя" />
+                    <button type="submit" class="btn-primary">Открыть ячейку →</button>
                 </form>
-
                 <div id="entry-feedback" class="entry-feedback" role="status"></div>
                 <div class="entry-fallback-wrap">
-                    <button id="btn-open-general" type="button" class="btn-ghost hidden">
-                        Открыть общее поздравление →
-                    </button>
+                    <button id="btn-open-general" type="button" class="btn-ghost hidden">Достать общий конверт →</button>
                 </div>
             </div>
         </section>
 
-        <!-- ШАГ 2: ЗАКРЫТАЯ ОТКРЫТКА С ЛЕНТОЙ -->
+        <!-- ШАГ 2: ЗАКРЫТЫЙ КОНВЕРТ -->
         <section id="stage-closed" class="stage-panel stage-hidden">
             <div id="closed-card" class="closed-card">
-                <div class="ribbon-v"></div>
-                <div class="ribbon-h"></div>
-                <div class="gold-inner-frame"></div>
-                <div class="corner-ornament corner-tl"></div>
-                <div class="corner-ornament corner-tr"></div>
-                <div class="corner-ornament corner-bl"></div>
-                <div class="corner-ornament corner-br"></div>
-
+                <div class="envelope-flap" aria-hidden="true"></div>
+                <div class="envelope-stamp-mini" aria-hidden="true">
+                    <span>д. 27</span><span>2027</span><span>❄</span>
+                </div>
+                <div class="wax-seal" aria-hidden="true">27</div>
                 <div class="closed-inner">
-                    <div id="closed-serial" class="card-serial">№ 01 / 41</div>
+                    <div id="closed-serial" class="card-serial">ЯЧЕЙКА № 01 / 46</div>
                     <h2 id="closed-recipient" class="closed-recipient">Имя</h2>
-                    <p class="closed-hint">Твоя новогодняя открытка перевязана лентой и ждёт тебя.</p>
+                    <div class="closed-vibe-wrap">
+                        <span id="closed-vibe" class="vibe-badge"></span>
+                    </div>
+                    <p class="closed-hint">Твоё письмо из почтового ящика д. 27 запечатано сургучом и ждёт тебя.</p>
                     <div class="closed-actions">
-                        <button id="btn-untie" type="button" class="btn-primary">Развязать →</button>
-                        <button id="btn-back-entry" type="button" class="btn-ghost">Другое имя</button>
+                        <button id="btn-untie" type="button" class="btn-primary">Открыть конверт →</button>
+                        <button id="btn-back-entry" type="button" class="btn-ghost">К ящику</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ШАГ 3: ОТКРЫТАЯ ОТКРЫТКА + ПЕЧЕНЬЕ С ПРЕДСКАЗАНИЕМ -->
+        <!-- ШАГ 3: ОТКРЫТОЕ БУМАЖНОЕ ПИСЬМО -->
         <section id="stage-open" class="stage-panel stage-hidden">
             <div class="open-card">
                 <div class="gold-inner-frame"></div>
@@ -4129,36 +4522,44 @@
                 <div class="corner-ornament corner-tr"></div>
                 <div class="corner-ornament corner-bl"></div>
                 <div class="corner-ornament corner-br"></div>
+                <div class="cocoa-ring" aria-hidden="true"></div>
 
-                <svg class="spruce-decor" viewBox="0 0 600 76" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0,10 Q150,42 300,14 Q450,42 600,10" stroke="#15803d" stroke-width="7" fill="none" stroke-linecap="round" />
-                    <path d="M16,14 Q150,48 296,18 Q450,48 584,14" stroke="#166534" stroke-width="4" fill="none" stroke-dasharray="6 5" />
-                    <circle cx="132" cy="28" r="4" fill="#dc2626" />
-                    <circle cx="141" cy="31" r="3.5" fill="#ef4444" />
-                    <circle cx="468" cy="28" r="4" fill="#dc2626" />
-                    <circle cx="459" cy="31" r="3.5" fill="#ef4444" />
-                    <circle cx="78" cy="22" r="2.8" fill="#fde047" class="garland-dot-1" />
-                    <circle cx="218" cy="26" r="2.8" fill="#38bdf8" class="garland-dot-2" />
-                    <circle cx="382" cy="26" r="2.8" fill="#fde047" class="garland-dot-3" />
-                    <circle cx="522" cy="22" r="2.8" fill="#f43f5e" class="garland-dot-1" />
-                </svg>
+                <div class="letter-postage-cluster" aria-hidden="true">
+                    <div class="postmark-circle"><span>ПОЧТА</span><span>31 ДЕК</span><span>д. 27</span></div>
+                    <div class="postage-stamp postage-stamp-pine"><span class="stamp-icon">🌲</span><span class="stamp-val">2027</span><span class="stamp-sub">Зима</span></div>
+                    <div class="postage-stamp postage-stamp-red"><span class="stamp-icon">❄️</span><span class="stamp-val">д. 27</span><span class="stamp-sub">1 КЛАСС</span></div>
+                </div>
 
                 <div class="open-grid">
-                    <!-- Левая колонка: фото -->
                     <div class="photo-column">
+                        <div class="kraft-tape" aria-hidden="true"></div>
+                        <svg class="photo-spruce-twig" viewBox="0 0 60 46" aria-hidden="true">
+                            <path d="M6,38 Q26,24 52,10" stroke="#14532d" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                            <path d="M16,31 L10,20 M16,31 L25,35 M26,24 L20,13 M26,24 L36,28 M36,18 L31,7 M36,18 L47,21 M44,14 L41,5 M44,14 L54,15" stroke="#15803d" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="24" cy="27" r="3" fill="#be123c" />
+                            <circle cx="28" cy="25" r="2.6" fill="#dc2626" />
+                            <circle cx="26" cy="30" r="2.3" fill="#9f1239" />
+                        </svg>
                         <div class="photo-frame">
                             <img id="open-photo" src="" alt="Новогоднее фото" />
                         </div>
-                        <div id="open-serial" class="photo-caption">№ 01 / 41 · ЗИМА 2027</div>
+                        <div id="open-serial" class="photo-caption">ЯЧЕЙКА № 01 / 46 · ЗИМА 2027</div>
+                        <div class="lucky-ticket" aria-hidden="true">
+                            <div class="lucky-ticket-left">
+                                <span class="lucky-ticket-title">Счастливый билет д. 27</span>
+                                <span class="lucky-ticket-sub">На удачу и тёплые встречи</span>
+                            </div>
+                            <span id="open-ticket-num" class="lucky-ticket-badge">#01</span>
+                        </div>
                     </div>
 
-                    <!-- Правая колонка: текст поздравления + печенье -->
                     <div class="letter-column">
+                        <div class="open-vibe-wrap">
+                            <span id="open-vibe" class="vibe-badge"></span>
+                        </div>
                         <h2 id="open-title" class="letter-title">С Новым 2027 годом!</h2>
                         <div id="open-paragraphs" class="letter-body"></div>
                         <div id="open-signoff" class="letter-signoff">С Новым годом!</div>
-
-                        <!-- Интерактивное печенье с предсказанием -->
                         <div class="fortune-box">
                             <div class="fortune-trigger-row">
                                 <div class="fortune-cta">
@@ -4184,12 +4585,11 @@
                                 <p id="fortune-task" class="fortune-task"></p>
                             </div>
                         </div>
-
                         <div class="open-actions">
                             <button id="btn-launch-firework" type="button" class="btn-ghost">🎆 Запустить салют</button>
                             <button id="btn-save-card" type="button" class="btn-ghost">📸 Сохранить на память</button>
-                            <button id="btn-fold-card" type="button" class="btn-ghost">← Сложить обратно</button>
-                            <button id="btn-change-name" type="button" class="btn-ghost">Другое имя</button>
+                            <button id="btn-fold-card" type="button" class="btn-ghost">← В конверт</button>
+                            <button id="btn-change-name" type="button" class="btn-ghost">К ящику</button>
                         </div>
                     </div>
                 </div>
@@ -4212,7 +4612,7 @@
         ];
 
         /* =========================================================================
-           1. ВСЕ 41 ПОЛУЧАТЕЛЬ (№ 01–35 ДОСЛОВНО + № 36–41)
+           1. ВСЕ 46 ПОЛУЧАТЕЛЕЙ (ПО АКТУАЛЬНОМУ 2027.md + УНИКАЛЬНЫЕ ДОСТИЖЕНИЯ)
            ========================================================================= */
         const FRIENDS = [
             {
@@ -4220,9 +4620,10 @@
                 name: 'Эльза',
                 aliases: ['эльза'],
                 photo: 'photos/elza.jpg',
+                vibe: '🏆 Самый близкий бро · Навеки',
                 title: 'Эльза, с Новым 2027 годом!',
                 paragraphs: [
-                    'Спасибо тебе за то, что с тобой можно спокойно обсудить абсолютно любую тему — от полной ерунды до самых серьёзных вещей — и всегда знать, что тебя услышат без лишнего осуждения. Чтобы в некст году ты всех мог мог,люблю тебя братишка,надеюсь мы с тобой так же будем близки как и щас',
+                    'Спасибо тебе за то, что с тобой можно спокойно обсудить абсолютно любую тему — от полной ерунды до самых серьёзных вещей — и всегда знать, что тебя услышат без лишнего осуждения. Чтобы в некст году ты всех мог мог,люблю тебя братишка,надеюсь мы с тобой так же будем близки как и щас.Бро жаль конечно,что в последнее время мы виделись очень мало но ты все равно мне ближе всех кого я знаю,броски ты луший в мире,надеюсь наша дружба продлиться вечно ,чтобы оба погуляляли друг у друга на свадьбах и выбирались семьями на отдыхи)',
                     'Пусть 2027-й будет для тебя спокойным, добрым и щедрым на хорошие новости. Желаю, чтобы все планы складывались без лишних нервов, а поводов для наших долгих разговоров по душам становилось только больше.'
                 ],
                 signoff: 'Всегда на связи. С Новым годом!'
@@ -4232,9 +4633,10 @@
                 name: 'Динар',
                 aliases: ['динар', 'динарчик'],
                 photo: 'photos/dinar.jpg',
+                vibe: '🎓 Без пяти минут диплом',
                 title: 'Динар, с наступающим 2027-м!',
                 paragraphs: [
-                    'Круто, что у меня есть друг, с которым можно честно поговорить обо всём на свете — без масок, пафоса и недосказанности. Спасибо за поддержку, здравый взгляд на вещи и за то, что на тебя всегда можно положиться.Обожаю тебя динарчик ,люблю братанчик чтобы в некст году всех выебал и сдал диплом',
+                    'Круто, что у меня есть друг, с которым можно честно поговорить обо всём на свете — без масок, пафоса и недосказанности. Спасибо за поддержку, здравый взгляд на вещи и за то, что на тебя всегда можно положиться.Обожаю тебя динарчик ,люблю братанчик чтобы в некст году всех выебал и сдал диплом.Броски спасибо тебе за годы вместе,я очень рад что с тобой познакомился ты тот самый человек с которым можно и поугарать и обсудить лубокие темы',
                     'Желаю тебе в новом году стабильности, крутых достижений и побольше моментов, когда можно просто выдохнуть и порадоваться тому, как всё классно складывается. Пусть 2027-й принесёт много поводов для гордости!'
                 ],
                 signoff: 'Обнял, бро. С Новым годом!'
@@ -4244,9 +4646,10 @@
                 name: 'Даник',
                 aliases: ['даник'],
                 photo: 'photos/danik.jpg',
+                vibe: '💪 Легенда Fortnite · На массу',
                 title: 'Даник, с Новым 2027 годом!',
                 paragraphs: [
-                    'Хоть мы и познакомились совсем недавно, ощущение, будто общаемся уже давно — катки в Fortnite отлично нас сблизили. Было круто провести эти вечера вместе, и надеюсь, что впереди ещё куча побед и весёлых моментов.Давай одноклассник чтобы накачался до того чтобы в дверь не проходил',
+                    'Хоть мы и познакомились совсем недавно, ощущение, будто общаемся уже давно — катки в Fortnite отлично нас сблизили. Было круто провести эти вечера вместе, и надеюсь, что впереди ещё куча побед и весёлых моментов.Донер ты легенда,супер вайбовый поцик,чтобы оставался таким и дальше надеюсь на след ночевке ты не  будешь аппалоном.Давай одноклассник чтобы накачался до того чтобы в дверь не проходил',
                     'Желаю тебе в 2027 году стабильного пинга, поменьше душных соперников, а в реальной жизни — максимум удачи, энергии и классных событий. Пусть год начнётся бодро!'
                 ],
                 signoff: 'Увидимся в лобби. С Новым годом!'
@@ -4256,9 +4659,10 @@
                 name: 'Максон',
                 aliases: ['максон', 'макс', 'максим'],
                 photo: 'photos/makson.jpg',
+                vibe: '⚡ Генератор вайба · Без казика',
                 title: 'Максон, с Новым 2027 годом!',
                 paragraphs: [
-                    'С тобой невозможно скучать — любая встреча и любой разговор гарантированно превращаются в отличный вечер. Спасибо за твой настрой, лёгкость и умение зарядить позитивом даже в самый обычный день.',
+                    'С тобой невозможно скучать — любая встреча и любой разговор гарантированно превращаются в отличный вечер. Спасибо за твой настрой, лёгкость и умение зарядить позитивом даже в самый обычный день.Максон честно много говорит не умею но ты вайбовый пацик оставайся таким и далее успехов тебе в новом году не проеби все бабки в казике))',
                     'Пусть в 2027-м вокруг тебя будет столько же драйва и хороших людей, сколько ты сам даришь окружающим. Желаю ярких историй, лёгких решений и чтобы всё задуманное получалось с первого раза!'
                 ],
                 signoff: 'Жму руку. С Новым годом!'
@@ -4268,9 +4672,10 @@
                 name: 'Рамзик',
                 aliases: ['рамзик', 'рамзес', 'рамзан'],
                 photo: 'photos/ramzik.jpg',
+                vibe: '💼 Мастер успешных темок',
                 title: 'Рамзик, с Новым 2027 годом!',
                 paragraphs: [
-                    'Рамзес спасибо тебе за этот год ты легенда броски чтобы нашел себе ту самую грязнульку и чтобы темки успешные были чтобы факался в этой теме',
+                    'Рамзес спасибо тебе за этот год ты легенда броски чтобы нашел себе ту самую грязнульку и чтобы темки успешные были чтобы факался в этой теме.Оставайся таким же веселым и подшаренным парнем,давайбрат у тебе все получится не забудь ток купить ',
                     'Желаю тебе в новом году уверенного движения вперёд, крепкого здоровья и чтобы все дела шли ровно и без лишней суеты. Пусть 2027-й подарит ещё больше поводов собраться и вспомнить наши лучшие истории.'
                 ],
                 signoff: 'С Новым годом, дружище!'
@@ -4280,6 +4685,7 @@
                 name: 'Ярослав',
                 aliases: ['ярослав'],
                 photo: 'photos/yaroslav.jpg',
+                vibe: '🥂 Тост-мастер · Бодрое утро',
                 title: 'Ярослав, с Новым 2027 годом!',
                 paragraphs: [
                     'Желаю, чтобы в 2027 году поводов поднять бокал было много — и все они были исключительно радостными и достойными. Ну а утро после любых праздников пусть всегда остаётся бодрым и ясным!',
@@ -4292,6 +4698,7 @@
                 name: 'Ванёк',
                 aliases: ['ванёк', 'ванек'],
                 photo: 'photos/vanek.jpg',
+                vibe: '🎯 Снайпер метких подколов',
                 title: 'Ванёк, с Новым 2027 годом!',
                 paragraphs: [
                     'Твой талант вовремя и метко кого-нибудь подъебать — это отдельное искусство. Без твоего чувства юмора любая компания была бы в разы скучнее, так что спасибо за постоянный подъебы=))',
@@ -4304,9 +4711,10 @@
                 name: 'Хисам',
                 aliases: ['хисам'],
                 photo: 'photos/hisam.jpg',
+                vibe: '🗣️ Министр мемов · «Айда»',
                 title: 'Хисам, с Новым 2027 годом!',
                 paragraphs: [
-                    'Ты наш главный поставщик свежих мемов и человек(заебал честно со своим айда и изи)), который узнаёт о любом приколе раньше, чем он вообще успевает стать популярным. Спасибо, что не даёшь отставать от жизни и регулярно поднимаешь настроение.',
+                    'Ты наш главный поставщик свежих мемов и человек(заебал честно со своим айда и изи)), который узнаёт о любом приколе раньше, чем он вообще успевает стать популярным. Спасибо, что не даёшь отставать от жизни и регулярно поднимаешь настроение.Давай еще раз сыграем в роблокс до утра по аппалон спит)',
                     'Желаю тебе в 2027-м, чтобы сама жизнь подкидывала только смешные и добрые сюжеты, а все серьёзные задачи решались легко и без напряга. Пусть новый год будет легендарным!'
                 ],
                 signoff: 'Жду новых мемов в 2027-м!'
@@ -4316,9 +4724,10 @@
                 name: 'Ярик',
                 aliases: ['ярик'],
                 photo: 'photos/yarik.jpg',
+                vibe: '🏠 Сосед-легенда с садика',
                 title: 'Ярик, с Новым 2027 годом!',
                 paragraphs: [
-                    'Пройти путь от одного детского сада до жизни в одной квартире — это реально легендарная история. За столько лет ты стал уже не просто другом, а почти братом, и очень круто, что мы до сих пор идём по жизни рядом.',
+                    'Пройти путь от одного детского сада до жизни в одной квартире — это реально легендарная история. За столько лет ты стал уже не просто другом, а почти братом, и очень круто, что мы до сих пор идём по жизни рядом.Йорик ты легенда хоть меньше времени начал проводить с нами,надеюсь ты делаешь в своей жизни правильно)',
                     'Пусть в 2027 году у нас дома всегда будет уютно, спокойно и весело, а у тебя лично — максимум успехов в учёбе, делах и всех начинаниях. Желаю, чтобы этот год стал для тебя по-настоящему прорывным!'
                 ],
                 signoff: 'Твой сосед и друг с садика. С Новым годом!'
@@ -4328,9 +4737,10 @@
                 name: 'Андрей',
                 aliases: ['андрей'],
                 photo: 'photos/andrey.jpg',
+                vibe: '⚽ Бомбардир Самары · Реванш',
                 title: 'Андрей, с Новым 2027 годом!',
                 paragraphs: [
-                    'Передаю тёплый новогодний привет в Самару! Желаю тебе в 2027-м поменьше травм, идеального газона, точных передач и побольше красивых голов — и на футбольном поле, и в жизни.',
+                    'Передаю тёплый новогодний привет в Самару! Желаю тебе в 2027-м поменьше травм, идеального газона, точных передач и побольше красивых голов — и на футбольном поле, и в жизни.Ну надеюсь в этом году ты сможешь обыграть ровестников',
                     'Пусть расстояние не мешает нам оставаться на связи и почаще пересекаться. Желаю мощного настроя, крутых побед и отличного года во всех смыслах!'
                 ],
                 signoff: 'До встречи на поле и вне его. С Новым годом!'
@@ -4340,6 +4750,7 @@
                 name: 'Роберт',
                 aliases: ['роберт'],
                 photo: 'photos/robert.jpg',
+                vibe: '🎧 Легенда ДС · Сургут21',
                 title: 'Роберт, с Новым 2027 годом!',
                 paragraphs: [
                     'Сколько вечеров мы провели в Дискорде и в играх в этом году — уже и не сосчитать, и каждый из них был в кайф. Спасибо за отличную компанию, командную игру и разговоры обо всём подряд в перерывах между катками.Сургут21 чисто так',
@@ -4352,9 +4763,10 @@
                 name: 'Даниил',
                 aliases: ['даниил', 'даня'],
                 photo: 'photos/daniil.jpg',
+                vibe: '🧪 Ветеран лаб · 3 по проекту',
                 title: 'Даниил, с Новым 2027 годом!',
                 paragraphs: [
-                    'Очень рад,пацан, что в этом году мы стали ближе общаться — здорово, когда среди одногруппников появляются люди, с которыми реально комфортно и на парах, и за их пределами.Сначала ебались над лабами вместе ,а потом на парном 3 по проекту)))',
+                    'Очень рад,пацан, что в этом году мы стали ближе общаться - здорово, когда среди одногруппников появляются люди, с которыми реально комфортно и на парах, и за их пределами.Сначала ебались над лабами вместе ,а потом на парном 3 по проекту)))Ну надеюсь в некст симмаке нас не выебут и кайфанем давай пацан удачи',
                     'Желаю тебе в 2027-м лёгких сессий, автоматов без нервов и побольше свободного времени на то, что по-настоящему нравится. Пусть новый год принесёт много удачи и крутых моментов!'
                 ],
                 signoff: 'Увидимся на парах. С Новым годом!'
@@ -4364,6 +4776,7 @@
                 name: 'Азалия',
                 aliases: ['азалия'],
                 photo: 'photos/azaliya.jpg',
+                vibe: '✨ Улыбка потока · Без стресса',
                 title: 'Азалия, с Новым 2027 годом!',
                 paragraphs: [
                     'Поздравляю тебя с наступающим Новым годом! Пусть учёба даётся легко, все дедлайны закрываются вовремя и без стресса, а в расписании всегда находится место для отдыха и приятных встреч.Пусть на работе будет легче и денег чтобы было побольше,оставайся такой же веселой)',
@@ -4376,6 +4789,7 @@
                 name: 'Илья',
                 aliases: ['илья'],
                 photo: 'photos/ilya.jpg',
+                vibe: '🤖 Хранитель GPT · Весельчак',
                 title: 'Илья, с Новым 2027 годом!',
                 paragraphs: [
                     'Спасибо Илюх тебе за этот год иногда твои фразы которые ты говоришь оч смешные да ты и сам веселый по жизни пацан оставайся таким же ну и чтобы у тебя гпт не слетела',
@@ -4388,9 +4802,10 @@
                 name: 'Клим',
                 aliases: ['клим'],
                 photo: 'photos/klim.jpg',
+                vibe: '📱 Куратор безумных тиктоков',
                 title: 'Клим, с Новым 2027 годом!',
                 paragraphs: [
-                    'Привет пацан честно ебал я твои тиктоки у тебя как-будто там вся залупа которая могла а так спасибо тебе за год ну хули лудоманы держаться вместе',
+                    'Привет пацан честно ебал я твои тиктоки у тебя как-будто там вся залупа которая могла, а так спасибо тебе за год ну хули лудоманы держаться вместе,угарный ты поцик очень рад что с вами сблизился ',
                     'Желаю тебе в 2027 году крепкого здоровья, лёгкой учёбы, крутых идей и энергии на их реализацию. Пусть все зачёты и экзамены сдаются на ура, а сам год будет полон приятных сюрпризов!'
                 ],
                 signoff: 'Жму руку. С Новым годом!'
@@ -4400,6 +4815,7 @@
                 name: 'Иван',
                 aliases: ['иван', 'ваня'],
                 photo: 'photos/ivan.jpg',
+                vibe: '🚗 Миссия: продать машину',
                 title: 'Иван, с Новым 2027 годом!',
                 paragraphs: [
                     'Здорово,ванек что с тобой сдружились ты угарный парень и очень добрый я надеюсь ты не злишься на меня из-за моих подколов они не со зла а наоборот,удачи тебе в некст году и чтобы смог наконец-то машину продать)',
@@ -4412,9 +4828,10 @@
                 name: 'Андрюха',
                 aliases: ['андрюха'],
                 photo: 'photos/andryuha.jpg',
+                vibe: '👑 Чисто лега · Король подколов',
                 title: 'Андрюха, с Новым 2027 годом!',
                 paragraphs: [
-                    'Бля андрюха ну ты чисто лега,я твои подъебы в рот ебал конечно но они смешные оставайся таким же веселым пацан и не одевай трусик маленький',
+                    'Бля андрюха ну ты чисто лега,я твои подъебы это какая-то степень искусства оставайся таким же веселым пацан и не одевай трусик маленький.Надеюсь в некст году будем угорать со всякой хуйни))',
                     'Желаю тебе в 2027 году, чтобы сессии закрывались без головной боли, энергии хватало на всё задуманное, а рядом всегда были надёжные люди. Пусть год будет по-настоящему удачным!'
                 ],
                 signoff: 'Увидимся в новом году!'
@@ -4424,6 +4841,7 @@
                 name: 'Мурат',
                 aliases: ['мурат'],
                 photo: 'photos/murat.jpg',
+                vibe: '🤝 Старая гвардия · На связи',
                 title: 'Мурат, с Новым 2027 годом!',
                 paragraphs: [
                     'Хоть сейчас мы и видимся намного реже, чем раньше, когда пропадали вместе почти каждый день, я всё равно очень тепло вспоминаю то время и ценю нашу дружбу. У каждого сейчас свои дела и ритм, но связь никуда не делась.',
@@ -4436,6 +4854,7 @@
                 name: 'Кирилл',
                 aliases: ['кирилл', 'киря'],
                 photo: 'photos/kirill.jpg',
+                vibe: '🚀 Курс на стабильность и рост',
                 title: 'Кирилл, с Новым 2027 годом!',
                 paragraphs: [
                     'Поздравляю тебя с наступающим 2027-м! Спасибо за дружбу и за все классные моменты, которые мы разделили в этом году.',
@@ -4448,9 +4867,10 @@
                 name: 'Соня',
                 aliases: ['соня', 'софья'],
                 photo: 'photos/sonya.jpg',
+                vibe: '📋 Легенда на старосте',
                 title: 'Соня, с Новым 2027 годом!',
                 paragraphs: [
-                    'Сонб привет поздравляю тебе с новым году,оставайся такой же доброй и трудолюбивой,спасибо тебе за каждую твою помощь и каждый мой закрытый прогул)',
+                    'Соняяяя привет поздравляю тебе с новым году,оставайся такой же доброй и трудолюбивой,спасибо тебе за каждую твою помощь и каждый мой закрытый прогул)легенда на старосте!',
                     'Желаю тебе в 2027 году поменьше организационной суеты, побольше благодарных людей вокруг и только лёгких сессий. Пусть новый год будет таким же добрым и тёплым, как ты сама!'
                 ],
                 signoff: 'Спасибо за всё! С Новым годом!'
@@ -4460,6 +4880,7 @@
                 name: 'Рустам',
                 aliases: ['рустам'],
                 photo: 'photos/rustam.jpg',
+                vibe: '📈 Только вверх · Свои люди',
                 title: 'Рустам, с Новым 2027 годом!',
                 paragraphs: [
                     'С наступающим Новым годом, дружище! Желаю, чтобы 2027-й стал для тебя годом уверенного роста, классных побед и спокойствия за завтрашний день.',
@@ -4472,6 +4893,7 @@
                 name: 'Лёха',
                 aliases: ['лёха', 'леха', 'алексей'],
                 photo: 'photos/leha.jpg',
+                vibe: '🗼 Покоритель Москвы',
                 title: 'Лёха, с Новым 2027 годом!',
                 paragraphs: [
                     'Хоть Москва и разделяет нас, и видимся мы примерно раз в полгода, каждая наша встреча всегда проходит так, будто мы не расставались ни на день. Очень ценю, что расстояние никак не мешает нашей дружбе.',
@@ -4484,6 +4906,7 @@
                 name: 'Ильдан',
                 aliases: ['ильдан'],
                 photo: 'photos/ildan.jpg',
+                vibe: '🗺️ Привет в Оренбург',
                 title: 'Ильдан, с Новым 2027 годом!',
                 paragraphs: [
                     'Передаю большой новогодний привет в Оренбург! Видимся мы, к сожалению, всего пару раз в год, но зато каждая встреча — это всегда отличное настроение и куча тем для разговора.',
@@ -4496,6 +4919,7 @@
                 name: 'Юлиана',
                 aliases: ['юлиана', 'юля'],
                 photo: 'photos/yuliana.jpg',
+                vibe: '❤️ Любовь года · 4+ года вместе',
                 title: 'Юлиана, с Новым 2027 годом, любимая!',
                 paragraphs: [
                     'Мы вместе уже больше четырёх лет, и каждый год рядом с тобой делает мою жизнь намного теплее, спокойнее и счастливее. Спасибо тебе за твою заботу, понимание, поддержку и за то, что ты всегда рядом — и в радостные дни, и в непростые моменты.',
@@ -4508,6 +4932,7 @@
                 name: 'Антоха',
                 aliases: ['антоха', 'антон'],
                 photo: 'photos/antoha.jpg',
+                vibe: '🎮 Дружба 8 лет · Вологда',
                 title: 'Антоха, с Новым 2027 годом!',
                 paragraphs: [
                     'Восемь лет дружбы, которая началась с обычной катки в Fortnite — звучит как сюжет, которым реально можно гордиться. Очень круто, что спустя столько лет мы всё ещё на связи, и передаю огромный привет в Вологду!',
@@ -4520,9 +4945,10 @@
                 name: 'Даниил Ж',
                 aliases: ['даниил ж', 'даниил ж.', 'даня ж'],
                 photo: 'photos/daniil_zh.jpg',
+                vibe: '🏅 Легенда Васильево · Дивайн',
                 title: 'Даниил, с Новым 2027 годом!',
                 paragraphs: [
-                    'Не ну даниил легенда Васильево оставайся таким же веселым и добрым,мб в некст году апнешь дивайна)',
+                    'Не ну даниил легенда Васильево оставайся таким же веселым и добрым,мб в некст году апнешь дивайна)Очень рад был с тобой познакомится ты крутой пацан,ну в некст году уж не тяни с лабами как в этом удачи в некст году!',
                     'Пусть год принесёт отличное настроение, новые возможности и много поводов для гордости!'
                 ],
                 signoff: 'С Новым годом!'
@@ -4532,6 +4958,7 @@
                 name: 'Исмаил',
                 aliases: ['исмаил', 'исмалдрун'],
                 photo: 'photos/ismail.jpg',
+                vibe: '🔥 Феникс помнит · Исмалдрун',
                 title: 'Исмаил, с Новым 2027 годом!',
                 paragraphs: [
                     'Ты внатуре еще тот пацан,феникс тебе помнит. Спасибо за классную компанию и в поездке, и на учёбе!',
@@ -4544,9 +4971,10 @@
                 name: 'Раниль',
                 aliases: ['раниль'],
                 photo: 'photos/ranil.jpg',
+                vibe: '📸 Папарацци · Жёсткая тумбочка',
                 title: 'Раниль, с Новым 2027 годом!',
                 paragraphs: [
-                    'С наступающим Новым годом! Желаю тебе в 2027-м, чтобы учёба давалась легко, все дедлайны и экзамены проходили спокойно, а за пределами универа ждало много классных событий и хорошего отдыха.',
+                    'С наступающим Новым годом! Желаю тебе в 2027-м, чтобы учёба давалась легко, все дедлайны и экзамены проходили спокойно, а за пределами универа ждало много классных событий и хорошего отдыха.Надеюсь в некст году ты вырастешь жесткую тумбочку и также харе фоткать все подряд на мой телефон пж))',
                     'Пусть новый год принесёт удачу, крепкое здоровье и отличные результаты во всём, за что ты возьмёшься!'
                 ],
                 signoff: 'Увидимся в 2027-м. С Новым годом!'
@@ -4556,9 +4984,10 @@
                 name: 'Витя',
                 aliases: ['витя', 'виктор'],
                 photo: 'photos/vitya.jpg',
+                vibe: '🥤 Мастер лаб за Monster',
                 title: 'Витя, с Новым 2027 годом!',
                 paragraphs: [
-                    'Поздравляю тебя с наступающим 2027-м! Желаю бодрого начала года, спокойных сессий, интересных проектов и побольше свободного времени на то, что приносит настоящее удовольствие.',
+                    'Поздравляю тебя с наступающим 2027-м! Желаю бодрого начала года, спокойных сессий, интересных проектов и побольше свободного времени на то, что приносит настоящее удовольствие.Витя ты легенда которая делает классные лабы за монстр ,оставайся таким же веселым и добрым',
                     'Пусть в новом году всё задуманное складывается легко, а рядом всегда будут надёжные люди!'
                 ],
                 signoff: 'С Новым годом, Витя!'
@@ -4568,6 +4997,7 @@
                 name: 'Мама',
                 aliases: ['мама', 'мамуля', 'мамочка'],
                 photo: 'photos/mama.jpg',
+                vibe: '💛 Главная опора и тепло семьи',
                 title: 'Мама, с Новым 2027 годом!',
                 paragraphs: [
                     'Спасибо тебе за бесконечную заботу, тепло и поддержку, которую я чувствую каждый день. Ты всегда рядом, всегда поймёшь, подскажешь и поверишь в меня, даже когда бывает непросто.',
@@ -4580,6 +5010,7 @@
                 name: 'Папа',
                 aliases: ['папа', 'папуля', 'отец'],
                 photo: 'photos/papa.jpg',
+                vibe: '🛡️ Мужской пример · Опора',
                 title: 'Папа, с Новым 2027 годом!',
                 paragraphs: [
                     'Спасибо тебе за поддержку, мужской пример, дельные советы и за то, что на тебя всегда можно опереться. Я очень ценю всё, что ты делаешь для нашей семьи.',
@@ -4592,6 +5023,7 @@
                 name: 'Брат',
                 aliases: ['брат', 'братик', 'братан'],
                 photo: 'photos/brat.jpg',
+                vibe: '🤛 Всегда в одной команде',
                 title: 'Брат, с Новым 2027 годом!',
                 paragraphs: [
                     'Круто, что ты у меня есть — всегда знаешь, как поддержать, подбодрить и разрядить обстановку. Хоть иногда мы и можем спорить по мелочам, ты всё равно один из самых близких для меня людей.',
@@ -4604,6 +5036,7 @@
                 name: 'Бабушка и дедушка',
                 aliases: ['бабушка и дедушка', 'бабушка', 'дедушка', 'бабуля', 'дедуля'],
                 photo: 'photos/babushka_dedushka.jpg',
+                vibe: '🏡 Самый уютный дом на свете',
                 title: 'Бабушка и дедушка, с Новым 2027 годом!',
                 paragraphs: [
                     'Спасибо вам за вашу доброту, мудрость, заботу и ту особую тёплую атмосферу, в которую всегда так приятно возвращаться. Каждая встреча с вами — это настоящий уют и спокойствие.',
@@ -4616,9 +5049,10 @@
                 name: 'Крёстный',
                 aliases: ['крёстный', 'крестный'],
                 photo: 'photos/krestny.jpg',
+                vibe: '⭐ Поддержка и мудрый совет',
                 title: 'Крёстный, с Новым 2027 годом!',
                 paragraphs: [
-                    'Поздравляю с наступающим 2027-м! Спасибо за внимание, поддержку и тёплое отношение — очень ценю, что ты всегда рядом и интересуешься тем, как у меня дела.',
+                    'Поздравляю с наступающим 2027-м! Спасибо за внимание, поддержку и тёплое отношение - очень ценю, что ты всегда рядом и интересуешься тем, как у меня дела.',
                     'Желаю крепкого здоровья, стабильности, отличного настроения и чтобы в новом году всё задуманное складывалось легко и без лишних преград. Пусть 2027-й принесёт только добрые события!'
                 ],
                 signoff: 'Жму руку. С Новым годом!'
@@ -4628,6 +5062,7 @@
                 name: 'Виталик',
                 aliases: ['виталик', 'виталий'],
                 photo: 'photos/vitalik.jpg',
+                vibe: '🍀 Главный везунчик года',
                 title: 'Виталик, с Новым 2027 годом!',
                 paragraphs: [
                     'Виталик спасибо тебе за каждую помощь которую ты сделал мне за этот год оставайся таким же добрым и веселым,удачи желать не буду и так удачливый)',
@@ -4640,6 +5075,7 @@
                 name: 'Вадим',
                 aliases: ['вадим', 'вадик'],
                 photo: 'photos/vadim.jpg',
+                vibe: '🌙 Король ночных дорог',
                 title: 'Вадим, с Новым 2027 годом!',
                 paragraphs: [
                     'Вадим, с наступающим 2027-м! Желаю ровных дорог, поменьше пробок, камер и поломок, и чтобы тачка всегда заводилась с пол-оборота даже в лютый мороз.',
@@ -4652,9 +5088,11 @@
                 name: 'Илья Р',
                 aliases: ['илья р', 'илья р.'],
                 photo: 'photos/ilya_r.jpg',
+                vibe: '🧠 Светлая голова в ДС',
                 title: 'Илья, с Новым 2027 годом!',
                 paragraphs: [
                     'Круто, что когда-то пересеклись в общем Дискорде и начали нормально общаться. Всегда приятно поболтать с реально умным человеком, у которого голова на месте и с которым можно обсудить вообще что угодно.',
+                    'Прикольно было обсуждать всякую хуйню,с тобой реально можно разговориться на любую тему оставайся таким же крутым)',
                     'Желаю тебе в 2027 году, чтобы твои мозги приносили крутые результаты и хорошие деньги, а в жизни было меньше головняка и больше спокойных вечеров в хорошей компании.'
                 ],
                 signoff: 'На связи в дс. С Новым годом!'
@@ -4664,6 +5102,7 @@
                 name: 'Илья М',
                 aliases: ['илья м', 'илья м.'],
                 photo: 'photos/ilya_m.jpg',
+                vibe: '🎖️ Счётчик до дембеля',
                 title: 'Илья, с Новым 2027 годом!',
                 paragraphs: [
                     'Илья, поздравляю с Новым 2027 годом! Знаю, что встречать его в армии непросто, поэтому желаю тебе в первую очередь крепкого здоровья, терпения, адекватных людей рядом и чтобы служба летела максимально быстро.',
@@ -4676,6 +5115,7 @@
                 name: 'Айдар',
                 aliases: ['айдар'],
                 photo: 'photos/aidar.jpg',
+                vibe: '🫡 Друг с садика · Ждём дома',
                 title: 'Айдар, с Новым 2027 годом!',
                 paragraphs: [
                     'Айдар, с Новым годом, дружище! Знакомы ещё с детского сада, и сейчас хочется просто пожелать тебе, чтобы служба проходила ровно, спокойно и без лишней дичи, а время до дома летело незаметно.',
@@ -4688,6 +5128,7 @@
                 name: 'Илюха',
                 aliases: ['илюха'],
                 photo: 'photos/ilyuha.jpg',
+                vibe: '🎲 Случайная встреча → топ',
                 title: 'Илюха, с Новым 2027 годом!',
                 paragraphs: [
                     'Илюха, с наступающим! Прикольно, что мы вообще познакомились случайно, а в итоге успели перетереть уже миллион тем, от самых глубоких до откровенно тупых и угарных.',
@@ -4700,12 +5141,79 @@
                 name: 'Владос',
                 aliases: ['владос', 'влад', 'владислав'],
                 photo: 'photos/vlados.jpg',
+                vibe: '🌳 Легенда старого парка',
                 title: 'Владос, с Новым 2027 годом!',
                 paragraphs: [
                     'Владос, с Новым 2027 годом! До сих пор приятно вспомнить, как мы познакомились в старом парке, отличное было время и круто, что до сих пор на связи.',
                     'Желаю тебе в новом году крепкого здоровья, удачи во всех делах, поменьше суеты и побольше тёплых встреч, когда можно просто посидеть и душевно пообщаться.'
                 ],
                 signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '42',
+                name: 'Ярик (младший брат)',
+                aliases: ['ярик брат', 'младший брат', 'ярик мл'],
+                photo: 'photos/yarik_brat.jpg',
+                vibe: '🎁 Младший бро · На максималках',
+                title: 'Ярик, с Новым 2027 годом, братишка!',
+                paragraphs: [
+                    'С наступающим Новым годом, мелкий! Очень круто, что ты у меня есть, всегда рад, когда у нас получается нормально пообщаться и поугарать вместе.',
+                    'Желаю тебе в 2027-м крепкого здоровья, лёгкой учёбы, крутых подарков, верных друзей и чтобы всё, о чём ты мечтаешь, обязательно получилось.'
+                ],
+                signoff: 'Твой старший брат. С Новым годом!'
+            },
+            {
+                id: '43',
+                name: 'Марат',
+                aliases: ['марат'],
+                photo: 'photos/marat.jpg',
+                vibe: '😎 Ровный настрой · Без суеты',
+                title: 'Марат, с Новым 2027 годом!',
+                paragraphs: [
+                    'Марат, с наступающим 2027-м! Спасибо за этот год, за нормальное общение и все крутые моменты, которые были.',
+                    'Желаю тебе в новом году здоровья, удачи во всех делах, спокойствия без лишней суеты и чтобы всё задуманное складывалось ровно так, как ты хочешь.'
+                ],
+                signoff: 'Жму руку. С Новым годом!'
+            },
+            {
+                id: '44',
+                name: 'Данёк',
+                aliases: ['данёк', 'данек', 'данёк самара'],
+                photo: 'photos/danek.jpg',
+                vibe: '🚄 Мост Казань ↔ Самара',
+                title: 'Данёк, с Новым 2027 годом!',
+                paragraphs: [
+                    'Передаю большой новогодний привет в Самару! После моего перевода мы так и не виделись, но я всё равно тепло вспоминаю время, когда учились вместе в одной группе.',
+                    'Желаю тебе в 2027-м лёгкой учёбы, отличного настроения, здоровья и чтобы всё шло ровно и без лишнего напряга. Надеюсь, как-нибудь ещё получится пересечься!'
+                ],
+                signoff: 'Привет из Казани. С Новым годом!'
+            },
+            {
+                id: '45',
+                name: 'Группа 141-22',
+                aliases: ['141-22', 'группа 141-22', 'группа'],
+                photo: 'photos/group_141_22.jpg',
+                vibe: '📚 Команда 141-22 · Лёгких пар',
+                title: 'Группа 141-22, с Новым 2027 годом!',
+                paragraphs: [
+                    'Всех с наступающим 2027 годом! Спасибо всем за этот учебный год, за общие пары, дедлайны, помощь и просто хорошую атмосферу в группе.',
+                    'Желаю нам всем в новом году лёгких зачётов и экзаменов, поменьше стресса, больше свободного времени и чтобы у каждого всё круто складывалось и в учёбе, и за её пределами.'
+                ],
+                signoff: 'С Новым годом, 141-22!'
+            },
+            // № 46 (если решишь не добавлять на сайт — просто удали этот объект)
+            {
+                id: '46',
+                name: 'Л',
+                aliases: ['л'],
+                photo: 'photos/l.jpg',
+                vibe: '💌 Загадочный конверт д. 27',
+                title: 'Л, с Новым 2027 годом!',
+                paragraphs: [
+                    'Мы с одного потока и пару раз встречались глазами, а недавно возле Лины Хатыповны ты спросила, что я хочу спросить. Я тогда ответил, но на самом деле просто давно хотел познакомиться с тобой поближе.',
+                    'С наступающим Новым годом! Желаю тебе в 2027-м лёгких сессий, классных эмоций, спокойствия и побольше поводов для улыбки. Если не против, буду рад пообщаться уже в новом году!'
+                ],
+                signoff: 'С Новым годом!'
             }
         ];
 
@@ -4913,6 +5421,15 @@
             openPhoto.src = recipient.photo || buildPhotoPlaceholder('', recipient.name);
             openPhoto.alt = 'Фото для ' + recipient.name;
 
+            const closedVibe = document.getElementById('closed-vibe');
+            const openVibe = document.getElementById('open-vibe');
+            const openTicketNum = document.getElementById('open-ticket-num');
+            const vibeText = recipient.vibe || '🎟️ Почётный гость д. 27';
+
+            if (closedVibe) closedVibe.textContent = vibeText;
+            if (openVibe) openVibe.textContent = vibeText;
+            if (openTicketNum) openTicketNum.textContent = '#' + recipient.id;
+
             resetFortuneUI();
         }
 
@@ -5102,7 +5619,7 @@
                 setCelebrationMode(false);
                 switchStage(stageClosed);
             } else {
-                entryFeedback.textContent = 'Не нашёл точного совпадения. Попробуй другое написание (например, Ванёк / Иван / Даниил Ж) или открой общую открытку.';
+                entryFeedback.textContent = 'Не нашёл точного совпадения. Попробуй другое написание (например, Ванёк / Иван / Даниил Ж / Ярик брат) или открой общую открытку.';
                 btnOpenGeneral.classList.remove('hidden');
             }
         });
@@ -5114,6 +5631,7 @@
                 name: typed,
                 aliases: [],
                 photo: '',
+                vibe: '🎟️ Почётный гость д. 27',
                 title: typed + ', с Новым 2027 годом!',
                 paragraphs: [
                     'Пусть 2027 год принесёт тебе спокойствие, крепкое здоровье, искренних людей рядом и побольше поводов для настоящей радости.',
